@@ -53,13 +53,13 @@ export const MkHeroExact: React.FC<MkHeroExactProps> = ({
             transform: 'rotate(180deg)',
           }}
         >
-          RTRW 2024
+          RTRW 2021
         </span>
       </a>
 
       {/* TOP NAVIGATION BAR MATCHING SCREENSHOT EXACTLY */}
       <header className="relative z-20 flex items-center justify-between w-full">
-        {/* Left: /Sitaru.bonebolango */}
+        {/* Left: /Sitaru.purworejo */}
         <a
           href="#"
           onClick={() => soundEffects.playClick()}
@@ -67,12 +67,12 @@ export const MkHeroExact: React.FC<MkHeroExactProps> = ({
         >
           <span className="text-[#00DF8F] font-black text-3xl sm:text-4xl mr-1">/</span>
           <span>Sitaru</span>
-          <span className="font-normal text-[#5d6f76]">.bonebolango</span>
+          <span className="font-normal text-[#5d6f76]">.purworejo</span>
         </a>
 
         {/* Right Action Buttons matching screenshot */}
         <div className="flex items-center gap-2.5 sm:gap-4">
-          {/* Direct Menu Button: CEK ITR (PETA BONE BOLANGO) */}
+          {/* Direct Menu Button: CEK ITR (PETA PURWOREJO) */}
           <button
             onClick={() => {
               soundEffects.playClick();
@@ -110,8 +110,8 @@ export const MkHeroExact: React.FC<MkHeroExactProps> = ({
           <div className="flex items-center justify-between border-b border-white/10 pb-6">
             <div className="flex items-center font-onest font-black text-2xl sm:text-3xl text-white">
               <span className="text-[#00DF8F] mr-1">/</span>
-              <span>Sitaruvision</span>
-              <span className="font-light text-white/50">.studio</span>
+              <span>Sitaru</span>
+              <span className="font-light text-white/50">.purworejo</span>
             </div>
             <button
               onClick={() => {
@@ -127,11 +127,11 @@ export const MkHeroExact: React.FC<MkHeroExactProps> = ({
           <nav className="my-auto py-6">
             <ul className="space-y-4 sm:space-y-5">
               {[
-                { label: 'Cek ITR (Peta Spasial Bone Bolango)', isCekItr: true, badge: 'PETA LEAFLET', highlight: true },
+                { label: 'Cek ITR (Peta Spasial Purworejo)', isCekItr: true, badge: 'PETA LEAFLET', highlight: true },
                 { label: 'Beranda (Home)', href: '#mkh' },
-                { label: 'Pola Ruang (Projecten)', href: '#projecten', badge: '15' },
-                { label: 'Pilar RTRW (Diensten)', href: '#diensten' },
-                { label: 'Perizinan KKPR & PBG (Werkwijze)', href: '#perizinan' },
+                { label: 'Pola Ruang RTRW', href: '#projecten', badge: '18' },
+                { label: 'Pilar RTRW Purworejo', href: '#diensten' },
+                { label: 'Perizinan KKPR & PBG', href: '#perizinan' },
                 { label: 'Karakteristik RTRW', href: '#keunggulan' },
                 { label: 'Konsultasi & Kontak', href: '#contact' },
               ].map((item) => (
@@ -192,7 +192,7 @@ export const MkHeroExact: React.FC<MkHeroExactProps> = ({
 
       {/* HERO MAIN TITLE & ICONIC DIAGONAL GREEN PILLAR */}
       <div className="relative z-10 my-auto pt-8 sm:pt-12 pb-6 sm:pb-8 max-w-7xl w-full mx-auto">
-        {/* THE GIANT VIVID GREEN DIAGONAL PILLAR / SLASH ELEMENT IN THE BACKGROUND - SHIFTED TO ANCHOR BONE BOLANGO */}
+        {/* THE GIANT VIVID GREEN DIAGONAL PILLAR / SLASH ELEMENT IN THE BACKGROUND */}
         <div
           className="absolute z-0 pointer-events-none rounded-[40px] bg-gradient-to-b from-[#00FFAF] to-[#00DF8F] shadow-[0_15px_60px_rgba(0,223,143,0.35)]"
           style={{
@@ -214,7 +214,7 @@ export const MkHeroExact: React.FC<MkHeroExactProps> = ({
           tata ruang dan perizinan
         </h1>
 
-        {/* BARIS 3: kab. Bone Bolango (Sans-serif + Serif Italic anggun) */}
+        {/* BARIS 3: kab. Purworejo (Sans-serif + Serif Italic anggun) */}
         <h1 className="relative z-10 font-onest font-black tracking-[-0.03em] text-[#0A2129] text-[clamp(32px,5.4vw,80px)] leading-[1.05] flex flex-wrap items-baseline gap-x-3 sm:gap-x-4 mt-1 sm:mt-2">
           <span>kab.</span>
           <span
@@ -224,20 +224,20 @@ export const MkHeroExact: React.FC<MkHeroExactProps> = ({
               fontWeight: 400,
             }}
           >
-            Bone Bolango
+            Purworejo
           </span>
         </h1>
       </div>
 
       {/* BOTTOM ROW MATCHING SCREENSHOT EXACTLY */}
       <div className="relative z-20 max-w-7xl w-full mx-auto flex flex-col md:flex-row items-start md:items-end justify-between gap-6 pt-4">
-        {/* Left: 15 Pola Ruang live */}
+        {/* Left: 16 Kecamatan live */}
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-full bg-[#0A2129] text-white flex items-center justify-center font-onest font-bold text-base shadow-sm shrink-0">
-            15
+            16
           </div>
           <span className="font-onest font-medium text-sm sm:text-base text-[#0A2129]">
-            Pola Ruang Bone Bolango
+            Kecamatan Kab. Purworejo
           </span>
         </div>
 
@@ -245,7 +245,7 @@ export const MkHeroExact: React.FC<MkHeroExactProps> = ({
         {!cookieAccepted && (
           <div className="hidden lg:flex items-center gap-3 bg-[#0A2129] text-white py-2 pl-4 pr-3 rounded-full text-xs shadow-xl animate-in fade-in slide-in-from-bottom-2 duration-300">
             <span className="font-onest text-white/90">
-              RTRW &amp; RDTR Kab. Bone Bolango Terverifikasi
+              RTRW Kab. Purworejo Terverifikasi (Perda 10/2021)
             </span>
             <div className="w-7 h-7 rounded-full bg-[#16363f] flex items-center justify-center text-[#00DF8F]">
               <Settings className="w-3.5 h-3.5" />
@@ -262,10 +262,10 @@ export const MkHeroExact: React.FC<MkHeroExactProps> = ({
           </div>
         )}
 
-        {/* Right: Subtitle paragraph & Bekijk projecten green button */}
+        {/* Right: Subtitle paragraph & green action button */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6">
           <p className="font-onest font-normal text-xs sm:text-sm text-[#0A2129] max-w-xs leading-relaxed">
-            Sistem informasi spasial tata ruang dan perizinan terpadu Kabupaten Bone Bolango
+            Sistem informasi spasial tata ruang dan perizinan terpadu Kabupaten Purworejo
           </p>
 
           <a
@@ -273,7 +273,7 @@ export const MkHeroExact: React.FC<MkHeroExactProps> = ({
             onClick={() => soundEffects.playClick()}
             className="inline-flex items-center gap-2.5 bg-[#00DF8F] hover:bg-[#00FFAF] text-[#0A2129] font-onest font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-[0_4px_20px_rgba(0,223,143,0.35)] hover:shadow-[0_4px_25px_rgba(0,223,143,0.5)] transition-all cursor-pointer shrink-0"
           >
-            <span>Bekijk projecten</span>
+            <span>Jelajahi Pola Ruang</span>
             <ChevronRight className="w-4 h-4 stroke-[2.5]" />
           </a>
         </div>

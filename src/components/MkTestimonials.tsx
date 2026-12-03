@@ -8,27 +8,27 @@ export const MkTestimonials: React.FC = () => {
   const testimonials = [
     {
       quote:
-        'Peta pola ruang RTRW digital ini sangat membantu melindungi sawah irigasi teknis kami di Kabila dari desakan alih fungsi perumahan liar.',
-      author: 'Mansur Daud',
+        'Peta pola ruang RTRW digital ini sangat membantu menjaga lahan sawah KP2B kami di Banyuurip dan Bayan dari ancaman alih fungsi liar.',
+      author: 'Slamet Riyadi',
       role: 'Ketua Gabungan Kelompok Tani',
-      org: 'Sentra Pangan Kabila - Alale',
-      location: 'Kab. Bone Bolango',
+      org: 'Sentra Pangan Banyuurip',
+      location: 'Kab. Purworejo',
     },
     {
       quote:
-        'Lebih dari 60% wilayah Bone Bolango adalah kawasan konservasi taman nasional. Platform ini memastikan batas TNBNW dan DAS Bone terjaga tanpa kompromi.',
-      author: 'Ir. Rusli Mohamad, M.Si.',
-      role: 'Pemerhati Lingkungan & Kehutanan',
-      org: 'Sahabat Taman Nasional TNBNW',
-      location: 'Suwawa',
+        'Dengan informasi batas kawasan peruntukan industri dan KKOP Bandara YIA di Purwodadi–Grabag, rencana investasi usaha menjadi jauh lebih pasti.',
+      author: 'Ir. Bambang Setiawan',
+      role: 'Konsultan Perencanaan Wilayah',
+      org: 'Asosiasi Pengusaha Koridor Selatan',
+      location: 'Grabag, Purworejo',
     },
     {
       quote:
-        'Investor wisata pesisir di Botutonuo dan Botubarani kini mendapat kepastian hukum mengenai sempadan pantai 35 meter dan arahan zonasi bahari.',
-      author: 'Fahri Pomalingo',
-      role: 'Pengelola Homestay & Ekowisata',
-      org: 'Asosiasi Wisata Bahari Bonepantai',
-      location: 'Kabila Bone',
+        'Pengelola wisata alam di Kaligesing dan penyangga Badan Otorita Borobudur kini memiliki panduan zonasi yang jelas terhadap kawasan kars dan lindung.',
+      author: 'Rina Kusumawati',
+      role: 'Pengelola Desa Wisata Menoreh',
+      org: 'Pokdarwis Perbukitan Menoreh',
+      location: 'Kaligesing, Purworejo',
     },
   ];
 
@@ -53,7 +53,7 @@ export const MkTestimonials: React.FC = () => {
               TESTIMONI PENGGUNA
             </span>
             <h2 className="font-onest font-black text-3xl sm:text-5xl text-white leading-tight">
-              Pengalaman pemohon &amp; instansi mitra
+              Pengalaman pemohon &amp; masyarakat Purworejo
             </h2>
           </div>
 

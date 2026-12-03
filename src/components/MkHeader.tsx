@@ -41,7 +41,7 @@ export const MkHeader: React.FC<MkHeaderProps> = ({ onOpenKkprCalc, onOpenGisMap
             </div>
             <div>
               <span className="font-onest font-black text-lg sm:text-xl tracking-tight text-[#0A2129]">
-                SITARU <span className="font-normal text-[#5d6f76]">Vision Studio</span>
+                SITARU <span className="font-normal text-[#5d6f76]">Kab. Purworejo</span>
               </span>
             </div>
           </a>
@@ -115,7 +115,7 @@ export const MkHeader: React.FC<MkHeaderProps> = ({ onOpenKkprCalc, onOpenGisMap
         <div className="fixed inset-0 z-[100] bg-[#0A2129] text-white flex flex-col justify-between p-6 sm:p-12 animate-in fade-in duration-300">
           <div className="flex items-center justify-between border-b border-white/10 pb-6">
             <span className="font-onest font-black text-xl text-white">
-              SITARU <span className="text-[#00FFAF]">Vision Studio</span>
+              SITARU <span className="text-[#00FFAF]">Kab. Purworejo</span>
             </span>
             <button
               onClick={() => {
@@ -140,7 +140,7 @@ export const MkHeader: React.FC<MkHeaderProps> = ({ onOpenKkprCalc, onOpenGisMap
                     }}
                     className="font-onest font-black text-3xl sm:text-5xl text-[#00FFAF] hover:text-[#00e59d] transition-colors inline-flex items-center gap-4 text-left cursor-pointer"
                   >
-                    <span>Cek ITR (Peta Spasial Bone Bolango)</span>
+                    <span>Cek ITR (Peta Spasial Purworejo)</span>
                     <span className="font-mono text-xs text-[#0A2129] bg-[#00FFAF] px-2.5 py-0.5 rounded-full font-bold">
                       LEAFLET PETA
                     </span>
@@ -149,11 +149,11 @@ export const MkHeader: React.FC<MkHeaderProps> = ({ onOpenKkprCalc, onOpenGisMap
               )}
               {[
                 { label: 'Beranda', href: '#mkh' },
-                { label: 'Pola Ruang RTRW', href: '#projecten', badge: '15' },
-                { label: 'Layanan Zonasi & RDTR', href: '#diensten' },
+                { label: 'Pola Ruang RTRW', href: '#projecten', badge: '18' },
+                { label: 'Layanan Zonasi & RTRW', href: '#diensten' },
                 { label: 'Alur Perizinan KKPR', href: '#werkwijze' },
                 { label: 'Keunggulan Sistem', href: '#keunggulan' },
-                { label: 'Mitra & Regulasi', href: '#regulasi' },
+                { label: 'Dasar Regulasi', href: '#regulasi' },
                 { label: 'FAQ Penataan Ruang', href: '#faq' },
                 { label: 'Kontak & Konsultasi', href: '#contact' },
               ].map((item) => (

@@ -32,10 +32,10 @@ export const GisMapModal: React.FC<GisMapModalProps> = ({
             </div>
             <div>
               <h3 className="font-onest font-black text-xl text-white">
-                Peta Tematik &amp; Radar Poligon Spasial RDTR
+                Peta Tematik &amp; Radar Poligon Spasial RTRW Purworejo
               </h3>
               <p className="font-mono text-xs text-white/50">
-                Data Vektor Skala 1:5.000 Terhubung Server Geodatabase ATR/BPN
+                Data Spasial RTRW Perda No. 10 Tahun 2021 • Kabupaten Purworejo
               </p>
             </div>
           </div>

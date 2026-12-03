@@ -123,7 +123,7 @@ export const MkHorizontalScroll: React.FC<MkHorizontalScrollProps> = ({
           <div className="w-[340px] sm:w-[420px] shrink-0 bg-[#0A2129] text-white rounded-[28px] p-8 sm:p-10 flex flex-col justify-between shadow-xl">
             <div>
               <span className="font-mono text-xs uppercase tracking-widest text-[#00FFAF] block mb-3 font-semibold">
-                RTRW BONE BOLANGO 2021–2041
+                RTRW PURWOREJO 2021–2041
               </span>
               <h2 className="font-onest font-black text-3xl sm:text-4xl text-white mb-2 leading-tight">
                 Pola Ruang <span className="text-[#00FFAF]"><em>Wilayah</em></span>{' '}
@@ -132,7 +132,7 @@ export const MkHorizontalScroll: React.FC<MkHorizontalScrollProps> = ({
                 </span>
               </h2>
               <p className="text-sm text-white/70 font-light leading-relaxed mt-4">
-                Distribusi resmi peruntukan ruang daratan, kawasan lindung taman nasional, lahan pangan abadi (LP2B), dan wisata bahari se-Kabupaten Bone Bolango.
+                Distribusi resmi peruntukan ruang daratan, kawasan lindung geologi &amp; pesisir, lahan sawah abadi KP2B (29.273 Ha), serta koridor industri dan pariwisata Kabupaten Purworejo.
               </p>
             </div>
 

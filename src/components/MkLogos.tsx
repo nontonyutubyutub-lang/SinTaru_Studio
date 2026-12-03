@@ -1,58 +1,48 @@
 import React from 'react';
-import { Shield, Building2, Landmark, Compass, Award, CheckCircle2 } from 'lucide-react';
+import { Shield, Compass, BookOpen, Scale } from 'lucide-react';
 
 export const MkLogos: React.FC = () => {
-  const partners = [
+  const regulations = [
     {
-      name: 'Bappeda-Litbang Kab. Bone Bolango',
-      role: 'Badan Perencanaan Pembangunan & Penataan Ruang Daerah',
-      badge: 'Penyusun RTRW',
-      icon: Landmark,
+      name: 'Perda Kab. Purworejo No. 10 Tahun 2021',
+      role: 'Rencana Tata Ruang Wilayah (RTRW) Kabupaten Purworejo Tahun 2021–2041 beserta lampiran peta pola dan struktur ruang.',
+      badge: 'Regulasi Daerah',
+      icon: BookOpen,
     },
     {
-      name: 'Dinas PUPR & Perkim Kab. Bone Bolango',
-      role: 'Pelaksana Penataan Ruang & Pengendalian Bangunan',
-      badge: 'Rekomendasi Teknis',
-      icon: Building2,
+      name: 'Peraturan Pemerintah No. 21 Tahun 2021',
+      role: 'Penyelenggaraan Penataan Ruang nasional sebagai pedoman penerbitan Kesesuaian Kegiatan Pemanfaatan Ruang (KKPR).',
+      badge: 'Standar Nasional',
+      icon: Scale,
     },
     {
-      name: 'Balai Taman Nasional (TNBNW)',
-      role: 'Pengelola Kawasan Konservasi Bogani Nani Wartabone',
-      badge: 'Zona Konservasi',
-      icon: Shield,
-    },
-    {
-      name: 'Kantor Pertanahan ATR/BPN Bone Bolango',
-      role: 'Sinkronisasi Batas Bidang Tanah & Peta Pola Ruang',
-      badge: 'Geodatabase NIB',
+      name: 'Permen ATR/Kepala BPN No. 13 Tahun 2021',
+      role: 'Pelaksanaan Kesesuaian Kegiatan Pemanfaatan Ruang dan Sinkronisasi Program Pemanfaatan Ruang terintegrasi OSS-RBA.',
+      badge: 'Pedoman KKPR',
       icon: Compass,
     },
     {
-      name: 'Dinas Pertanian & Ketahanan Pangan',
-      role: 'Pengawasan Kawasan Pertanian Pangan Abadi (LP2B)',
-      badge: 'Sawah Abadi',
-      icon: Award,
-    },
-    {
-      name: 'Dinas Pariwisata Kab. Bone Bolango',
-      role: 'Pengembangan Koridor Wisata Bahari Pesisir Selatan',
-      badge: 'Wisata Pesisir',
-      icon: CheckCircle2,
+      name: 'Kepmenhub No. KP 1994 Tahun 2018 (KKOP YIA)',
+      role: 'Ketentuan Kawasan Keselamatan Operasi Penerbangan Bandar Udara Internasional Yogyakarta pada koridor selatan Purworejo.',
+      badge: 'Keselamatan Ruang',
+      icon: Shield,
     },
   ];
 
   return (
-    <section className="py-24 sm:py-32 px-4 sm:px-8 bg-[#F8FAF5] border-t border-[#0A2129]/10">
+    <section id="regulasi" className="py-24 sm:py-32 px-4 sm:px-8 bg-[#F8FAF5] border-t border-[#0A2129]/10">
       <div className="max-w-7xl mx-auto">
+        <span className="font-mono text-xs uppercase tracking-widest text-[#5d6f76] block mb-4 font-semibold">
+          LANDASAN HUKUM PENATAAN RUANG
+        </span>
         <h2 className="font-onest font-black text-3xl sm:text-5xl md:text-6xl text-[#0A2129] leading-tight max-w-4xl mb-16">
-          Sinergi kelembagaan penataan ruang{' '}
-          <span className="accent font-extrabold"><em>Kabupaten Bone Bolango</em></span> dari pegunungan hingga pesisir.
+          Dasar regulasi tata ruang{' '}
+          <span className="accent font-extrabold"><em>Kabupaten Purworejo</em></span> dari pegunungan hingga pesisir.
         </h2>
 
-        {/* 6 Logo / Partner Boxes matching MKVision .brands */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {partners.map((p, idx) => {
-            const Icon = p.icon;
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {regulations.map((reg, idx) => {
+            const Icon = reg.icon;
             return (
               <div
                 key={idx}
@@ -64,21 +54,21 @@ export const MkLogos: React.FC = () => {
                       <Icon className="w-6 h-6" />
                     </div>
                     <span className="font-mono text-[11px] text-[#5d6f76] bg-[#0A2129]/5 px-3 py-1 rounded-full font-semibold">
-                      {p.badge}
+                      {reg.badge}
                     </span>
                   </div>
 
                   <h3 className="font-onest font-bold text-xl text-[#0A2129] mb-2 group-hover:text-[#00a874] transition-colors">
-                    {p.name}
+                    {reg.name}
                   </h3>
 
-                  <p className="text-xs text-[#5d6f76] font-light leading-relaxed">
-                    {p.role}
+                  <p className="text-xs sm:text-sm text-[#5d6f76] font-light leading-relaxed">
+                    {reg.role}
                   </p>
                 </div>
 
                 <div className="pt-6 mt-6 border-t border-[#0A2129]/5 flex items-center justify-between font-mono text-xs text-[#0A2129]/40">
-                  <span>TERHUBUNG SECARA REAL-TIME</span>
+                  <span>ACUAN RESMI RTRW 2021–2041</span>
                   <span className="w-2 h-2 rounded-full bg-[#00FFAF] animate-pulse" />
                 </div>
               </div>

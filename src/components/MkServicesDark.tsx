@@ -15,34 +15,34 @@ export const MkServicesDark: React.FC<MkServicesDarkProps> = ({
 
   const services = [
     {
-      title: 'Peta Pola Ruang Kabupaten Bone Bolango',
+      title: 'Peta Pola Ruang Kabupaten Purworejo',
       caseLabel: 'Kawasan Lindung & Budi Daya',
-      caseName: 'Perda RTRW 2021–2041',
-      desc: 'Penetapan batas peruntukan kawasan lindung konservasi hutan TNBNW dan kawasan budi daya pertanian, permukiman, serta pariwisata.',
+      caseName: 'Perda RTRW No. 10/2021',
+      desc: 'Penetapan batas peruntukan kawasan lindung hutan lindung, kars, suaka pesisir, serta kawasan budi daya pertanian KP2B (29.273 Ha), permukiman, dan industri.',
       icon: Layers,
       action: onOpenGisMap,
     },
     {
       title: 'Struktur Ruang & Jaringan Infrastruktur',
       caseLabel: 'Konektivitas Wilayah',
-      caseName: 'Arteri, GORR & Irigasi',
-      desc: 'Rencana hierarki pusat pelayanan (Suwawa, Kabila, Tapa, Bonepantai) dan jaringan transportasi jalan lingkar luar serta irigasi Lomaya.',
+      caseName: 'PKL Purworejo–Kutoarjo & YIA',
+      desc: 'Rencana hierarki pusat pelayanan (PKL Purworejo & Kutoarjo, 5 PPK, 7 PPL), koridor Jalur Jalan Lintas Selatan (JJLS), jalan tol, rel KA, dan PSN Bendungan Bener.',
       icon: MapPin,
       action: onOpenGisMap,
     },
     {
       title: 'Kawasan Strategis Kabupaten (KSK)',
       caseLabel: 'Prioritas Pembangunan',
-      caseName: 'Konservasi & Pangan Abadi',
-      desc: 'Perlindungan khusus ekologis TN Bogani Nani Wartabone, lahan sawah abadi LP2B, dan koridor wisata bahari pesisir selatan.',
+      caseName: 'Border City YIA, BOB & KPI',
+      desc: 'Pengembangan khusus KSK Border City Purwodadi–Bagelen penyangga Bandara YIA, KSK Pariwisata Badan Otorita Borobudur (Menoreh), serta KSK Industri Selatan.',
       icon: Calculator,
       action: onOpenKkprCalc,
     },
     {
       title: 'Arahan Pengendalian Pemanfaatan Ruang',
-      caseLabel: 'Ketentuan Zonasi',
+      caseLabel: 'Ketentuan Umum Peraturan Zonasi',
       caseName: 'Kepastian Pemanfaatan Lahan',
-      desc: 'Pedoman umum peraturan zonasi, insentif, disinsentif, dan sanksi penataan ruang demi mencegah alih fungsi kawasan lindung.',
+      desc: 'Pedoman peraturan zonasi (KUPZ), batas KKOP Bandara YIA, insentif, disinsentif, dan sanksi guna mencegah alih fungsi lahan sawah KP2B.',
       icon: FileCheck2,
       action: onOpenKkprCalc,
     },
@@ -59,7 +59,7 @@ export const MkServicesDark: React.FC<MkServicesDarkProps> = ({
             INSTRUMEN UTAMA RTRW
           </span>
           <h2 className="font-onest font-black text-3xl sm:text-5xl text-white leading-tight">
-            Pilar penataan <span className="accent"><em>ruang wilayah</em></span> Kabupaten Bone Bolango
+            Pilar penataan <span className="accent"><em>ruang wilayah</em></span> Kabupaten Purworejo
           </h2>
         </div>
 

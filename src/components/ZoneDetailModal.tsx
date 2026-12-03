@@ -143,7 +143,7 @@ export const ZoneDetailModal: React.FC<ZoneDetailModalProps> = ({
         {zone.subZones && zone.subZones.length > 0 && (
           <div className="mb-8">
             <h4 className="font-syne font-bold text-sm uppercase tracking-wider text-white mb-3">
-              Rincian Sub-Zona Detail RDTR
+              Rincian Sub-Zona Detail RTRW Purworejo
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {zone.subZones.map((sub, i) => (
@@ -164,7 +164,7 @@ export const ZoneDetailModal: React.FC<ZoneDetailModalProps> = ({
         {/* Modal Footer Actions */}
         <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="font-mono text-xs text-white/40">
-            Dasar Hukum: Lampiran Perda RDTR & RTRW 2024–2044
+            Dasar Hukum: Perda Kab. Purworejo No. 10 Tahun 2021 (RTRW 2021–2041)
           </p>
 
           <button

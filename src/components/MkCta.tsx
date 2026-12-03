@@ -25,11 +25,11 @@ export const MkCta: React.FC<MkCtaProps> = ({ onOpenKkprCalc }) => {
 
             {/* Title matching MKVision */}
             <h2 className="font-onest font-black text-4xl sm:text-6xl lg:text-7xl text-white leading-[0.95] tracking-tight mb-6">
-              Kesesuaian ruang <span className="accent font-extrabold"><em>Bone Bolango</em></span>.
+              Kesesuaian ruang <span className="accent font-extrabold"><em>Purworejo</em></span>.
             </h2>
 
             <p className="font-onest text-base sm:text-lg text-white/70 font-light leading-relaxed mb-10">
-              Pengecekan mandiri peruntukan kaveling Anda di 18 kecamatan Kabupaten Bone Bolango berdasarkan peta pola ruang resmi Perda RTRW 2021–2041.
+              Pengecekan mandiri peruntukan kaveling Anda di 16 kecamatan Kabupaten Purworejo berdasarkan peta pola ruang resmi Perda RTRW No. 10 Tahun 2021.
             </p>
 
             {/* Action Button matching MKVision .cta-btn */}
@@ -54,7 +54,7 @@ export const MkCta: React.FC<MkCtaProps> = ({ onOpenKkprCalc }) => {
 
             <p className="font-mono text-xs text-white/40 mt-6 flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#00FFAF]" />
-              <span>Hasil telaah instan · Sesuai ketentuan RDTR &amp; PP No. 21 Tahun 2021</span>
+              <span>Hasil telaah instan · Sesuai ketentuan Perda No. 10/2021 &amp; PP No. 21 Tahun 2021</span>
             </p>
           </div>
         </div>

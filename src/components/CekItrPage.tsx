@@ -80,71 +80,51 @@ export interface AturanZonasiItem {
   category: 'Kawasan Lindung' | 'Kawasan Budi Daya';
 }
 
-// DATABASE INFORMASI ZONASI (Berdasarkan PERDA Bone Bolango No. 5 Tahun 2021)
+// DATABASE INFORMASI ZONASI (Berdasarkan PERDA Kabupaten Purworejo No. 10 Tahun 2021)
 export const aturanZonasi: Record<string, AturanZonasiItem> = {
-  // 1. Kode Zona: "TN" (Taman Nasional)
-  TN: {
-    kodeZona: 'TN',
-    namaKawasan: 'Taman Nasional (Bogani Nani Wartabone)',
-    luasTotal: '± 104.859 Hektar',
-    rujukanLuas: 'Pasal 29, Hal 25',
-    lokasi: 'Bulango Ulu, Bulango Timur, Tilongkabila, Suwawa, Suwawa Tengah, Suwawa Timur, Bone Raya, Bone, Pinogu.',
-    rujukanPemanfaatan: 'Pasal 57, Hal 60-62',
+  // 1. Kode Zona: "SP" (Suaka Pesisir & Sempadan Pantai)
+  SP: {
+    kodeZona: 'SP',
+    namaKawasan: 'Kawasan Suaka Pesisir, Mangrove & Sempadan Pantai',
+    luasTotal: '± 919 Hektar (827 Ha Suaka Pesisir, 92 Ha Mangrove)',
+    rujukanLuas: 'Pasal 21 & 24, Perda No. 10/2021',
+    lokasi: 'Pesisir Selatan Kab. Purworejo (Kec. Grabag, Kec. Ngombol, Kec. Purwodadi).',
+    rujukanPemanfaatan: 'Pasal 43 & 44, Perda No. 10/2021',
     ketentuanPemanfaatan: {
       diperbolehkan: [
-        'Penelitian',
-        'Pendidikan konservasi alam'
+        'Pelindung pantai dan penanaman vegetasi mangrove',
+        'Penelitian, pendidikan konservasi & mitigasi bencana pesisir'
       ],
       diperbolehkanBersyarat: [
-        'Wisata alam terbatas dengan menjaga kelestarian fungsi lindung'
+        'Wisata alam pesisir terbatas tanpa bangunan permanen',
+        'Fasilitas keselamatan pelayaran dan dermaga nelayan tradisional'
       ],
       dilarang: [
-        'Merusak bentang alam',
-        'Mengurangi daya dukung lingkungan',
-        'Memanfaatkan biota dilindungi'
+        'Mendirikan bangunan permukiman permanen di sempadan pantai',
+        'Penambangan pasir pantai dan perusakan ekosistem mangrove'
       ],
-      intensitas: 'KDB Maks 10%, KLB Maks 0,1, KDH Min 90%.'
+      jarakAman: 'Sempadan pantai minimal 100 meter dari titik pasang tertinggi.'
     },
-    intensitasBangunan: {
-      kdbMax: 10,
-      klbMax: 0.1,
-      kdhMin: 90,
-      gsbMin: 50
-    },
-    color: '#052e16',
-    borderColor: '#000000',
+    intensitasBangunan: { kdbMax: 0, klbMax: 0, kdhMin: 100, gsbMin: 100 },
+    color: '#38bdf8',
+    borderColor: '#0284c7',
     category: 'Kawasan Lindung'
   },
 
-  // 2. Kode Zona: "HL" (Hutan Lindung)
+  // 2. Kode Zona: "HL" (Hutan Lindung / Lindung Lokal)
   HL: {
     kodeZona: 'HL',
-    namaKawasan: 'Hutan Lindung',
-    luasTotal: '± 15.630 Hektar',
-    rujukanLuas: 'Pasal 26, Hal 24',
-    lokasi: 'Bulango Utara, Bulango Ulu, Botupingge, Suwawa Selatan, Suwawa Timur, Kabila Bone, Bone Pantai, Bone.',
-    rujukanPemanfaatan: 'Pasal 54, Hal 52-53',
+    namaKawasan: 'Kawasan Lindung & Konservasi Ekologis',
+    luasTotal: '± 1.150 Hektar',
+    rujukanLuas: 'Pasal 20–24, Perda No. 10/2021',
+    lokasi: 'Perbukitan Menoreh (Kaligesing, Bener, Loano, Bagelen) dan Pegunungan Utara (Bruno, Kemiri).',
+    rujukanPemanfaatan: 'Pasal 43–44, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: [
-        'Kegiatan konservasi dan perlindungan hutan'
-      ],
-      diperbolehkanBersyarat: [
-        'Wisata alam',
-        'Penelitian',
-        'Pemanfaatan oleh penduduk asli (luasan tetap)',
-        'Latihan militer (tanpa merusak vegetasi)'
-      ],
-      dilarang: [
-        'Penambangan yang merusak akuifer/tanah',
-        'Kegiatan yang mengurangi luas kawasan hutan'
-      ]
+      diperbolehkan: ['Kegiatan konservasi, reboisasi, dan perlindungan tata air DAS'],
+      diperbolehkanBersyarat: ['Wisata alam terbatas', 'Penelitian kehutanan dan lingkungan hidup'],
+      dilarang: ['Penebangan liar dan alih fungsi kawasan lindung menjadi permukiman', 'Penambangan yang merusak struktur tanah & akuifer']
     },
-    intensitasBangunan: {
-      kdbMax: 0,
-      klbMax: 0,
-      kdhMin: 100,
-      gsbMin: 30
-    },
+    intensitasBangunan: { kdbMax: 0, klbMax: 0, kdhMin: 100, gsbMin: 30 },
     color: '#166534',
     borderColor: '#14532d',
     category: 'Kawasan Lindung'
@@ -153,125 +133,72 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
   // 3. Kode Zona: "PK" (Permukiman Perkotaan)
   PK: {
     kodeZona: 'PK',
-    namaKawasan: 'Kawasan Permukiman Perkotaan',
-    luasTotal: '± 4.087 Hektar',
-    rujukanLuas: 'Pasal 38, Hal 29-30',
-    lokasi: 'Suwawa, Tapa, Tilongkabila, Kabila, Bone Raya.',
-    rujukanPemanfaatan: 'Pasal 45, Hal 33-34',
+    namaKawasan: 'Kawasan Permukiman Perkotaan (PKL)',
+    luasTotal: '± 9.654 Hektar',
+    rujukanLuas: 'Pasal 33, Perda No. 10/2021',
+    lokasi: 'Kec. Purworejo, Kutoarjo, Banyuurip, Bayan, Gebang, Loano, Purwodadi, Grabag.',
+    rujukanPemanfaatan: 'Pasal 46, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: [
-        'Pemanfaatan lahan perkotaan dengan fasilitas pemerintahan/swasta'
-      ],
-      wajib: [
-        'Penyediaan RTH minimal 30% (20% publik, 10% privat)'
-      ],
-      intensitas: 'Sedang-tinggi, diperbolehkan bangunan bertingkat.'
+      diperbolehkan: ['Hunian perkotaan, fasilitas pemerintahan, pendidikan, kesehatan, perdagangan dan jasa'],
+      diperbolehkanBersyarat: ['Kegiatan komersial menengah dengan Amdalalin & batas ketinggian KKOP YIA'],
+      wajib: ['Penyediaan Ruang Terbuka Hijau (RTH) minimal 30%'],
+      intensitas: 'KDB Maks 70%, KLB Maks 4,5, KDH Min 30%.'
     },
-    intensitasBangunan: {
-      kdbMax: 60,
-      klbMax: 3.0,
-      kdhMin: 20,
-      gsbMin: 5
-    },
+    intensitasBangunan: { kdbMax: 70, klbMax: 4.5, kdhMin: 30, gsbMin: 8 },
     color: '#e11d48',
     borderColor: '#be123c',
     category: 'Kawasan Budi Daya'
   },
 
-  // 4. Kode Zona: "P-1" (Kawasan Tanaman Pangan)
+  // 4. Kode Zona: "P-1" (Kawasan Tanaman Pangan & KP2B)
   'P-1': {
     kodeZona: 'P-1',
-    namaKawasan: 'Kawasan Tanaman Pangan (KP2B)',
-    luasTotal: '± 3.347 Hektar',
-    rujukanLuas: 'Pasal 33, Hal 27',
-    lokasi: 'Tersebar di 14 Kecamatan (Bulango Utara, Tapa, Bulango Ulu, Bulango Timur, Bulango Selatan, Tilongkabila, Kabila, Suwawa, Suwawa Tengah, Suwawa Selatan, Suwawa Timur, Botupingge, Bone Raya, Pinogu).',
-    rujukanPemanfaatan: 'Pasal 61, Hal 74-75',
+    namaKawasan: 'Kawasan Tanaman Pangan & KP2B',
+    luasTotal: '± 29.785 Hektar (KP2B: 29.273 Ha)',
+    rujukanLuas: 'Pasal 28, Perda No. 10/2021',
+    lokasi: 'Tersebar di seluruh 16 Kecamatan Kabupaten Purworejo (termasuk Banyuurip, Butuh, Pituruh, Ngombol, Grabag, Purwodadi).',
+    rujukanPemanfaatan: 'Pasal 45, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: [
-        'Pertanian tanaman pangan',
-        'Infrastruktur irigasi'
-      ],
-      dilarang: [
-        'Pengembangan kawasan terbangun di lahan irigasi',
-        'Alih fungsi Lahan Pertanian Pangan Berkelanjutan (LP2B)'
-      ],
-      pengecualian: [
-        'Alih fungsi hanya untuk kepentingan umum (jalan, waduk, listrik) dengan syarat menyediakan lahan pengganti'
-      ]
+      diperbolehkan: ['Pertanian tanaman pangan', 'Jaringan irigasi teknis & jalan usaha tani'],
+      dilarang: ['Alih fungsi Lahan Pertanian Pangan Berkelanjutan (KP2B)', 'Pembangunan perumahan atau industri di lahan sawah irigasi'],
+      pengecualian: ['Pembangunan non-pertanian hanya di luar KP2B (KDB maks 40%, KLB maks 0,6, KDH min 60%) atau kepentingan umum dengan lahan pengganti']
     },
-    intensitasBangunan: {
-      kdbMax: 20,
-      klbMax: 0.2,
-      kdhMin: 80,
-      gsbMin: 10
-    },
+    intensitasBangunan: { kdbMax: 40, klbMax: 0.6, kdhMin: 60, gsbMin: 10 },
     color: '#facc15',
     borderColor: '#ca8a04',
     category: 'Kawasan Budi Daya'
   },
 
-  // 5. Kode Zona: "MN" (Pertambangan Mineral)
+  // 5. Kode Zona: "MN" (Pertambangan Mineral & Batuan)
   MN: {
     kodeZona: 'MN',
-    namaKawasan: 'Pertambangan Mineral Logam/Batuan',
-    luasTotal: '± 6.658 Hektar',
-    rujukanLuas: 'Pasal 35, Hal 28',
-    lokasi: 'Bone, Bone Pantai, Bone Raya, Botupingge, Bulawa, Kabila Bone, Suwawa Selatan, Suwawa Timur, Pinogu, dll.',
-    rujukanPemanfaatan: 'Pasal 63, Hal 80-81',
+    namaKawasan: 'Kawasan Pertambangan Mineral Logam / Batuan',
+    luasTotal: '± 96 Hektar (WIUP Batuan)',
+    rujukanLuas: 'Pasal 31, Perda No. 10/2021',
+    lokasi: 'Kecamatan Bagelen dan zona WIUP batuan berizin sesuai RTRW.',
+    rujukanPemanfaatan: 'Pasal 45, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: [
-        'Eksplorasi',
-        'Eksploitasi',
-        'Pengolahan (wajib Izin Usaha Pertambangan)'
-      ],
-      dilarang: [
-        'Penambangan tanpa izin',
-        'Di daerah rawan bencana',
-        'Lereng curam (>40%)',
-        'Tanpa reklamasi pasca tambang'
-      ],
-      jarakAman: '1-2 km dari permukiman (jika pakai peledak) atau minimal 500 meter (tanpa peledak).'
+      diperbolehkan: ['Eksplorasi dan eksploitasi batuan berizin resmi'],
+      dilarang: ['Penambangan tanpa izin', 'Penambangan di zona imbuhan air tanah karst & rawan longsor', 'Tanpa reklamasi pasca tambang'],
+      jarakAman: 'Wajib menjaga jarak aman dari permukiman warga dan sempadan sungai/mata air.'
     },
-    intensitasBangunan: {
-      kdbMax: 30,
-      klbMax: 0.5,
-      kdhMin: 70,
-      gsbMin: 25
-    },
+    intensitasBangunan: { kdbMax: 30, klbMax: 0.5, kdhMin: 70, gsbMin: 25 },
     color: '#57534e',
     borderColor: '#292524',
     category: 'Kawasan Budi Daya'
   },
 
-  // Zona Tambahan RTRW Bone Bolango
-  SP: {
-    kodeZona: 'SP',
-    namaKawasan: 'Sempadan Pantai',
-    luasTotal: '± 717 Hektar',
-    rujukanLuas: 'Pasal 28, Hal 24',
-    lokasi: 'Pesisir Kabila Bone, Bone Pantai, Bulawa, Bone, Bone Raya.',
-    rujukanPemanfaatan: 'Pasal 55, Hal 54-56',
-    ketentuanPemanfaatan: {
-      diperbolehkan: ['Pelindung pantai', 'Penanaman mangrove/vegetasi pantai', 'Fasilitas keselamatan pelayaran'],
-      diperbolehkanBersyarat: ['Pariwisata bahari ramah lingkungan', 'Dermaga nelayan tradisional'],
-      dilarang: ['Pembangunan hunian permanen', 'Penambangan pasir pantai', 'Kegiatan yang mempercepat abrasi pantai']
-    },
-    intensitasBangunan: { kdbMax: 10, klbMax: 0.1, kdhMin: 90, gsbMin: 100 },
-    color: '#38bdf8',
-    borderColor: '#0284c7',
-    category: 'Kawasan Lindung'
-  },
   SS: {
     kodeZona: 'SS',
-    namaKawasan: 'Sempadan Sungai',
-    luasTotal: '± 3.512 Hektar',
-    rujukanLuas: 'Pasal 27, Hal 24',
-    lokasi: 'Koridor sungai DAS Bone, DAS Bulango, dan anak sungai di seluruh kecamatan.',
-    rujukanPemanfaatan: 'Pasal 55, Hal 56-58',
+    namaKawasan: 'Sempadan Sungai & DAS Bogowonto–Jali–Wawar',
+    luasTotal: '± 3.210 Hektar',
+    rujukanLuas: 'Pasal 21, Perda No. 10/2021',
+    lokasi: 'Koridor Sungai Bogowonto, Sungai Jali, Sungai Wawar, dan Sungai Lereng di seluruh kecamatan.',
+    rujukanPemanfaatan: 'Pasal 43, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: ['Reboisasi bantaran', 'Pengendali banjir dan tanggul', 'Bangunan intake air baku'],
-      diperbolehkanBersyarat: ['Jalan inspeksi sungai', 'Jembatan penyeberangan'],
-      dilarang: ['Mendirikan bangunan tempat tinggal', 'Pembuangan limbah cair/padat ke badan air']
+      diperbolehkan: ['Reboisasi bantaran sungai', 'Tanggul pengendali banjir dan bangunan intake air baku'],
+      diperbolehkanBersyarat: ['Jalan inspeksi sungai dan jembatan'],
+      dilarang: ['Mendirikan hunian di bantaran sungai', 'Pembuangan limbah cair atau sampah ke badan sungai']
     },
     intensitasBangunan: { kdbMax: 5, klbMax: 0.1, kdhMin: 95, gsbMin: 50 },
     color: '#0ea5e9',
@@ -280,15 +207,15 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
   },
   DW: {
     kodeZona: 'DW',
-    namaKawasan: 'Kawasan Sekitar Danau/Waduk',
-    luasTotal: '± 450 Hektar',
-    rujukanLuas: 'Pasal 28, Hal 25',
-    lokasi: 'Danau Perintis (Suwawa) dan Waduk Bendungan Bulango Ulu.',
-    rujukanPemanfaatan: 'Pasal 56, Hal 58-60',
+    namaKawasan: 'Kawasan Sekitar Waduk / PSN Bendungan Bener',
+    luasTotal: '± 355 Hektar',
+    rujukanLuas: 'Pasal 21, Perda No. 10/2021',
+    lokasi: 'Kecamatan Bener (Proyek Strategis Nasional Bendungan Bener) dan embung wilayah.',
+    rujukanPemanfaatan: 'Pasal 43, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: ['Konservasi sempadan danau/waduk', 'RTH tepian air'],
-      diperbolehkanBersyarat: ['Wisata tirta terbatas', 'Penelitian hidrologi'],
-      dilarang: ['Keramba apung liar melebihi daya tampung', 'Pencemaran air limbah domestik']
+      diperbolehkan: ['Konservasi sempadan waduk', 'RTH sabuk hijau tepian bendungan'],
+      diperbolehkanBersyarat: ['Wisata tirta terbatas & fasilitas observasi hidrologi'],
+      dilarang: ['Bangunan permanen dalam sempadan 50m dari muka air pasang tertinggi', 'Pencemaran badan air waduk']
     },
     intensitasBangunan: { kdbMax: 10, klbMax: 0.1, kdhMin: 90, gsbMin: 50 },
     color: '#60a5fa',
@@ -297,14 +224,14 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
   },
   'LGE-4': {
     kodeZona: 'LGE-4',
-    namaKawasan: 'Kawasan Imbuhan Air Tanah',
-    luasTotal: '± 1.250 Hektar',
-    rujukanLuas: 'Pasal 30, Hal 26',
-    lokasi: 'Cagar alam geologi dan zona resapan air pegunungan Bone Bolango.',
-    rujukanPemanfaatan: 'Pasal 58, Hal 63-65',
+    namaKawasan: 'Kawasan Imbuhan Air Tanah & Sempadan Mata Air',
+    luasTotal: '59 Titik Mata Air & Karst Menoreh',
+    rujukanLuas: 'Pasal 22–23, Perda No. 10/2021',
+    lokasi: 'Perbukitan Menoreh (Kaligesing, Loano, Bagelen) dan 59 titik mata air tersebar di Purworejo.',
+    rujukanPemanfaatan: 'Pasal 44, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: ['Sumur resapan', 'Penghijauan pohon penyerap air', 'RTH lindung'],
-      dilarang: ['Pengeboran air tanah tak terkendali', 'Penutupan lahan oleh lapisan kedap air']
+      diperbolehkan: ['Sumur resapan, penghijauan pohon penyerap air, dan konservasi karst'],
+      dilarang: ['Pengeboran air tanah atau pembangunan dalam radius 200m sekitar mata air', 'Penutupan lahan oleh lapisan kedap air']
     },
     intensitasBangunan: { kdbMax: 10, klbMax: 0.1, kdhMin: 90, gsbMin: 20 },
     color: '#fef08a',
@@ -313,14 +240,14 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
   },
   CB: {
     kodeZona: 'CB',
-    namaKawasan: 'Cagar Budaya & Spiritual',
-    luasTotal: '± 85 Hektar',
-    rujukanLuas: 'Pasal 31, Hal 26',
-    lokasi: 'Situs makam pahlawan/raja, benteng bersejarah, dan kearifan lokal Suwawa & Tapa.',
-    rujukanPemanfaatan: 'Pasal 59, Hal 65-67',
+    namaKawasan: 'Kawasan Cagar Budaya Kabupaten Purworejo',
+    luasTotal: '17 Titik Situs & Bangunan Cagar Budaya',
+    rujukanLuas: 'Pasal 23, Perda No. 10/2021',
+    lokasi: 'Kec. Purworejo, Kutoarjo, Loano, Bagelen, Kaligesing, Banyuurip.',
+    rujukanPemanfaatan: 'Pasal 44, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: ['Pelestarian cagar budaya', 'Pendidikan sejarah', 'Wisata religi beradab'],
-      dilarang: ['Merusak struktur peninggalan', 'Membangun fisik yang mengubah estetika situs']
+      diperbolehkan: ['Pelestarian cagar budaya, penelitian sejarah, dan wisata budaya'],
+      dilarang: ['Merusak struktur peninggalan sejarah', 'Mendirikan bangunan yang mengganggu nilai visual situs']
     },
     intensitasBangunan: { kdbMax: 20, klbMax: 0.2, kdhMin: 80, gsbMin: 15 },
     color: '#b45309',
@@ -330,14 +257,14 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
   KHP: {
     kodeZona: 'KHP',
     namaKawasan: 'Kawasan Hutan Produksi (HPT / HP)',
-    luasTotal: '± 5.792 Hektar',
-    rujukanLuas: 'Pasal 32, Hal 26',
-    lokasi: 'Suwawa Timur, Pinogu, Bulawa, Bone Raya.',
-    rujukanPemanfaatan: 'Pasal 60, Hal 68-73',
+    luasTotal: '± 3.749 Hektar (HPT 2.863 Ha, HP 886 Ha)',
+    rujukanLuas: 'Pasal 26, Perda No. 10/2021',
+    lokasi: 'Kec. Bruno, Kemiri, Pituruh, Bener, Bagelen, Loano, Kaligesing.',
+    rujukanPemanfaatan: 'Pasal 45, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: ['Pemanfaatan hasil hutan kayu berizin', 'Hasil hutan bukan kayu (HHBK)', 'Agroforestri'],
-      diperbolehkanBersyarat: ['Perhutanan sosial', 'Wisata alam hutan'],
-      dilarang: ['Penebangan liar (illegal logging)', 'Pembakaran lahan hutan']
+      diperbolehkan: ['Pemanfaatan hasil hutan kayu/non-kayu berizin & agroforestri'],
+      diperbolehkanBersyarat: ['Perhutanan sosial dan wisata alam hutan'],
+      dilarang: ['Penebangan liar (illegal logging) dan pembakaran lahan hutan']
     },
     intensitasBangunan: { kdbMax: 5, klbMax: 0.05, kdhMin: 95, gsbMin: 25 },
     color: '#86efac',
@@ -346,16 +273,16 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
   },
   'P-3': {
     kodeZona: 'P-3',
-    namaKawasan: 'Kawasan Perkebunan',
-    luasTotal: '± 18.230 Hektar',
-    rujukanLuas: 'Pasal 34, Hal 27',
-    lokasi: 'Bone Pantai, Bulawa, Bone, Bone Raya, Kabila Bone, Suwawa Selatan, Botupingge.',
-    rujukanPemanfaatan: 'Pasal 62, Hal 76-78',
+    namaKawasan: 'Kawasan Perkebunan & Hortikultura',
+    luasTotal: '± 37.902 Hektar (Perkebunan 25.002 Ha, Hortikultura 12.900 Ha)',
+    rujukanLuas: 'Pasal 28, Perda No. 10/2021',
+    lokasi: 'Kec. Bruno, Kemiri, Kaligesing, Bener, Loano, Gebang, Pituruh, Bagelen.',
+    rujukanPemanfaatan: 'Pasal 45, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: ['Budidaya kelapa, cengkeh, kopi, kakao, pala', 'Pengolahan pasca panen'],
-      dilarang: ['Penggunaan pestisida berlebih yang mencemari air', 'Alih fungsi ke perumahan tanpa izin']
+      diperbolehkan: ['Budidaya kelapa, cengkeh, kopi, kakao, durian, manggis & agroforestri'],
+      dilarang: ['Pembukaan lahan di lereng curam tanpa terasering', 'Pencemaran sumber air baku']
     },
-    intensitasBangunan: { kdbMax: 20, klbMax: 0.2, kdhMin: 80, gsbMin: 10 },
+    intensitasBangunan: { kdbMax: 40, klbMax: 0.6, kdhMin: 60, gsbMin: 10 },
     color: '#ea580c',
     borderColor: '#c2410c',
     category: 'Kawasan Budi Daya'
@@ -363,29 +290,29 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
   'P-4': {
     kodeZona: 'P-4',
     namaKawasan: 'Kawasan Peternakan',
-    luasTotal: '± 1.150 Hektar',
-    rujukanLuas: 'Pasal 34, Hal 28',
-    lokasi: 'Sentra peternakan sapi Bulango Selatan, Bulango Ulu, Tilongkabila, Suwawa.',
-    rujukanPemanfaatan: 'Pasal 62, Hal 78-79',
+    luasTotal: 'Sentra Kambing PE Kaligesing & Ternak Rakyat',
+    rujukanLuas: 'Pasal 28, Perda No. 10/2021',
+    lokasi: 'Kec. Kaligesing, Kemiri, Bruno, Loano, Bener.',
+    rujukanPemanfaatan: 'Pasal 45, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: ['Padang penggembalaan', 'Kandang ternak higienis', 'Pengolahan biogas limbah ternak'],
-      dilarang: ['Pembuangan kotoran langsung ke sungai tanpa pengolahan']
+      diperbolehkan: ['Budidaya kambing Peranakan Etawa (PE), sapi potong, dan biogas limbah ternak'],
+      dilarang: ['Pembuangan limbah ternak langsung ke badan sungai tanpa pengolahan']
     },
-    intensitasBangunan: { kdbMax: 30, klbMax: 0.3, kdhMin: 70, gsbMin: 15 },
+    intensitasBangunan: { kdbMax: 40, klbMax: 0.6, kdhMin: 60, gsbMin: 15 },
     color: '#78350f',
     borderColor: '#451a03',
     category: 'Kawasan Budi Daya'
   },
   'IK-2': {
     kodeZona: 'IK-2',
-    namaKawasan: 'Kawasan Perikanan Budidaya',
-    luasTotal: '± 820 Hektar',
-    rujukanLuas: 'Pasal 36, Hal 28',
-    lokasi: 'Pesisir Teluk Tomini (Bone Pantai, Bone, Bulawa) dan budidaya air tawar Bulango.',
-    rujukanPemanfaatan: 'Pasal 64, Hal 82-84',
+    namaKawasan: 'Kawasan Perikanan Tangkap & Budidaya',
+    luasTotal: '± 332 Hektar',
+    rujukanLuas: 'Pasal 29–30, Perda No. 10/2021',
+    lokasi: 'Pesisir Grabag–Ngombol–Purwodadi (PPI Kertojayan, TPI Pagak, Keburuhan, Jatimalang) serta Gebang & Loano.',
+    rujukanPemanfaatan: 'Pasal 45, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: ['Tambak perikanan ramah lingkungan', 'Balai benih ikan', 'Tempat Pelelangan Ikan (TPI)'],
-      dilarang: ['Penggunaan bahan kimia terlarang/tuba', 'Merusak terumbu karang']
+      diperbolehkan: ['Tambak perikanan ramah lingkungan, TPI/PPI, dan balai benih ikan'],
+      dilarang: ['Penggunaan bahan kimia terlarang dan perusakan sempadan pantai']
     },
     intensitasBangunan: { kdbMax: 30, klbMax: 0.3, kdhMin: 70, gsbMin: 15 },
     color: '#06b6d4',
@@ -394,14 +321,14 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
   },
   PTL: {
     kodeZona: 'PTL',
-    namaKawasan: 'Kawasan Pembangkit Tenaga Listrik',
-    luasTotal: '± 120 Hektar',
-    rujukanLuas: 'Pasal 37, Hal 29',
-    lokasi: 'PLTU Kabila Bone, PLTP Suwawa, PLTMH, Gardu Induk.',
-    rujukanPemanfaatan: 'Pasal 65, Hal 84-86',
+    namaKawasan: 'Kawasan Infrastruktur Ketenagalistrikan',
+    luasTotal: 'Gardu Induk & Koridor SUTT/SUTET',
+    rujukanLuas: 'Pasal 16, Perda No. 10/2021',
+    lokasi: 'Gardu Induk Purworejo/Kutoarjo dan jalur transmisi SUTT 150 kV serta SUTET 500 kV.',
+    rujukanPemanfaatan: 'Pasal 45, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: ['Fasilitas pembangkit listrik dan gardu induk', 'Koridor transmisi SUTT/SUTET'],
-      dilarang: ['Membangun rumah di ruang bebas (ROW) SUTT', 'Aktivitas yang mengganggu keandalan transmisi']
+      diperbolehkan: ['Fasilitas gardu induk dan koridor transmisi SUTT/SUTET'],
+      dilarang: ['Mendirikan hunian di ruang bebas (ROW) jaringan transmisi tegangan tinggi']
     },
     intensitasBangunan: { kdbMax: 50, klbMax: 1.0, kdhMin: 30, gsbMin: 20 },
     color: '#eab308',
@@ -410,32 +337,34 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
   },
   KPI: {
     kodeZona: 'KPI',
-    namaKawasan: 'Kawasan Peruntukan Industri',
-    luasTotal: '± 350 Hektar',
-    rujukanLuas: 'Pasal 37, Hal 29',
-    lokasi: 'Kabila Bone, Bone Raya, Suwawa.',
-    rujukanPemanfaatan: 'Pasal 65, Hal 86-88',
+    namaKawasan: 'Kawasan Peruntukan Industri (KPI)',
+    luasTotal: '± 1.250 Hektar',
+    rujukanLuas: 'Pasal 32, Perda No. 10/2021',
+    lokasi: 'Grabag (498 Ha), Ngombol (294 Ha), Bayan (150 Ha), Purwodadi (130 Ha), Gebang (66 Ha), Bener (62 Ha), Kemiri (42 Ha), Loano (7 Ha).',
+    rujukanPemanfaatan: 'Pasal 46, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: ['Industri pengolahan perikanan & agro', 'Gudang logistik', 'Wajib IPAL terpadu'],
-      dilarang: ['Industri polutif tanpa amdal', 'Membuang limbah B3 tanpa izin']
+      diperbolehkan: ['Industri pengolahan agro, perikanan, manufaktur ramah lingkungan, dan pergudangan'],
+      wajib: ['Penyediaan IPAL terpadu dan sabuk hijau penyangga (KDB Maks 70%, KLB Maks 2,5, KDH Min 30%)'],
+      dilarang: ['Industri polutif tanpa dokumen lingkungan dan pengelolaan limbah B3']
     },
-    intensitasBangunan: { kdbMax: 60, klbMax: 1.8, kdhMin: 20, gsbMin: 15 },
+    intensitasBangunan: { kdbMax: 70, klbMax: 2.5, kdhMin: 30, gsbMin: 15 },
     color: '#c084fc',
     borderColor: '#9333ea',
     category: 'Kawasan Budi Daya'
   },
   W: {
     kodeZona: 'W',
-    namaKawasan: 'Kawasan Pariwisata',
-    luasTotal: '± 680 Hektar',
-    rujukanLuas: 'Pasal 39, Hal 30',
-    lokasi: 'Wisata Olele (Kabila Bone), Hiu Paus Botubarani, Benteng Ulantha (Suwawa), Pemandian Lombongo.',
-    rujukanPemanfaatan: 'Pasal 67, Hal 90-93',
+    namaKawasan: 'Kawasan Pariwisata & KSK Borobudur (BOB)',
+    luasTotal: '± 343 Hektar (40 Desa Wisata & Outline BOB 52 Ha)',
+    rujukanLuas: 'Pasal 34, Perda No. 10/2021',
+    lokasi: 'Kaligesing, Loano, Bener (BOB), Pesisir Jatimalang–Ketawang, serta destinasi sejarah Purworejo.',
+    rujukanPemanfaatan: 'Pasal 46, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: ['Fasilitas rekreasi & akomodasi wisata', 'Pusat cenderamata / UMKM'],
-      dilarang: ['Pembangunan yang merusak estetika alam dan terumbu karang']
+      diperbolehkan: ['Daya tarik wisata alam/budaya/buatan, akomodasi wisata, dan sentra UMKM'],
+      intensitas: 'Dataran tinggi: KDB Maks 20%, KLB 0,2, KDH Min 80%. Dataran rendah: KDB Maks 70%, KLB 2,5, KDH Min 30%.',
+      dilarang: ['Pembangunan yang merusak stabilitas lereng, cagar budaya, dan sempadan pantai']
     },
-    intensitasBangunan: { kdbMax: 40, klbMax: 1.2, kdhMin: 40, gsbMin: 15 },
+    intensitasBangunan: { kdbMax: 40, klbMax: 1.0, kdhMin: 60, gsbMin: 15 },
     color: '#f59e0b',
     borderColor: '#d97706',
     category: 'Kawasan Budi Daya'
@@ -443,15 +372,16 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
   PD: {
     kodeZona: 'PD',
     namaKawasan: 'Kawasan Permukiman Perdesaan',
-    luasTotal: '± 5.420 Hektar',
-    rujukanLuas: 'Pasal 38, Hal 30',
-    lokasi: 'Tersebar di wilayah perdesaan 18 kecamatan Kabupaten Bone Bolango.',
-    rujukanPemanfaatan: 'Pasal 66, Hal 88-90',
+    luasTotal: '± 18.863 Hektar',
+    rujukanLuas: 'Pasal 33, Perda No. 10/2021',
+    lokasi: 'Tersebar di 469 desa pada 16 kecamatan Kabupaten Purworejo.',
+    rujukanPemanfaatan: 'Pasal 46, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: ['Hunian perdesaan kepadatan rendah', 'Fasilitas sosial, puskesmas, sekolah', 'Home industry'],
-      dilarang: ['Alih fungsi lahan LP2B tanpa izin', 'Pencemaran sumber air minum warga']
+      diperbolehkan: ['Hunian perdesaan, fasilitas sosial/kesehatan/pendidikan desa, dan UMKM'],
+      intensitas: 'KDB Maks 65%, KLB Maks 2,5, KDH Min 35%.',
+      dilarang: ['Alih fungsi lahan KP2B tanpa izin dan pencemaran mata air warga']
     },
-    intensitasBangunan: { kdbMax: 50, klbMax: 1.0, kdhMin: 40, gsbMin: 5 },
+    intensitasBangunan: { kdbMax: 65, klbMax: 2.5, kdhMin: 35, gsbMin: 5 },
     color: '#fef08a',
     borderColor: '#eab308',
     category: 'Kawasan Budi Daya'
@@ -459,13 +389,13 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
   HK: {
     kodeZona: 'HK',
     namaKawasan: 'Kawasan Pertahanan dan Keamanan',
-    luasTotal: '± 95 Hektar',
-    rujukanLuas: 'Pasal 40, Hal 31',
-    lokasi: 'Pos Koramil, Polsek, pangkalan militer pertahanan negara.',
-    rujukanPemanfaatan: 'Pasal 68, Hal 94-95',
+    luasTotal: '± 94 Hektar',
+    rujukanLuas: 'Pasal 35, Perda No. 10/2021',
+    lokasi: 'Yonif Mekanis Raider 412/BES (Purworejo), Makodim 0708, Polres, Pos AL Ngombol, & lapangan tembak.',
+    rujukanPemanfaatan: 'Pasal 46, Perda No. 10/2021',
     ketentuanPemanfaatan: {
-      diperbolehkan: ['Instalasi militer, pertahanan, dan kepolisian'],
-      dilarang: ['Aktivitas sipil tanpa izin di zona steril militer']
+      diperbolehkan: ['Instalasi pertahanan TNI AD, TNI AL, dan fasilitas keamanan Polri'],
+      dilarang: ['Aktivitas sipil tanpa izin di kawasan steril pertahanan negara']
     },
     intensitasBangunan: { kdbMax: 40, klbMax: 1.0, kdhMin: 40, gsbMin: 20 },
     color: '#65a30d',
@@ -496,52 +426,29 @@ export const getAturanZonasi = (rawCodeOrFeature: any): AturanZonasiItem => {
     }
   }
 
-  // 1. Check exact matches first
   if (aturanZonasi[code]) {
     return aturanZonasi[code];
   }
 
-  // 2. Normalize common codes
-  if (code.includes('TN') || code.includes('TAMAN NASIONAL') || code.includes('BOGANI') || code.includes('L-TN')) {
-    return aturanZonasi['TN'];
-  }
-  if (code.includes('HL') || code.includes('HUTAN LINDUNG') || code.includes('L-HL')) {
-    return aturanZonasi['HL'];
-  }
-  if (code === 'PK' || code.includes('PERMUKIMAN PERKOTAAN') || code.includes('B-PK')) {
-    return aturanZonasi['PK'];
-  }
-  if (
-    code === 'P-1' ||
-    code === 'P1' ||
-    code.includes('KP2B') ||
-    code.includes('LP2B') ||
-    code.includes('TANAMAN PANGAN') ||
-    code.includes('B-LP2B')
-  ) {
-    return aturanZonasi['P-1'];
-  }
-  if (code.includes('MN') || code.includes('TAMBANG') || code.includes('MINERAL') || code.includes('B-MN')) {
-    return aturanZonasi['MN'];
-  }
-
-  // 3. Fallback matching for other RTRW zones
-  if (code.includes('SP') || code.includes('PANTAI')) return aturanZonasi['SP'];
+  if (code.includes('SP') || code.includes('PANTAI') || code.includes('PESISIR') || code.includes('MANGROVE')) return aturanZonasi['SP'];
+  if (code.includes('HL') || code.includes('HUTAN LINDUNG')) return aturanZonasi['HL'];
+  if (code === 'PK' || code.includes('PERMUKIMAN PERKOTAAN')) return aturanZonasi['PK'];
+  if (code === 'P-1' || code === 'P1' || code.includes('KP2B') || code.includes('LP2B') || code.includes('TANAMAN PANGAN') || code.includes('SAWAH')) return aturanZonasi['P-1'];
+  if (code.includes('MN') || code.includes('TAMBANG') || code.includes('MINERAL') || code.includes('BATUAN')) return aturanZonasi['MN'];
   if (code.includes('SS') || code.includes('SUNGAI')) return aturanZonasi['SS'];
-  if (code.includes('DW') || code.includes('DANAU') || code.includes('WADUK')) return aturanZonasi['DW'];
-  if (code.includes('LGE') || code.includes('AIR TANAH') || code.includes('RESAPAN')) return aturanZonasi['LGE-4'];
+  if (code.includes('DW') || code.includes('DANAU') || code.includes('WADUK') || code.includes('BENDUNGAN')) return aturanZonasi['DW'];
+  if (code.includes('LGE') || code.includes('AIR TANAH') || code.includes('RESAPAN') || code.includes('MATA AIR') || code.includes('KARST')) return aturanZonasi['LGE-4'];
   if (code.includes('CB') || code.includes('CAGAR')) return aturanZonasi['CB'];
-  if (code.includes('KHP') || code.includes('HUTAN PRODUKSI')) return aturanZonasi['KHP'];
-  if (code.includes('P-3') || code.includes('PERKEBUNAN')) return aturanZonasi['P-3'];
+  if (code.includes('KHP') || code.includes('HUTAN PRODUKSI') || code.includes('HPT')) return aturanZonasi['KHP'];
+  if (code.includes('P-3') || code.includes('PERKEBUNAN') || code.includes('HORTIKULTURA')) return aturanZonasi['P-3'];
   if (code.includes('P-4') || code.includes('PETERNAKAN')) return aturanZonasi['P-4'];
   if (code.includes('IK') || code.includes('PERIKANAN')) return aturanZonasi['IK-2'];
   if (code.includes('PTL') || code.includes('LISTRIK')) return aturanZonasi['PTL'];
   if (code.includes('KPI') || code.includes('INDUSTRI')) return aturanZonasi['KPI'];
-  if (code.includes('PARIWISATA') || code === 'W') return aturanZonasi['W'];
+  if (code.includes('PARIWISATA') || code.includes('WISATA') || code === 'W') return aturanZonasi['W'];
   if (code.includes('PERDESAAN') || code === 'PD') return aturanZonasi['PD'];
   if (code.includes('HANKAM') || code.includes('PERTAHANAN') || code === 'HK') return aturanZonasi['HK'];
 
-  // Default fallback to PK
   return aturanZonasi['PK'];
 };
 
@@ -567,7 +474,7 @@ interface ClickedItrResult {
   isOutsideBoneBolango?: boolean;
 }
 
-// 18 Kecamatan with EXACT Hex Colors and Ordered per RTRW Hal. 106
+// 16 Kecamatan Kabupaten Purworejo (Perda No. 10 Tahun 2021 tentang RTRW 2021–2041)
 export interface LegendKecamatanItem {
   name: string;
   codeName: string;
@@ -576,24 +483,22 @@ export interface LegendKecamatanItem {
 }
 
 export const RTRW_HAL_106_KECAMATAN_COLORS: LegendKecamatanItem[] = [
-  { name: 'Kec. Suwawa', codeName: 'Suwawa', colorHex: '#B4CDA0', colorLabel: 'Hijau Teh' },
-  { name: 'Kec. Suwawa Selatan', codeName: 'Suwawa Selatan', colorHex: '#D4E157', colorLabel: 'Hijau Lime' },
-  { name: 'Kec. Suwawa Tengah', codeName: 'Suwawa Tengah', colorHex: '#FFA07A', colorLabel: 'Oranye Terracotta' },
-  { name: 'Kec. Suwawa Timur', codeName: 'Suwawa Timur', colorHex: '#87CEEB', colorLabel: 'Biru Langit Cerah' },
-  { name: 'Kec. Kabila', codeName: 'Kabila', colorHex: '#FFB6C1', colorLabel: 'Merah Muda/Pink Pastel' },
-  { name: 'Kec. Tilongkabila', codeName: 'Tilongkabila', colorHex: '#AFEEEE', colorLabel: 'Hijau Tosca Muda' },
-  { name: 'Kec. Botupingge', codeName: 'Botu Pingge', colorHex: '#D0F0C0', colorLabel: 'Hijau Mint' },
-  { name: 'Kec. Tapa', codeName: 'Tapa', colorHex: '#FA8072', colorLabel: 'Merah Bata Muda/Salmon' },
-  { name: 'Kec. Bulango Timur', codeName: 'Bulango Timur', colorHex: '#C1FFC1', colorLabel: 'Hijau Pupus' },
-  { name: 'Kec. Bulango Selatan', codeName: 'Bulango Selatan', colorHex: '#E6E6FA', colorLabel: 'Ungu Lavender' },
-  { name: 'Kec. Bulango Utara', codeName: 'Bulango Utara', colorHex: '#FFDAB9', colorLabel: 'Oranye Pastel' },
-  { name: 'Kec. Bulango Ulu', codeName: 'Bulango Ulu', colorHex: '#FFFF99', colorLabel: 'Kuning Cerah' },
-  { name: 'Kec. Kabila Bone', codeName: 'Kabila Bone', colorHex: '#8FBC8F', colorLabel: 'Hijau Zaitun Muda' },
-  { name: 'Kec. Bone Raya', codeName: 'Bone Raya', colorHex: '#E0F8D8', colorLabel: 'Hijau Limau Muda' },
-  { name: 'Kec. Bulawa', codeName: 'Bulawa', colorHex: '#98FB98', colorLabel: 'Hijau Muda Pastel' },
-  { name: 'Kec. Bonepantai', codeName: 'Bonepantai', colorHex: '#F5DEB3', colorLabel: 'Krem/Cokelat Muda' },
-  { name: 'Kec. Bone', codeName: 'Bone', colorHex: '#FFFACD', colorLabel: 'Kuning Pucat' },
-  { name: 'Kec. Pinogu', codeName: 'Pinogu', colorHex: '#6B8E23', colorLabel: 'Hijau Tua/Forest Green' },
+  { name: 'Kec. Purworejo', codeName: 'Purworejo', colorHex: '#FFB6C1', colorLabel: 'Merah Muda/Pink Pastel' },
+  { name: 'Kec. Kutoarjo', codeName: 'Kutoarjo', colorHex: '#FA8072', colorLabel: 'Merah Bata Muda/Salmon' },
+  { name: 'Kec. Banyuurip', codeName: 'Banyuurip', colorHex: '#D4E157', colorLabel: 'Hijau Lime' },
+  { name: 'Kec. Bayan', codeName: 'Bayan', colorHex: '#AFEEEE', colorLabel: 'Hijau Tosca Muda' },
+  { name: 'Kec. Grabag', codeName: 'Grabag', colorHex: '#F5DEB3', colorLabel: 'Krem/Cokelat Muda' },
+  { name: 'Kec. Ngombol', codeName: 'Ngombol', colorHex: '#FFFACD', colorLabel: 'Kuning Pucat' },
+  { name: 'Kec. Purwodadi', codeName: 'Purwodadi', colorHex: '#FFDAB9', colorLabel: 'Oranye Pastel' },
+  { name: 'Kec. Bagelen', codeName: 'Bagelen', colorHex: '#87CEEB', colorLabel: 'Biru Langit Cerah' },
+  { name: 'Kec. Kaligesing', codeName: 'Kaligesing', colorHex: '#6B8E23', colorLabel: 'Hijau Tua/Forest Green' },
+  { name: 'Kec. Butuh', codeName: 'Butuh', colorHex: '#FFFF99', colorLabel: 'Kuning Cerah' },
+  { name: 'Kec. Pituruh', codeName: 'Pituruh', colorHex: '#C1FFC1', colorLabel: 'Hijau Pupus' },
+  { name: 'Kec. Kemiri', codeName: 'Kemiri', colorHex: '#98FB98', colorLabel: 'Hijau Muda Pastel' },
+  { name: 'Kec. Bruno', codeName: 'Bruno', colorHex: '#8FBC8F', colorLabel: 'Hijau Zaitun Muda' },
+  { name: 'Kec. Gebang', codeName: 'Gebang', colorHex: '#B4CDA0', colorLabel: 'Hijau Teh' },
+  { name: 'Kec. Loano', codeName: 'Loano', colorHex: '#FFA07A', colorLabel: 'Oranye Terracotta' },
+  { name: 'Kec. Bener', codeName: 'Bener', colorHex: '#E6E6FA', colorLabel: 'Ungu Lavender' },
 ];
 
 export interface PolaRuangCategoryStandard {
@@ -621,76 +526,60 @@ export interface PolaRuangCategoryStandard {
 export const POLA_RUANG_LINDUNG_STANDAR: PolaRuangCategoryStandard[] = [
   {
     code: 'HL',
-    name: 'Hutan Lindung',
+    name: 'Kawasan Lindung & Konservasi Ekologis',
     category: 'lindung',
     color: '#166534',
     borderColor: '#14532d',
     colorLabel: 'Hijau Tua',
-    featureCount: 12,
-    description: 'Perlindungan sistem tata air, pencegah erosi, dan mitigasi banjir.'
+    description: 'Perlindungan kawasan resapan air, lereng curam Perbukitan Menoreh & Pegunungan Serayu Selatan.'
   },
   {
     code: 'SP',
-    name: 'Sempadan Pantai',
+    name: 'Suaka Pesisir, Mangrove & Sempadan Pantai',
     category: 'lindung',
     color: '#38bdf8',
     borderColor: '#0284c7',
     colorLabel: 'Biru Muda',
     patternLabel: 'Pola garis pantai',
-    featureCount: 76,
-    description: 'Sempadan garis pantai dan zona suaka pelestarian ekosistem pesisir Bone Bolango.'
+    description: 'Suaka Pesisir (±827 Ha), Ekosistem Mangrove (±92 Ha), dan sempadan pantai selatan Purworejo.'
   },
   {
     code: 'SS',
-    name: 'Sempadan Sungai',
+    name: 'Sempadan Sungai (Bogowonto, Jali, Wawar)',
     category: 'lindung',
     color: '#0ea5e9',
     borderColor: '#0369a1',
     colorLabel: 'Biru Muda di sepanjang sungai',
-    featureCount: 350,
-    description: 'Sempadan sungai DAS Bone-Bulango menjaga koridor air dan sempadan banjir.'
+    description: 'Perlindungan koridor sungai besar dan kecil (DAS Bogowonto, Jali, Cokroyasan, Wawar).'
   },
   {
     code: 'DW',
-    name: 'Kawasan Sekitar Danau/Waduk',
+    name: 'Kawasan Sekitar Waduk / Bendungan Bener',
     category: 'lindung',
     color: '#60a5fa',
     borderColor: '#2563eb',
     colorLabel: 'Biru Muda',
-    featureCount: 17,
-    description: 'Kawasan sempadan dan perlindungan sekitar danau serta badan air waduk.'
+    description: 'Zona perlindungan sempadan PSN Bendungan Bener (Kec. Bener) dan embung strategis.'
   },
   {
     code: 'LGE-4',
-    name: 'Kawasan Imbuhan Air Tanah',
+    name: 'Cagar Alam Geologi & Sekitar Mata Air',
     category: 'lindung',
     color: '#fef08a',
     borderColor: '#ca8a04',
     colorLabel: 'Kuning Pucat',
-    patternLabel: 'Pola tertentu (garis aksen resapan)',
-    featureCount: 48,
-    description: 'Kawasan imbuhan air tanah, cagar alam geologi, dan zona resapan air tanah.'
-  },
-  {
-    code: 'TN',
-    name: 'Taman Nasional',
-    category: 'lindung',
-    color: '#052e16',
-    borderColor: '#000000',
-    colorLabel: 'Hijau Gelap/Hitam',
-    featureCount: 25,
-    description: 'Taman Nasional Bogani Nani Wartabone (TNBNW) & suaka alam konservasi keanekaragaman hayati.'
+    patternLabel: 'Pola garis aksen resapan',
+    description: 'Pelindungan 59 titik mata air, bentang alam karst Kaligesing, dan kawasan imbuhan air tanah.'
   },
   {
     code: 'CB',
-    name: 'Cagar Budaya',
+    name: 'Kawasan Cagar Budaya (17 Situs)',
     category: 'lindung',
     color: '#b45309',
     borderColor: '#78350f',
     colorLabel: 'Simbol khusus (titik/ikon)',
     icon: '🏛️',
-    featureCount: 22,
-    description: 'Kawasan cagar budaya, sejarah, dan nilai kearifan lokal spiritual.'
+    description: '17 situs cagar budaya Kabupaten Purworejo (Masjid Agung, Museum Tosan Aji, Pendopo, dll.).'
   }
 ];
 
@@ -702,76 +591,68 @@ export const POLA_RUANG_BUDIDAYA_STANDAR: PolaRuangCategoryStandard[] = [
     color: '#86efac',
     borderColor: '#22c55e',
     colorLabel: 'Hijau Muda',
-    featureCount: 18,
     subcategories: [
       {
         code: 'HPT',
-        name: 'Hutan Produksi Terbatas',
+        name: 'Hutan Produksi Terbatas (±2.863 Ha)',
         color: '#86efac',
         borderColor: '#22c55e',
-        colorLabel: 'Hijau Muda Pastel',
-        featureCount: 14
+        colorLabel: 'Hijau Muda Pastel'
       },
       {
         code: 'HP',
-        name: 'Hutan Produksi Tetap',
+        name: 'Hutan Produksi Tetap (±886 Ha)',
         color: '#4ade80',
         borderColor: '#16a34a',
-        colorLabel: 'Hijau Daun Terang',
-        featureCount: 4
+        colorLabel: 'Hijau Daun Terang'
       }
     ],
-    description: 'Kawasan hutan produksi lestari pemanfaatan hasil hutan kayu dan non-kayu.'
+    description: 'Hutan Produksi Terbatas (2.863 Ha) dan Hutan Produksi Tetap (886 Ha) di wilayah perbukitan utara & timur.'
   },
   {
     code: 'P-1',
-    name: 'Kawasan Tanaman Pangan',
+    name: 'Kawasan Tanaman Pangan (KP2B ±29.273 Ha)',
     category: 'budidaya',
     color: '#facc15',
     borderColor: '#ca8a04',
     colorLabel: 'Kuning Terang',
-    featureCount: 126,
-    description: 'Lahan Pertanian Pangan Berkelanjutan (LP2B) produktif dilindungi.'
+    description: 'Kawasan Pertanian Pangan Berkelanjutan (KP2B ±29.273 Ha dari ±29.785 Ha tanaman pangan) di 16 kecamatan.'
   },
   {
     code: 'P-3',
-    name: 'Kawasan Perkebunan',
+    name: 'Kawasan Perkebunan & Hortikultura',
     category: 'budidaya',
     color: '#ea580c',
     borderColor: '#c2410c',
     colorLabel: 'Oranye/Cokelat Muda',
-    featureCount: 401,
-    description: 'Kawasan budidaya perkebunan rakyat (kelapa, cengkeh, kopi, kakao).'
+    description: 'Kawasan perkebunan (±25.002 Ha) dan hortikultura (±12.900 Ha: durian, manggis, kelapa).'
   },
   {
     code: 'P-4',
-    name: 'Kawasan Peternakan',
+    name: 'Kawasan Peternakan (±405 Ha)',
     category: 'budidaya',
     color: '#78350f',
     borderColor: '#451a03',
     colorLabel: 'Cokelat',
-    featureCount: 23,
-    description: 'Pengembangan kawasan sentra peternakan sapi dan ternak rakyat.'
+    description: 'Sentra peternakan Kambing Peranakan Etawa (Kaligesing) dan ternak unggulan di Loano & Pituruh.'
   },
   {
     code: 'IK-2',
-    name: 'Kawasan Perikanan Budidaya',
+    name: 'Kawasan Perikanan Budidaya (±1.137 Ha)',
     category: 'budidaya',
     color: '#06b6d4',
     borderColor: '#0891b2',
     colorLabel: 'Biru Muda/Cyan',
-    featureCount: 26,
-    description: 'Budidaya perikanan air tawar/laut, sentra pengolahan, dan pelabuhan perikanan.'
+    description: 'Tambak udang & budidaya ikan pesisir selatan serta PPI Kertojayan Grabag.'
   },
   {
     code: 'MN',
-    name: 'Kawasan Pertambangan Mineral',
+    name: 'Kawasan Pertambangan Batuan (±96 Ha)',
     category: 'budidaya',
     color: '#57534e',
     borderColor: '#292524',
     colorLabel: 'Abu-abu/Cokelat Tua',
-    featureCount: 77,
-    description: 'Wilayah peruntukan pertambangan mineral logam dan batuan berizin.'
+    description: 'Wilayah Izin Usaha Pertambangan (WIUP) komoditas batuan di Kecamatan Bagelen sesuai Perda 10/2021.'
   },
   {
     code: 'PTL',
@@ -781,60 +662,54 @@ export const POLA_RUANG_BUDIDAYA_STANDAR: PolaRuangCategoryStandard[] = [
     borderColor: '#ca8a04',
     colorLabel: 'Simbol khusus (ikon listrik)',
     icon: '⚡',
-    featureCount: 2,
-    description: 'Infrastruktur pembangkit dan koridor transmisi energi kelistrikan.'
+    description: 'Gardu Induk Purworejo 150 kV, PLTM/PLTA Bendungan Bener, dan jaringan SUTT.'
   },
   {
     code: 'KPI',
-    name: 'Kawasan Peruntukan Industri',
+    name: 'Kawasan Peruntukan Industri (±1.250 Ha)',
     category: 'budidaya',
     color: '#c084fc',
     borderColor: '#9333ea',
     colorLabel: 'Merah Muda/Ungu',
-    featureCount: 38,
-    description: 'Sentra kawasan industri besar, menengah, kecil, dan pengolahan perikanan.'
+    description: 'KSK Industri selatan (Grabag 498 Ha, Ngombol 294 Ha, Bayan 150 Ha, Purwodadi 130 Ha, dll.).'
   },
   {
     code: 'W',
-    name: 'Kawasan Pariwisata',
+    name: 'Kawasan Pariwisata & KSPN BOB',
     category: 'budidaya',
     color: '#f59e0b',
     borderColor: '#d97706',
     colorLabel: 'Kuning/Oranye dengan pola',
     patternLabel: 'Pola arsiran wisata',
-    featureCount: 36,
-    description: 'Kawasan daya tarik pariwisata alam, budaya, dan buatan / pesisir laut.'
+    description: 'Otorita Pariwisata Borobudur (BOB) Perbukitan Menoreh, Goa Seplawan, & Pantai Jatimalang–Ketawang.'
   },
   {
     code: 'PK',
-    name: 'Permukiman Perkotaan',
+    name: 'Permukiman Perkotaan (±9.654 Ha)',
     category: 'budidaya',
     color: '#e11d48',
     borderColor: '#be123c',
     colorLabel: 'Merah/Pink',
-    featureCount: 794,
-    description: 'Kawasan permukiman perkotaan padat fasilitas (Suwawa, Kabila, Tilongkabila, Tapa).'
+    description: 'Kawasan permukiman perkotaan PKL Purworejo, PKL Kutoarjo, dan koridor Bayan–Purwodadi (Border City YIA).'
   },
   {
     code: 'PD',
-    name: 'Permukiman Perdesaan',
+    name: 'Permukiman Perdesaan (±18.863 Ha)',
     category: 'budidaya',
     color: '#fef9c3',
     borderColor: '#eab308',
     colorLabel: 'Kuning Pucat',
-    featureCount: 140,
-    description: 'Lingkungan hunian perdesaan agropolitan berbasis komunitas.'
+    description: 'Kawasan permukiman perdesaan tersebar di 469 desa pada 16 kecamatan Kabupaten Purworejo.'
   },
   {
     code: 'HK',
-    name: 'Kawasan Pertahanan dan Keamanan',
+    name: 'Kawasan Pertahanan dan Keamanan (±71 Ha)',
     category: 'budidaya',
     color: '#65a30d',
     borderColor: '#3f6212',
     colorLabel: 'Hijau Zaitun dengan pola',
     patternLabel: 'Pola garis pertahanan',
-    featureCount: 4,
-    description: 'Instalasi pangkalan militer dan pos komando kepolisian (TNI/Polri).'
+    description: 'Instalasi TNI/Polri (Yonif Mekanis 412, Secata Rindam IV/Diponegoro, Kodim 0708, Polres Purworejo).'
   }
 ];
 
@@ -859,43 +734,30 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
   const j = (p.JNSSPR || '').toLowerCase();
   const o1 = (p.ORDE01 || '').toLowerCase();
 
-  // HL - Hutan Lindung: Warna Hijau Tua
-  if (n.includes('hutan lindung') || (o1.includes('lindung') && n.includes('hutan') && !n.includes('produksi'))) {
+  // HL - Hutan Lindung / Kawasan Lindung: Warna Hijau Tua
+  if (n.includes('hutan lindung') || n.includes('lindung setempat') || (o1.includes('lindung') && n.includes('hutan') && !n.includes('produksi'))) {
     return {
       code: 'HL',
-      name: 'Hutan Lindung',
+      name: 'Kawasan Lindung & Konservasi Ekologis',
       category: 'lindung' as const,
       color: '#166534',
       borderColor: '#14532d',
       colorLabel: 'Hijau Tua',
-      description: 'Perlindungan sistem tata air, pencegah erosi, dan mitigasi banjir.'
+      description: 'Perlindungan kawasan resapan air, lereng curam Perbukitan Menoreh & Pegunungan Serayu Selatan.'
     };
   }
 
-  // TN - Taman Nasional: Warna Hijau Gelap/Hitam
-  if (n.includes('taman nasional') || n.includes('tnbnw') || n.includes('bogani nani')) {
-    return {
-      code: 'TN',
-      name: 'Taman Nasional',
-      category: 'lindung' as const,
-      color: '#052e16',
-      borderColor: '#000000',
-      colorLabel: 'Hijau Gelap/Hitam',
-      description: 'Taman Nasional Bogani Nani Wartabone (TNBNW) & suaka alam konservasi hayati.'
-    };
-  }
-
-  // SP - Sempadan Pantai: Warna Biru Muda dengan pola garis pantai
-  if (n.includes('sempadan pantai') || n.includes('suaka pesisir') || (n.includes('pantai') && !n.includes('bonepantai'))) {
+  // SP - Suaka Pesisir, Mangrove & Sempadan Pantai: Warna Biru Muda dengan pola garis pantai
+  if (n.includes('sempadan pantai') || n.includes('suaka pesisir') || n.includes('mangrove') || n.includes('pantai')) {
     return {
       code: 'SP',
-      name: 'Sempadan Pantai',
+      name: 'Suaka Pesisir, Mangrove & Sempadan Pantai',
       category: 'lindung' as const,
       color: '#38bdf8',
       borderColor: '#0284c7',
       dashArray: '5, 3',
       colorLabel: 'Biru Muda (Pola Garis Pantai)',
-      description: 'Sempadan garis pantai dan zona suaka ekosistem pesisir.'
+      description: 'Sempadan garis pantai selatan, suaka pesisir (±827 Ha), dan ekosistem mangrove (±92 Ha).'
     };
   }
 
@@ -908,39 +770,39 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
       color: '#0ea5e9',
       borderColor: '#0369a1',
       colorLabel: 'Biru Muda di sepanjang sungai',
-      description: 'Sempadan koridor sungai DAS Bone-Bulango untuk kelestarian sempadan air.'
+      description: 'Sempadan koridor sungai DAS Bogowonto, Jali, Cokroyasan, dan Wawar.'
     };
   }
 
-  // DW - Kawasan Sekitar Danau/Waduk: Warna Biru Muda
-  if (n.includes('danau') || n.includes('waduk')) {
+  // DW - Kawasan Sekitar Waduk / Bendungan Bener: Warna Biru Muda
+  if (n.includes('danau') || n.includes('waduk') || n.includes('bendungan')) {
     return {
       code: 'DW',
-      name: 'Kawasan Sekitar Danau/Waduk',
+      name: 'Kawasan Sekitar Waduk / Bendungan',
       category: 'lindung' as const,
       color: '#60a5fa',
       borderColor: '#2563eb',
       colorLabel: 'Biru Muda',
-      description: 'Kawasan perlindungan perairan danau dan sempadan waduk.'
+      description: 'Kawasan perlindungan sempadan PSN Bendungan Bener dan badan air waduk.'
     };
   }
 
-  // LGE-4 - Kawasan Imbuhan Air Tanah: Warna Kuning Pucat dengan pola tertentu
-  if (n.includes('cagar alam geologi') || n.includes('resapan air') || n.includes('mata air') || n.includes('imbuhan') || n.includes('lge-4')) {
+  // LGE-4 - Cagar Alam Geologi & Sekitar Mata Air: Warna Kuning Pucat dengan pola tertentu
+  if (n.includes('cagar alam geologi') || n.includes('geologi') || n.includes('karst') || n.includes('resapan air') || n.includes('mata air') || n.includes('imbuhan') || n.includes('lge-4')) {
     return {
       code: 'LGE-4',
-      name: 'Kawasan Imbuhan Air Tanah',
+      name: 'Cagar Alam Geologi & Sekitar Mata Air',
       category: 'lindung' as const,
       color: '#fef08a',
       borderColor: '#ca8a04',
       dashArray: '4, 2',
       colorLabel: 'Kuning Pucat (Pola Tertentu)',
-      description: 'Kawasan imbuhan air tanah, cagar alam geologi, dan zona resapan air.'
+      description: 'Perlindungan 59 mata air, bentang alam karst Kaligesing, dan kawasan imbuhan air tanah.'
     };
   }
 
   // CB - Cagar Budaya: Simbol khusus (biasanya titik/ikon)
-  if (n.includes('cagar budaya') || n.includes('spiritual') || n.includes('kearifan lokal') || n.includes('cb')) {
+  if (n.includes('cagar budaya') || n.includes('situs') || n.includes('cb')) {
     return {
       code: 'CB',
       name: 'Cagar Budaya',
@@ -949,7 +811,7 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
       borderColor: '#78350f',
       icon: '🏛️',
       colorLabel: 'Simbol Khusus (Titik/Ikon Cagar Budaya)',
-      description: 'Kawasan cagar budaya, sejarah, dan nilai kearifan lokal spiritual.'
+      description: 'Kawasan dan 17 situs cagar budaya Kabupaten Purworejo.'
     };
   }
 
@@ -963,7 +825,7 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
       color: '#86efac',
       borderColor: '#22c55e',
       colorLabel: 'Hijau Muda (HPT)',
-      description: 'Kawasan Hutan Produksi Terbatas (HPT).'
+      description: 'Kawasan Hutan Produksi Terbatas (±2.863 Ha).'
     };
   }
   if (n.includes('hutan produksi')) {
@@ -975,33 +837,33 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
       color: '#4ade80',
       borderColor: '#16a34a',
       colorLabel: 'Hijau Muda (HP)',
-      description: 'Kawasan Hutan Produksi Tetap (HP).'
+      description: 'Kawasan Hutan Produksi Tetap (±886 Ha).'
     };
   }
 
   // P-1 - Kawasan Tanaman Pangan: Warna Kuning Terang
-  if (n.includes('tanaman pangan') || n.includes('lahan pangan') || n.includes('sawah') || n.includes('p-1') || n.includes('lp2b')) {
+  if (n.includes('tanaman pangan') || n.includes('lahan pangan') || n.includes('sawah') || n.includes('p-1') || n.includes('kp2b') || n.includes('lp2b')) {
     return {
       code: 'P-1',
-      name: 'Kawasan Tanaman Pangan',
+      name: 'Kawasan Tanaman Pangan (KP2B)',
       category: 'budidaya' as const,
       color: '#facc15',
       borderColor: '#ca8a04',
       colorLabel: 'Kuning Terang',
-      description: 'Lahan Pertanian Pangan Berkelanjutan (LP2B) produktif.'
+      description: 'Kawasan Pertanian Pangan Berkelanjutan (KP2B ±29.273 Ha).'
     };
   }
 
-  // P-3 - Kawasan Perkebunan: Warna Oranye/Cokelat Muda
-  if (n.includes('perkebunan') || n.includes('p-3')) {
+  // P-3 - Kawasan Perkebunan & Hortikultura: Warna Oranye/Cokelat Muda
+  if (n.includes('perkebunan') || n.includes('hortikultura') || n.includes('p-3')) {
     return {
       code: 'P-3',
-      name: 'Kawasan Perkebunan',
+      name: 'Kawasan Perkebunan & Hortikultura',
       category: 'budidaya' as const,
       color: '#ea580c',
       borderColor: '#c2410c',
       colorLabel: 'Oranye/Cokelat Muda',
-      description: 'Kawasan perkebunan rakyat komoditas kelapa, kopi, cengkeh, dan kakao.'
+      description: 'Kawasan perkebunan (±25.002 Ha) dan hortikultura (±12.900 Ha).'
     };
   }
 
@@ -1014,7 +876,7 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
       color: '#78350f',
       borderColor: '#451a03',
       colorLabel: 'Cokelat',
-      description: 'Kawasan budidaya dan padang penggembalaan peternakan.'
+      description: 'Sentra peternakan Kambing PE Kaligesing & ternak produktif (±405 Ha).'
     };
   }
 
@@ -1027,25 +889,25 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
       color: '#06b6d4',
       borderColor: '#0891b2',
       colorLabel: 'Biru Muda/Cyan',
-      description: 'Kawasan budidaya perikanan air tawar/laut dan pelabuhan perikanan.'
+      description: 'Kawasan perikanan tangkap & budidaya tambak pesisir (±1.137 Ha).'
     };
   }
 
-  // MN - Kawasan Pertambangan Mineral: Warna Abu-abu/Cokelat Tua
+  // MN - Kawasan Pertambangan Batuan: Warna Abu-abu/Cokelat Tua
   if (n.includes('pertambangan') || n.includes('mineral') || n.includes('batuan') || n.includes('mn')) {
     return {
       code: 'MN',
-      name: 'Kawasan Pertambangan Mineral',
+      name: 'Kawasan Pertambangan Batuan',
       category: 'budidaya' as const,
       color: '#57534e',
       borderColor: '#292524',
       colorLabel: 'Abu-abu/Cokelat Tua',
-      description: 'Wilayah peruntukan pertambangan mineral logam dan batuan berizin.'
+      description: 'Wilayah peruntukan pertambangan batuan berizin (±96 Ha di Kec. Bagelen).'
     };
   }
 
   // PTL - Kawasan Pembangkit Tenaga Listrik: Simbol khusus (ikon listrik)
-  if (n.includes('pembangkit') || n.includes('listrik') || n.includes('ptl') || n.includes('plta') || n.includes('pltu')) {
+  if (n.includes('pembangkit') || n.includes('listrik') || n.includes('ptl') || n.includes('plta') || n.includes('pltm')) {
     return {
       code: 'PTL',
       name: 'Kawasan Pembangkit Tenaga Listrik',
@@ -1054,7 +916,7 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
       borderColor: '#ca8a04',
       icon: '⚡',
       colorLabel: 'Simbol Khusus (Ikon Listrik ⚡)',
-      description: 'Infrastruktur pembangkit dan transmisi tenaga listrik.'
+      description: 'Infrastruktur Gardu Induk 150 kV dan jaringan kelistrikan.'
     };
   }
 
@@ -1067,7 +929,7 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
       color: '#c084fc',
       borderColor: '#9333ea',
       colorLabel: 'Merah Muda/Ungu',
-      description: 'Sentra kawasan industri besar, menengah, dan industri kecil perikanan/agro.'
+      description: 'Kawasan Peruntukan Industri (±1.250 Ha) koridor selatan Purworejo.'
     };
   }
 
@@ -1081,7 +943,7 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
       borderColor: '#d97706',
       dashArray: '5, 2',
       colorLabel: 'Kuning/Oranye dengan Pola',
-      description: 'Kawasan pariwisata alam, budaya, dan buatan / pesisir.'
+      description: 'Kawasan pariwisata strategis BOB Menoreh, Goa Seplawan, & pesisir selatan.'
     };
   }
 
@@ -1094,7 +956,7 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
       color: '#e11d48',
       borderColor: '#be123c',
       colorLabel: 'Merah/Pink',
-      description: 'Kawasan permukiman perkotaan Suwawa, Kabila, Tilongkabila, Tapa.'
+      description: 'Kawasan permukiman perkotaan PKL Purworejo, PKL Kutoarjo, dan Border City YIA.'
     };
   }
 
@@ -1107,7 +969,7 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
       color: '#fef9c3',
       borderColor: '#ca8a04',
       colorLabel: 'Kuning Pucat',
-      description: 'Kawasan permukiman perdesaan masyarakat agropolitan.'
+      description: 'Kawasan permukiman perdesaan Kabupaten Purworejo (±18.863 Ha).'
     };
   }
 
@@ -1121,7 +983,7 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
       borderColor: '#3f6212',
       dashArray: '4, 4',
       colorLabel: 'Hijau Zaitun dengan Pola',
-      description: 'Pangkalan pertahanan dan keamanan serta pos komando TNI/Polri.'
+      description: 'Kawasan pertahanan dan keamanan TNI/Polri Kabupaten Purworejo (±71 Ha).'
     };
   }
 
@@ -1192,10 +1054,10 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
   const [measurePoints, setMeasurePoints] = useState<L.LatLng[]>([]);
   const [measureDistance, setMeasureDistance] = useState<number | null>(null);
 
-  // Live Coordinates at bottom right
+  // Live Coordinates at bottom right (Kabupaten Purworejo)
   const [cursorCoords, setCursorCoords] = useState<{ lat: number; lng: number }>({
-    lat: 0.5340,
-    lng: 123.2300,
+    lat: -7.7075,
+    lng: 110.0153,
   });
 
   // Selected ITR & Modals
@@ -1205,59 +1067,57 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
   const [isUploadModalOpen, setIsUploadModalOpen] = useState<boolean>(false);
   const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
 
-  // Exact Symbology mapping based on BAGIAN 1 (Hal. 106)
+  // Exact Symbology mapping for 16 Kecamatan Kabupaten Purworejo
   const getKecamatanColor = (adm3_name: string): string => {
-    const norm = adm3_name.toLowerCase().replace(/[^a-z0-9]/g, '');
-    if (norm === 'bonepantai') return '#F5DEB3';
-    if (norm === 'kabilabone') return '#8FBC8F';
-    if (norm === 'bulawa') return '#98FB98';
-    if (norm === 'bone') return '#FFFACD';
-    if (norm === 'boneraya') return '#E0F8D8';
-    if (norm === 'kabila') return '#FFB6C1';
-    if (norm === 'tilongkabila') return '#AFEEEE';
-    if (norm === 'botupingge') return '#D0F0C0';
-    if (norm === 'tapa') return '#FA8072';
-    if (norm === 'bulangoselatan') return '#E6E6FA';
-    if (norm === 'bulangotimur') return '#C1FFC1';
-    if (norm === 'bulangoutara') return '#FFDAB9';
-    if (norm === 'bulangoulu') return '#FFFF99';
-    if (norm === 'suwawa') return '#B4CDA0';
-    if (norm === 'suwawatengah') return '#FFA07A';
-    if (norm === 'suwawaselatan') return '#D4E157';
-    if (norm === 'suwawatimur') return '#87CEEB';
-    if (norm === 'pinogu') return '#6B8E23';
+    const norm = adm3_name.toLowerCase().replace(/^kecamatan\s+|^kec\.?\s+/i, '').replace(/[^a-z0-9]/g, '');
+    if (norm === 'purworejo') return '#FFB6C1';
+    if (norm === 'kutoarjo') return '#FA8072';
+    if (norm === 'banyuurip') return '#D4E157';
+    if (norm === 'bayan') return '#AFEEEE';
+    if (norm === 'grabag') return '#F5DEB3';
+    if (norm === 'ngombol') return '#FFFACD';
+    if (norm === 'purwodadi') return '#FFDAB9';
+    if (norm === 'bagelen') return '#87CEEB';
+    if (norm === 'kaligesing') return '#6B8E23';
+    if (norm === 'butuh') return '#FFFF99';
+    if (norm === 'pituruh') return '#C1FFC1';
+    if (norm === 'kemiri') return '#98FB98';
+    if (norm === 'bruno') return '#8FBC8F';
+    if (norm === 'gebang') return '#B4CDA0';
+    if (norm === 'loano') return '#FFA07A';
+    if (norm === 'bener') return '#E6E6FA';
     return '#B4CDA0';
   };
 
-  // Color mapping for Pola Ruang mode (RTRW 2021-2041 Standards)
+  // Color mapping for Pola Ruang mode (Perda Kab. Purworejo No. 10 Tahun 2021)
   const getPolaRuangColor = (adm3_name: string): { color: string; label: string } => {
-    const norm = adm3_name.toLowerCase().replace(/[^a-z0-9]/g, '');
-    if (norm === 'pinogu' || norm === 'suwawatimur' || norm === 'bulangoulu') {
-      return { color: '#052e16', label: 'TN (Taman Nasional Bogani Nani Wartabone)' };
+    const norm = adm3_name.toLowerCase().replace(/^kecamatan\s+|^kec\.?\s+/i, '').replace(/[^a-z0-9]/g, '');
+    if (norm === 'kaligesing' || norm === 'bruno' || norm === 'bener') {
+      return { color: '#166534', label: 'HL & W (Kawasan Lindung, Resapan Menoreh & Bendungan Bener)' };
     }
-    if (norm === 'boneraya' || norm === 'bulawa' || norm === 'bonepantai' || norm === 'bone') {
-      return { color: '#166534', label: 'HL (Hutan Lindung & Sempadan Pantai SP)' };
+    if (norm === 'grabag' || norm === 'ngombol' || norm === 'purwodadi') {
+      return { color: '#c084fc', label: 'KPI & SP (KSK Industri Selatan & Suaka Pesisir)' };
     }
-    if (norm === 'kabila' || norm === 'tilongkabila' || norm === 'suwawa' || norm === 'tapa') {
-      return { color: '#e11d48', label: 'PK (Permukiman Perkotaan Pusat Kawasan)' };
+    if (norm === 'purworejo' || norm === 'kutoarjo' || norm === 'bayan') {
+      return { color: '#e11d48', label: 'PK (Permukiman Perkotaan PKL)' };
     }
-    return { color: '#facc15', label: 'P-1 (Kawasan Tanaman Pangan LP2B)' };
+    return { color: '#facc15', label: 'P-1 (Kawasan Tanaman Pangan KP2B)' };
   };
 
-  // Color mapping for Struktur Ruang mode
+  // Color mapping for Struktur Ruang mode (Perda Kab. Purworejo No. 10 Tahun 2021)
   const getStrukturRuangColor = (adm3_name: string): { color: string; label: string } => {
-    const norm = adm3_name.toLowerCase().replace(/[^a-z0-9]/g, '');
-    if (norm === 'suwawa') {
-      return { color: '#4f46e5', label: 'Pusat Kegiatan Lokal (PKL) Suwawa' };
+    const norm = adm3_name.toLowerCase().replace(/^kecamatan\s+|^kec\.?\s+/i, '').replace(/[^a-z0-9]/g, '');
+    if (norm === 'purworejo' || norm === 'kutoarjo') {
+      return { color: '#4f46e5', label: 'Pusat Kegiatan Lokal (PKL)' };
     }
-    if (norm === 'kabila' || norm === 'tapa' || norm === 'tilongkabila') {
+    if (norm === 'purwodadi' || norm === 'grabag' || norm === 'kemiri' || norm === 'pituruh' || norm === 'bruno' || norm === 'bener') {
       return { color: '#7c3aed', label: 'Pusat Pelayanan Kawasan (PPK)' };
     }
     return { color: '#475569', label: 'Pusat Pelayanan Lingkungan (PPL)' };
   };
 
   const findMatchingKecamatanPreset = (adm3_name: string): KecamatanBoneBolango => {
-    const cleanName = adm3_name.toLowerCase().replace(/[^a-z]/g, '');
+    const cleanName = adm3_name.toLowerCase().replace(/^kecamatan\s+|^kec\.?\s+/i, '').replace(/[^a-z]/g, '');
     const found = KECAMATAN_BONE_BOLANGO.find((k) => {
       const kClean = k.name.toLowerCase().replace('kecamatan', '').replace(/[^a-z]/g, '');
       return cleanName === kClean || cleanName.includes(kClean) || kClean.includes(cleanName);
@@ -1276,13 +1136,14 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
     return `${deg}°${min}'${sec}"${dir}`;
   };
 
-  // Initialize Leaflet Map
+  // Initialize Leaflet Map (Kabupaten Purworejo)
   useEffect(() => {
     if (!mapContainerRef.current) return;
     if (mapInstanceRef.current) return;
 
-    const initialCenter: [number, number] = [0.5340, 123.2300];
+    const initialCenter: [number, number] = [-7.7075, 110.0153];
     const initialZoom = 11;
+    const purworejoBounds: L.LatLngBoundsExpression = [[-7.91, 109.78], [-7.53, 110.15]];
 
     const map = L.map(mapContainerRef.current, {
       center: initialCenter,
@@ -1310,7 +1171,27 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
     capitalsLayerGroupRef.current = capitalsGroup;
     renderCapitalMarkers(capitalsGroup);
 
-    // Load 18 Kecamatan GeoJSON
+    // Load Official Purworejo Masking Polygon
+    fetch('/bone_bolango_mask.geojson')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((maskData) => {
+        if (!maskData || !Array.isArray(maskData.features) || maskData.features.length === 0) return;
+        L.geoJSON(maskData, {
+          style: {
+            color: '#0f172a',
+            weight: 2,
+            opacity: 0.9,
+            fillColor: '#0f172a',
+            fillOpacity: 0.25
+          },
+          interactive: false
+        }).addTo(map);
+      })
+      .catch((err) => {
+        console.warn('Masking Purworejo belum termuat:', err);
+      });
+
+    // Load 16 Kecamatan Purworejo GeoJSON (if provided)
     fetch('/batas_administrasi_lengkap.geojson')
       .then((res) => {
         if (!res.ok) throw new Error('File GeoJSON tidak ditemukan');
@@ -1319,7 +1200,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
       .then((geoData) => {
         const geoLayer = L.geoJSON(geoData, {
           style: (feature) => {
-            const admName = feature?.properties?.adm3_name || '';
+            const admName = feature?.properties?.adm3_name || feature?.properties?.WADMKC || feature?.properties?.KECAMATAN || feature?.properties?.NAMOBJ || '';
             const color = getKecamatanColor(admName);
             return {
               color: '#000000',
@@ -1331,11 +1212,13 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
             };
           },
           onEachFeature: (feature, layer) => {
-            const admName = feature.properties?.adm3_name || 'Kecamatan';
+            const admName = feature.properties?.adm3_name || feature.properties?.WADMKC || feature.properties?.KECAMATAN || feature.properties?.NAMOBJ || 'Kecamatan';
             const area = feature.properties?.area_sqkm
               ? `${Number(feature.properties.area_sqkm).toFixed(2)} km²`
+              : feature.properties?.LUASWH
+              ? `${Number(feature.properties.LUASWH).toFixed(2)} km²`
               : '';
-            const pcode = feature.properties?.adm3_pcode || '';
+            const pcode = feature.properties?.adm3_pcode || feature.properties?.KDPBPS || '';
             const hexColor = getKecamatanColor(admName);
 
             kecamatanLayersMapRef.current.set(admName, layer as L.Path);
@@ -1347,7 +1230,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                   <strong style="color: #0f172a; font-size: 12px; font-weight: 800; letter-spacing: -0.01em;">Kecamatan ${admName}</strong>
                 </div>
                 <div style="color: #475569; font-size: 10.5px; line-height: 1.35; padding-top: 3px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between;">
-                  <span>Kode: <strong style="color: #0f172a;">${pcode}</strong></span>
+                  <span>Kode: <strong style="color: #0f172a;">${pcode || '-'}</strong></span>
                   <span style="font-weight: 600; color: #2563eb;">${area}</span>
                 </div>
               </div>`,
@@ -1383,10 +1266,15 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
         }).addTo(map);
 
         geoJsonLayerRef.current = geoLayer;
-        map.fitBounds(geoLayer.getBounds(), { padding: [25, 25] });
+        if (geoLayer.getLayers().length > 0) {
+          map.fitBounds(geoLayer.getBounds(), { padding: [25, 25] });
+        } else {
+          map.fitBounds(purworejoBounds, { padding: [25, 25] });
+        }
       })
       .catch((err) => {
         console.warn('Gagal memuat GeoJSON:', err);
+        map.fitBounds(purworejoBounds, { padding: [25, 25] });
       });
 
     // Map Click: Deselect inspection
@@ -1423,7 +1311,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
     }
 
     geoJsonLayerRef.current.setStyle((feature) => {
-      const admName = feature?.properties?.adm3_name || '';
+      const admName = feature?.properties?.adm3_name || feature?.properties?.WADMKC || feature?.properties?.KECAMATAN || feature?.properties?.NAMOBJ || '';
 
       if (mapTheme === 'administrasi') {
         const color = getKecamatanColor(admName);
@@ -1608,10 +1496,10 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
       const color = isPkl ? '#EF4444' : isPpk ? '#3B82F6' : '#10B981';
       const label = isPkl ? 'PKL' : isPpk ? 'PPK' : 'PPL';
       const coverage = isPkl
-        ? 'Meliputi Kec. Suwawa, Tapa, Tilongkabila, dan Bone Raya'
+        ? 'Perkotaan Purworejo & Perkotaan Kutoarjo'
         : isPpk
-        ? 'Meliputi Kec. Kabila, Kabila Bone, Bone Pantai, Bone, Botupingge, dan Bulango Selatan'
-        : 'Tersebar di desa-desa tertentu seperti Kaidundu, Bulotalangi, Duano, dll';
+        ? 'Purwodadi, Grabag, Kemiri–Pituruh, Bruno, dan Bener'
+        : 'Butuh, Ngombol, Bagelen, Kaligesing, Gebang, & Banyuurip';
 
       const triangleIcon = L.divIcon({
         className: 'sr-triangle-marker',
@@ -1662,7 +1550,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
         iconSize: [22, 22],
         iconAnchor: [11, 11]
       });
-      return L.marker(latlng, { icon: iconRail }).bindTooltip(`<strong>Stasiun Kereta Api</strong><br/>Jalur Bitung-Gorontalo-Isimu`, { sticky: true });
+      return L.marker(latlng, { icon: iconRail }).bindTooltip(`<strong>Stasiun Kereta Api</strong><br/>Jalur Lintas Selatan Jawa (Kutoarjo–Purworejo)`, { sticky: true });
     }
 
     if (name.includes('pelabuhan pengumpan') || name.includes('pengumpan') || name.includes('ppi')) {
@@ -1672,7 +1560,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
         iconSize: [22, 22],
         iconAnchor: [11, 11]
       });
-      return L.marker(latlng, { icon: iconPort }).bindTooltip(`<strong>Pelabuhan Pengumpan Lokal</strong>`, { sticky: true });
+      return L.marker(latlng, { icon: iconPort }).bindTooltip(`<strong>Pelabuhan Perikanan Pantai (PPI) Kertojayan</strong>`, { sticky: true });
     }
 
     if (name.includes('terminal khusus') || name.includes('pelabuhan khusus')) {
@@ -1682,7 +1570,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
         iconSize: [14, 14],
         iconAnchor: [7, 7]
       });
-      return L.marker(latlng, { icon: iconSpec }).bindTooltip(`<strong>Terminal Khusus (Pelabuhan Khusus)</strong><br/>Perikanan, Pertambangan & PLTU`, { sticky: true });
+      return L.marker(latlng, { icon: iconSpec }).bindTooltip(`<strong>Terminal / Prasarana Khusus</strong><br/>Perikanan & Logistik Industri Selatan`, { sticky: true });
     }
 
     // 3. Jaringan Energi
@@ -1707,7 +1595,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
       return L.marker(latlng, { icon: iconBts }).bindTooltip(`<strong>Menara BTS (Jaringan Bergerak)</strong>`, { sticky: true });
     }
 
-    // 5. Sumber Daya Air (Bendungan Bulango Ulu, Waduk, Embung)
+    // 5. Sumber Daya Air (Bendungan Bener, Waduk, Embung)
     if (name.includes('bendungan') || name.includes('waduk') || name.includes('embung') || cat === 'titik_sda') {
       const iconDam = L.divIcon({
         className: 'sr-node-marker',
@@ -1726,7 +1614,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
         iconSize: [22, 22],
         iconAnchor: [11, 11]
       });
-      return L.marker(latlng, { icon: iconTpa }).bindTooltip(`<strong>Tempat Pemrosesan Akhir (TPA)</strong><br/>Kec. Tilongkabila`, { sticky: true });
+      return L.marker(latlng, { icon: iconTpa }).bindTooltip(`<strong>Tempat Pemrosesan Akhir (TPA)</strong><br/>Kab. Purworejo`, { sticky: true });
     }
 
     if (name.includes('ipal') || name.includes('iplt') || (name.includes('limbah') && !name.includes('b3'))) {
@@ -1746,7 +1634,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
         iconSize: [22, 22],
         iconAnchor: [11, 11]
       });
-      return L.marker(latlng, { icon: iconB3 }).bindTooltip(`<strong>Sistem Pengelolaan Limbah B3</strong><br/>Kec. Tilongkabila & Bone Raya`, { sticky: true });
+      return L.marker(latlng, { icon: iconB3 }).bindTooltip(`<strong>Sistem Pengelolaan Limbah B3</strong><br/>Kabupaten Purworejo`, { sticky: true });
     }
 
     if (name.includes('evakuasi')) {
@@ -1774,7 +1662,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
     fetch('/pola_ruang.json')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (!data) return;
+        if (!data || !Array.isArray(data.features) || data.features.length === 0) return;
         const layer = L.geoJSON(data, {
           style: (feature) => getPolaRuangFeatureStyle(feature, polaRuangOpacity),
           onEachFeature: (feature, l) => {
@@ -1805,13 +1693,11 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
               const rawKode = p.kode_zona || p.KODE_ZONA || p.KODE || p.kode || p.zona || p.ZONA || c.code;
               const aturan = getAturanZonasi(rawKode);
               const isLindung = aturan.category === 'Kawasan Lindung';
-              const isTN = aturan.kodeZona === 'TN';
-              const statusVal: 'SESUAI' | 'BERSYARAT' | 'TIDAK_DIIZINKAN' = isTN ? 'TIDAK_DIIZINKAN' : isLindung ? 'BERSYARAT' : 'SESUAI';
-              const statusLabelVal = isTN
-                ? 'Kawasan Konservasi Mutlak (TN Bogani Nani Wartabone)'
-                : isLindung
-                ? 'Pemanfaatan Bersyarat Ketat (Kawasan Lindung)'
-                : 'Sesuai Arahan RTRW Kab. Bone Bolango';
+              const isKonservasi = aturan.kodeZona === 'HL' || aturan.kodeZona === 'SP' || aturan.kodeZona === 'CB';
+              const statusVal: 'SESUAI' | 'BERSYARAT' | 'TIDAK_DIIZINKAN' = isKonservasi ? 'BERSYARAT' : isLindung ? 'BERSYARAT' : 'SESUAI';
+              const statusLabelVal = isLindung
+                ? 'Pemanfaatan Bersyarat Ketat (Kawasan Lindung Perda 10/2021)'
+                : 'Sesuai Arahan RTRW Kab. Purworejo';
 
               if (inspectionMarkerRef.current) {
                 inspectionMarkerRef.current.setLatLng(e.latlng);
@@ -1823,7 +1709,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
               setSelectedItr({
                 lat: Number(e.latlng.lat.toFixed(5)),
                 lng: Number(e.latlng.lng.toFixed(5)),
-                kecamatanName: p.WADMKC || p.KECAMATAN || 'Kabupaten Bone Bolango',
+                kecamatanName: p.WADMKC || p.KECAMATAN || 'Kabupaten Purworejo',
                 kodeWilayah: aturan.kodeZona,
                 luasKm2: p.LUASHA ? Number((Number(p.LUASHA) / 100).toFixed(2)) : undefined,
                 zoneCode: aturan.kodeZona,
@@ -1856,7 +1742,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
     fetch('/struktur_ruang.json')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (!data) return;
+        if (!data || !Array.isArray(data.features) || data.features.length === 0) return;
         const layer = L.geoJSON(data, {
           style: (feature) => getStrukturRuangFeatureStyle(feature),
           pointToLayer: (feature, latlng) => getStrukturRuangPointMarker(feature, latlng),
@@ -1925,13 +1811,10 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
               const rawKode = p.kode_zona || p.KODE_ZONA || p.KODE || p.kode || p.zona || p.ZONA || c.code;
               const aturan = getAturanZonasi(rawKode);
               const isLindung = aturan.category === 'Kawasan Lindung';
-              const isTN = aturan.kodeZona === 'TN';
-              const statusVal: 'SESUAI' | 'BERSYARAT' | 'TIDAK_DIIZINKAN' = isTN ? 'TIDAK_DIIZINKAN' : isLindung ? 'BERSYARAT' : 'SESUAI';
-              const statusLabelVal = isTN
-                ? 'Kawasan Konservasi Mutlak (TN Bogani Nani Wartabone)'
-                : isLindung
-                ? 'Pemanfaatan Bersyarat Ketat (Kawasan Lindung)'
-                : 'Sesuai Arahan RTRW Kab. Bone Bolango';
+              const statusVal: 'SESUAI' | 'BERSYARAT' | 'TIDAK_DIIZINKAN' = isLindung ? 'BERSYARAT' : 'SESUAI';
+              const statusLabelVal = isLindung
+                ? 'Pemanfaatan Bersyarat Ketat (Kawasan Lindung Perda 10/2021)'
+                : 'Sesuai Arahan RTRW Kab. Purworejo';
 
               if (inspectionMarkerRef.current) {
                 inspectionMarkerRef.current.setLatLng(e.latlng);
@@ -1943,7 +1826,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
               setSelectedItr({
                 lat: Number(e.latlng.lat.toFixed(5)),
                 lng: Number(e.latlng.lng.toFixed(5)),
-                kecamatanName: p.WADMKC || p.KECAMATAN || 'Kabupaten Bone Bolango',
+                kecamatanName: p.WADMKC || p.KECAMATAN || 'Kabupaten Purworejo',
                 kodeWilayah: aturan.kodeZona,
                 luasKm2: p.LUASHA ? Number((Number(p.LUASHA) / 100).toFixed(2)) : undefined,
                 zoneCode: aturan.kodeZona,
@@ -2053,7 +1936,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
   const renderCapitalMarkers = (layerGroup: L.LayerGroup) => {
     layerGroup.clearLayers();
 
-    // Ibu Kota Kabupaten Suwawa: Simbol lingkaran dobel bersih tanpa panel label penutup
+    // Ibu Kota Kabupaten Purworejo: Simbol lingkaran dobel bersih tanpa panel label penutup
     const regencyCapitalIcon = L.divIcon({
       className: 'capital-kabupaten-marker',
       html: `
@@ -2087,13 +1970,13 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
       iconAnchor: [10, 10]
     });
 
-    const suwawaMarker = L.marker([0.5512, 123.1534], { icon: regencyCapitalIcon });
-    suwawaMarker.bindTooltip('<strong>Ibu Kota Kabupaten Bone Bolango (Suwawa)</strong>', { sticky: true });
-    layerGroup.addLayer(suwawaMarker);
+    const purworejoMarker = L.marker([-7.7105, 110.0080], { icon: regencyCapitalIcon });
+    purworejoMarker.bindTooltip('<strong>Ibu Kota Kabupaten Purworejo</strong>', { sticky: true });
+    layerGroup.addLayer(purworejoMarker);
 
     // Ibu Kota Kecamatan: Lingkaran tunggal dengan titik tengah
     KECAMATAN_BONE_BOLANGO.forEach((kec) => {
-      if (kec.id === 'suwawa') return;
+      if (kec.id === 'purworejo') return;
 
       const subdistrictIcon = L.divIcon({
         className: 'capital-kecamatan-marker',
@@ -2134,18 +2017,18 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
     setSelectedItr({
       lat: Number(latlng.lat.toFixed(5)),
       lng: Number(latlng.lng.toFixed(5)),
-      kecamatanName: 'Di Luar Kabupaten Bone Bolango',
+      kecamatanName: 'Di Luar Kabupaten Purworejo',
       zoneCode: 'LUAR-WILAYAH',
-      zoneName: 'Di Luar Batas Administrasi Bone Bolango',
+      zoneName: 'Di Luar Batas Administrasi Purworejo',
       category: 'Luar Yurisdiksi',
       status: 'TIDAK_DIIZINKAN',
-      statusLabel: 'Di Luar Cakupan Perda RTRW Bone Bolango',
+      statusLabel: 'Di Luar Cakupan Perda RTRW Purworejo',
       kdbMax: 0,
       klbMax: 0,
       kdhMin: 0,
       gsbMin: 0,
-      description: 'Titik di luar wilayah hukum 18 kecamatan Kabupaten Bone Bolango.',
-      permitRecommendations: ['Konsultasikan dengan Dinas PUPR / PTSP Pemda Terkait'],
+      description: 'Titik di luar wilayah hukum 16 kecamatan Kabupaten Purworejo.',
+      permitRecommendations: ['Konsultasikan dengan Dinas PUPR / DPMPTSP Pemda Terkait'],
       isOutsideBoneBolango: true
     });
   };
@@ -2157,7 +2040,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
     map: L.Map
   ) => {
     const props = feature.properties || {};
-    const admName = props.adm3_name || 'Bone Bolango';
+    const admName = props.adm3_name || props.WADMKC || props.KECAMATAN || props.NAMOBJ || 'Purworejo';
     setSelectedKecamatanName(admName);
 
     if (inspectionMarkerRef.current) {
@@ -2170,23 +2053,20 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
     const preset = findMatchingKecamatanPreset(admName);
     const rawZone = props.kode_zona || props.KODE_ZONA || preset.zoneCode;
     const aturan = getAturanZonasi(rawZone);
-    const isConservation = preset.zoneCode === 'L-TN' || admName.toLowerCase().includes('pinogu') || aturan.kodeZona === 'TN';
-    const isConditional = preset.zoneCode === 'B-LP2B' || preset.zoneCode === 'L-DS' || aturan.category === 'Kawasan Lindung';
+    const isConditional = preset.zoneCode === 'P-1' || aturan.category === 'Kawasan Lindung';
 
     setSelectedItr({
       lat: Number(latlng.lat.toFixed(5)),
       lng: Number(latlng.lng.toFixed(5)),
       kecamatanName: `Kecamatan ${admName}`,
-      kodeWilayah: props.adm3_pcode || preset.id,
+      kodeWilayah: props.adm3_pcode || props.KDPBPS || preset.id,
       luasKm2: props.area_sqkm ? Number(Number(props.area_sqkm).toFixed(2)) : preset.areaKm2,
       zoneCode: aturan.kodeZona,
       zoneName: aturan.namaKawasan,
       category: aturan.category,
-      status: isConservation ? 'TIDAK_DIIZINKAN' : isConditional ? 'BERSYARAT' : 'SESUAI',
-      statusLabel: isConservation
-        ? 'Kawasan Konservasi (TN Bogani Nani Wartabone)'
-        : isConditional
-        ? 'Diizinkan Bersyarat (LP2B / Sempadan DAS)'
+      status: isConditional ? 'BERSYARAT' : 'SESUAI',
+      statusLabel: isConditional
+        ? 'Diizinkan Bersyarat (KP2B / Kawasan Lindung)'
         : 'Dapat Diterbitkan ITR (Diizinkan)',
       kdbMax: aturan.intensitasBangunan?.kdbMax ?? preset.kdbMax,
       klbMax: aturan.intensitasBangunan?.klbMax ?? preset.klbMax,
@@ -2249,12 +2129,17 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
     }
   };
 
-  // Reset to full Bone Bolango
+  // Reset to full Purworejo
   const handleResetHome = () => {
     soundEffects.playClick();
     setSelectedKecamatanName('');
-    if (mapInstanceRef.current && geoJsonLayerRef.current) {
+    if (!mapInstanceRef.current) return;
+    if (geoJsonLayerRef.current && geoJsonLayerRef.current.getLayers().length > 0) {
       mapInstanceRef.current.fitBounds(geoJsonLayerRef.current.getBounds(), {
+        padding: [30, 30]
+      });
+    } else {
+      mapInstanceRef.current.fitBounds([[-7.91, 109.78], [-7.53, 110.15]], {
         padding: [30, 30]
       });
     }
@@ -2327,14 +2212,14 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
 
           <div className="flex items-center gap-2 pl-3 border-l border-slate-200">
             <div className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-xs">
-              BB
+              PR
             </div>
             <div>
               <h1 className="font-bold text-xs sm:text-sm text-slate-900 leading-tight">
-                WebGIS Tata Ruang &bull; <span className="text-blue-600 font-extrabold">Bone Bolango</span>
+                WebGIS Tata Ruang &bull; <span className="text-blue-600 font-extrabold">Purworejo</span>
               </h1>
               <span className="text-[10px] text-slate-500 font-medium">
-                Peta Administrasi &bull; Perda No. 5 Tahun 2021
+                Peta Administrasi &bull; Perda No. 10 Tahun 2021
               </span>
             </div>
           </div>
@@ -2344,7 +2229,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
         <div className="flex items-center gap-2">
           <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">
             <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
-            18 Kecamatan Terintegrasi
+            16 Kecamatan Terintegrasi
           </span>
 
           <button
@@ -2373,10 +2258,10 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
         <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
           <div className="bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl px-6 py-2 shadow-lg flex flex-col items-center">
             <span className="font-black text-xs sm:text-sm tracking-wider uppercase text-slate-900 font-sans">
-              KABUPATEN BONE BOLANGO
+              KABUPATEN PURWOREJO
             </span>
             <span className="text-[10px] font-medium text-slate-500 tracking-normal">
-              Provinsi Gorontalo &bull; RTRW 2021–2041
+              Provinsi Jawa Tengah &bull; RTRW 2021–2041
             </span>
           </div>
         </div>
@@ -2555,7 +2440,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
 
         {/* -----------------------------------------------------------------------
             F. PANEL INFORMASI ZONASI (SIDEBAR / POP-UP DI SISI KANAN LAYAR)
-            Berdasarkan PERDA Kabupaten Bone Bolango No. 5 Tahun 2021
+            Berdasarkan PERDA Kabupaten Purworejo No. 10 Tahun 2021
            ----------------------------------------------------------------------- */}
         {selectedItr && (
           <aside className="fixed sm:absolute top-14 sm:top-16 bottom-3 right-0 sm:right-4 md:right-6 w-full sm:w-[410px] md:w-[450px] z-40 max-h-[calc(100vh-76px)] flex flex-col bg-white/98 backdrop-blur-xl border border-slate-300 rounded-none sm:rounded-3xl shadow-2xl overflow-hidden font-sans animate-in fade-in slide-in-from-right duration-250 select-text">
@@ -2564,10 +2449,10 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
               <div className="min-w-0">
                 <div className="flex items-center gap-2 mb-1 flex-wrap">
                   <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-blue-100 text-blue-800 border border-blue-200">
-                    PERDA NO. 5 TAHUN 2021
+                    PERDA NO. 10 TAHUN 2021
                   </span>
                   <span className="text-[10px] text-slate-500 font-bold">
-                    RTRW KABUPATEN BONE BOLANGO
+                    RTRW KABUPATEN PURWOREJO
                   </span>
                 </div>
                 <h2 className="text-base sm:text-lg font-black text-slate-900 leading-tight">
@@ -2662,7 +2547,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                 {/* Detail Poligon Spasial yang Diklik */}
                 <div className="bg-slate-50 rounded-xl p-2.5 text-[10.5px] font-mono text-slate-600 border border-slate-200/80 flex items-center justify-between">
                   <div>
-                    <strong>Titik Koordinat:</strong> {selectedItr.lat}&deg; N, {selectedItr.lng}&deg; E
+                    <strong>Titik Koordinat:</strong> {Math.abs(selectedItr.lat)}&deg; {selectedItr.lat < 0 ? 'S' : 'N'}, {selectedItr.lng}&deg; E
                   </div>
                   {selectedItr.luasKm2 ? (
                     <div>
@@ -2851,7 +2736,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                 {activeDrawer === 'layer'
                   ? 'Layer'
                   : activeDrawer === 'legenda'
-                  ? 'Legenda Resmi (Hal. 106)'
+                  ? 'Legenda Resmi RTRW'
                   : activeDrawer === 'tematik'
                   ? 'Peta Tematik'
                   : 'Pilihan Basemap'}
@@ -2952,7 +2837,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                             onChange={(e) => setShowAdministrasi(e.target.checked)}
                             className="w-3.5 h-3.5 rounded text-blue-600"
                           />
-                          <span>Administrasi 18 Kecamatan</span>
+                          <span>Administrasi 16 Kecamatan</span>
                         </label>
                         <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
                       </div>
@@ -2965,7 +2850,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                             onChange={(e) => setShowCapitals(e.target.checked)}
                             className="w-3.5 h-3.5 rounded text-blue-600"
                           />
-                          <span>Ibu Kota Suwawa & Kecamatan</span>
+                          <span>Ibu Kota Purworejo & Kecamatan</span>
                         </label>
                         <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
                       </div>
@@ -3001,7 +2886,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                         <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded ${
                           isPolaRuangLoaded ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
                         }`}>
-                          {isPolaRuangLoaded ? 'Aktif' : 'JSON Ready'}
+                          {isPolaRuangLoaded ? 'Aktif' : 'Menunggu GeoJSON'}
                         </span>
                       </div>
                     </div>
@@ -3011,14 +2896,14 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <span className="w-2.5 h-2.5 rounded-xs bg-[#047857]"></span>
-                          <span>Kawasan Lindung (TNBNW & Hutan Lindung)</span>
+                          <span>Kawasan Lindung (Resapan, Suaka Pesisir & Sempadan)</span>
                         </div>
                         <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
                       </div>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <span className="w-2.5 h-2.5 rounded-xs bg-[#10b981]"></span>
-                          <span>Kawasan Budi Daya (Pertanian LP2B & Permukiman)</span>
+                          <span>Kawasan Budi Daya (Pertanian KP2B & Permukiman)</span>
                         </div>
                         <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
                       </div>
@@ -3071,7 +2956,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                         <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded ${
                           isStrukturRuangLoaded ? 'bg-indigo-100 text-indigo-700' : 'bg-amber-100 text-amber-700'
                         }`}>
-                          {isStrukturRuangLoaded ? 'Aktif' : 'JSON Ready'}
+                          {isStrukturRuangLoaded ? 'Aktif' : 'Menunggu GeoJSON'}
                         </span>
                       </div>
                     </div>
@@ -3199,7 +3084,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                   {activeLegendSubtab === 'administrasi' && (
                     <div className="space-y-4 animate-in fade-in duration-150">
                       <div className="bg-blue-50/70 p-3 rounded-xl border border-blue-200 text-blue-900 text-[11px] leading-relaxed">
-                        Legenda Administrasi mengikuti <strong>Halaman 106</strong> Dokumen Perda No. 5 Tahun 2021 tentang RTRW Kabupaten Bone Bolango 2021–2041.
+                        Legenda Administrasi mengikuti Dokumen <strong>Perda No. 10 Tahun 2021</strong> tentang RTRW Kabupaten Purworejo 2021–2041.
                       </div>
 
                       {/* A. Batas Administrasi */}
@@ -3241,7 +3126,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                               <circle cx="10" cy="10" r="5" fill="none" stroke="#000000" strokeWidth="1.2" />
                               <circle cx="10" cy="10" r="2.2" fill="#000000" />
                             </svg>
-                            <span>Ibu Kota Kabupaten (Suwawa - Lingkaran ganda)</span>
+                            <span>Ibu Kota Kabupaten (Purworejo - Lingkaran ganda)</span>
                           </li>
                           <li className="flex items-center gap-2.5">
                             <svg className="w-5 h-5 shrink-0" viewBox="0 0 20 20">
@@ -3263,7 +3148,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                             <svg className="w-9 h-3 shrink-0" viewBox="0 0 36 10">
                               <line x1="0" y1="5" x2="36" y2="5" stroke="#F59E0B" strokeWidth="3.2" />
                             </svg>
-                            <span>Jalan Arteri Primer</span>
+                            <span>Jalan Arteri Primer (Lintas Selatan)</span>
                           </li>
                           <li className="flex items-center gap-2.5">
                             <svg className="w-9 h-3 shrink-0" viewBox="0 0 36 10">
@@ -3275,19 +3160,19 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                             <svg className="w-9 h-3 shrink-0" viewBox="0 0 36 10">
                               <path d="M0,5 Q9,0 18,5 T36,5" fill="none" stroke="#3B82F6" strokeWidth="1.8" />
                             </svg>
-                            <span>Sungai DAS Bone-Bulango</span>
+                            <span>Sungai DAS Bogowonto, Jali & Wawar</span>
                           </li>
                           <li className="flex items-center gap-2.5">
                             <div className="w-6 h-3.5 bg-[#93C5FD] border border-blue-400 shrink-0"></div>
-                            <span>Badan Air / Danau</span>
+                            <span>Badan Air / Bendungan Bener</span>
                           </li>
                         </ul>
                       </div>
 
-                      {/* E. Daftar 18 Kecamatan */}
+                      {/* E. Daftar 16 Kecamatan */}
                       <div className="border border-slate-200 rounded-xl p-3 bg-white">
                         <h4 className="font-bold text-[11px] uppercase tracking-wide text-slate-900 border-b border-slate-200 pb-1 mb-2 flex items-center justify-between">
-                          <span>E. Daftar 18 Kecamatan (Warna)</span>
+                          <span>E. Daftar 16 Kecamatan (Warna)</span>
                           <span className="text-[10px] text-slate-500 font-mono">Klik untuk fokus</span>
                         </h4>
                         <div className="space-y-1.5 text-[11px] text-slate-800 max-h-64 overflow-y-auto pr-1">
@@ -3345,13 +3230,13 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                       </div>
 
                       <div className="text-[9px] text-slate-500 pt-1 leading-tight">
-                        <strong>Sumber:</strong> Peta Rupa Bumi Indonesia (RBI), Badan Informasi Geospasial (BIG), Dokumen RTRW Kab. Bone Bolango 2021–2041 (Halaman 106).
+                        <strong>Sumber:</strong> Peta Rupa Bumi Indonesia (RBI), Badan Informasi Geospasial (BIG), Dokumen RTRW Kab. Purworejo 2021–2041 (Perda No. 10 Tahun 2021).
                       </div>
                     </div>
                   )}
 
                   {/* -------------------------------------------------------------
-                      2. LEGENDA POLA RUANG (SESUAI STANDAR RTRW KAB. BONE BOLANGO)
+                      2. LEGENDA POLA RUANG (SESUAI STANDAR RTRW KAB. PURWOREJO)
                      ------------------------------------------------------------- */}
                   {activeLegendSubtab === 'pola_ruang' && (
                     <div className="space-y-4 animate-in fade-in duration-150">
@@ -3362,7 +3247,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                           <div className="text-[11px] leading-relaxed text-emerald-950">
                             <strong>Standar Visual Peta Pola Ruang RTRW 2021–2041</strong>
                             <p className="text-emerald-800 text-[10px] mt-0.5">
-                              Sesuai Perda No. 5/2021: 19 klasifikasi resmi dengan simbologi warna baku, pola kartografi, serta memuat 2.233 zona spasial Kabupaten Bone Bolango.
+                              Sesuai Perda Kab. Purworejo No. 10/2021: 18 klasifikasi resmi dengan simbologi warna baku serta pola kartografi Kabupaten Purworejo.
                             </p>
                           </div>
                         </div>
@@ -3410,7 +3295,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                             <span className="text-[10px] text-emerald-700">Warna / Simbol Konservasi & Perlindungan Lingkungan</span>
                           </div>
                           <span className="text-[9px] font-mono font-bold px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-full">
-                            7 Simbol
+                            6 Simbol
                           </span>
                         </div>
 
@@ -3746,7 +3631,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                                 </span>
                               </div>
                               <span className="text-[10px] text-slate-600 block mt-0.5">
-                                Meliputi <strong>Kec. Suwawa, Tapa, Tilongkabila, dan Bone Raya</strong> sebagai pusat administrasi, perdagangan, dan pelayanan kabupaten.
+                                Meliputi <strong>Perkotaan Purworejo dan Perkotaan Kutoarjo</strong> sebagai pusat pemerintahan, perdagangan jasa, dan layanan kabupaten.
                               </span>
                             </div>
                           </li>
@@ -3768,7 +3653,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                                 </span>
                               </div>
                               <span className="text-[10px] text-slate-600 block mt-0.5">
-                                Meliputi <strong>Kec. Kabila, Kabila Bone, Bone Pantai, Bone, Botupingge, dan Bulango Selatan</strong> untuk melayani skala antar-kecamatan.
+                                Meliputi <strong>Purwodadi, Grabag, Kemiri–Pituruh, Bruno, dan Bener</strong> untuk melayani skala antar-kecamatan.
                               </span>
                             </div>
                           </li>
@@ -3790,7 +3675,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                                 </span>
                               </div>
                               <span className="text-[10px] text-slate-600 block mt-0.5">
-                                Tersebar di desa-desa tertentu seperti <strong>Kaidundu, Bulotalangi, Duano</strong>, dan sentra permukiman perdesaan.
+                                Tersebar di pusat lingkungan seperti <strong>Butuh, Ngombol, Bagelen, Kaligesing, Gebang, dan Banyuurip</strong>.
                               </span>
                             </div>
                           </li>
@@ -3836,7 +3721,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                             <li className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2.5">
                                 <div className="w-8 h-0.5 border-t-2 border-dashed border-[#000000] shrink-0" />
-                                <span>Jalan Kereta Api (Rencana Bitung-Gorontalo-Isimu)</span>
+                                <span>Jalur Kereta Api Lintas Selatan Jawa</span>
                               </div>
                               <span className="text-[9px] font-mono text-slate-500">Garis putus-putus Hitam</span>
                             </li>
@@ -3859,7 +3744,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                                 <div className="w-5 h-5 bg-slate-900 text-white text-[11px] flex items-center justify-center rounded-full border border-white shadow-2xs shrink-0">🚆</div>
                                 <span>Stasiun Kereta Api</span>
                               </div>
-                              <span className="text-[9px] font-mono text-slate-500">Ikon khusus kereta</span>
+                              <span className="text-[9px] font-mono text-slate-500">Kutoarjo, Jenar, Wojo</span>
                             </li>
                           </ul>
                         </div>
@@ -3867,29 +3752,29 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                         {/* B. Jaringan Transportasi Laut */}
                         <div className="border border-slate-200 rounded-2xl p-3.5 bg-white shadow-2xs space-y-2">
                           <h4 className="font-bold text-[11px] uppercase tracking-wide text-slate-900 border-b border-slate-100 pb-1.5">
-                            B. Jaringan Transportasi Laut
+                            B. Jaringan Transportasi Pesisir
                           </h4>
                           <ul className="space-y-2 text-[11px] text-slate-800">
                             <li className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2.5">
                                 <div className="w-8 h-0.5 border-t-2 border-dashed border-[#2563eb] shrink-0" />
-                                <span>Alur Pelayaran</span>
+                                <span>Alur Pelayaran Nelayan</span>
                               </div>
                               <span className="text-[9px] font-mono text-slate-500">Garis putus-putus Biru</span>
                             </li>
                             <li className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2.5">
                                 <div className="w-5 h-5 bg-blue-600 text-white text-[11px] flex items-center justify-center rounded-full border border-white shadow-2xs shrink-0">⚓</div>
-                                <span>Pelabuhan Pengumpan Lokal</span>
+                                <span>Pelabuhan Perikanan Pantai (PPI)</span>
                               </div>
-                              <span className="text-[9px] font-mono text-slate-500">Ikon jangkar</span>
+                              <span className="text-[9px] font-mono text-slate-500">PPI Kertojayan Grabag</span>
                             </li>
                             <li className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2.5">
                                 <div className="w-3.5 h-3.5 bg-black rounded-xs border border-white shadow-2xs shrink-0 ml-0.5" />
-                                <span>Terminal Khusus (Pelabuhan Khusus)</span>
+                                <span>Prasarana Penunjang Pesisir</span>
                               </div>
-                              <span className="text-[9px] font-mono text-slate-500">Perikanan, tambang, PLTU</span>
+                              <span className="text-[9px] font-mono text-slate-500">Perikanan & industri selatan</span>
                             </li>
                           </ul>
                         </div>
@@ -3903,7 +3788,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                             <li className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2.5">
                                 <div className="w-8 h-1 bg-[#dc2626] rounded-xs shrink-0 shadow-2xs" />
-                                <span>SUTT (Saluran Udara Tegangan Tinggi / Ekstra)</span>
+                                <span>SUTT (Saluran Udara Tegangan Tinggi 150 kV)</span>
                               </div>
                               <span className="text-[9px] font-mono text-slate-500">Garis lurus Merah</span>
                             </li>
@@ -3917,16 +3802,16 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                             <li className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2.5">
                                 <div className="w-4 h-4 bg-amber-400 border border-red-600 rounded-xs shrink-0 flex items-center justify-center text-[8px] font-bold">GI</div>
-                                <span>Gardu Induk</span>
+                                <span>Gardu Induk Purworejo 150 kV</span>
                               </div>
                               <span className="text-[9px] font-mono text-slate-500">Ikon kotak Kuning/Merah</span>
                             </li>
                             <li className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2.5">
                                 <div className="w-5 h-5 bg-amber-400 text-black text-[11px] flex items-center justify-center rounded-full border border-white shadow-2xs font-bold shrink-0">⚡</div>
-                                <span>Pembangkit (PLTU, PLTP, PLTA, PLTMH, PLTS, PLTM)</span>
+                                <span>Pembangkit Energi Baru & Hidro</span>
                               </div>
-                              <span className="text-[9px] font-mono text-slate-500">PLTU Kabila Bone, PLTP Suwawa</span>
+                              <span className="text-[9px] font-mono text-slate-500">PLTM/PLTA Bendungan Bener</span>
                             </li>
                           </ul>
                         </div>
@@ -3965,7 +3850,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                                 <div className="w-8 h-1.5 bg-[#0284c7] rounded-xs shrink-0 shadow-2xs" />
                                 <span>Jaringan Irigasi Primer</span>
                               </div>
-                              <span className="text-[9px] font-mono text-slate-500">Garis biru tebal</span>
+                              <span className="text-[9px] font-mono text-slate-500">DI Wadaslintang, Kedung Putri</span>
                             </li>
                             <li className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2.5">
@@ -3986,7 +3871,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                                 <div className="w-5 h-5 bg-sky-600 text-white text-[11px] flex items-center justify-center rounded-md border border-white shadow-2xs shrink-0">🌊</div>
                                 <span>Bendungan</span>
                               </div>
-                              <span className="text-[9px] font-mono text-slate-500">Bendungan Bulango Ulu & Waduk</span>
+                              <span className="text-[9px] font-mono text-slate-500">PSN Bendungan Bener</span>
                             </li>
                           </ul>
                         </div>
@@ -4002,7 +3887,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                                 <div className="w-5 h-5 bg-stone-700 text-white text-[11px] flex items-center justify-center rounded-md border border-white shadow-2xs shrink-0">🗑️</div>
                                 <span>TPA (Tempat Pemrosesan Akhir Sampah)</span>
                               </div>
-                              <span className="text-[9px] font-mono text-slate-500">Kec. Tilongkabila</span>
+                              <span className="text-[9px] font-mono text-slate-500">Kab. Purworejo</span>
                             </li>
                             <li className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2.5">
@@ -4016,7 +3901,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                                 <div className="w-5 h-5 bg-amber-500 text-black text-[11px] font-bold flex items-center justify-center rounded-md border border-black shadow-2xs shrink-0">☣️</div>
                                 <span>Sistem Pengelolaan Limbah B3</span>
                               </div>
-                              <span className="text-[9px] font-mono text-slate-500">Tilongkabila & Bone Raya</span>
+                              <span className="text-[9px] font-mono text-slate-500">Kabupaten Purworejo</span>
                             </li>
                             <li className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2.5">
@@ -4095,14 +3980,14 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                     <div className="flex items-center justify-between mb-1.5">
                       <div className="flex items-center gap-2">
                         <Landmark className="w-4 h-4 text-blue-600" />
-                        <h4 className="font-bold text-slate-900">Peta Administrasi 18 Kecamatan</h4>
+                        <h4 className="font-bold text-slate-900">Peta Administrasi 16 Kecamatan</h4>
                       </div>
                       {mapTheme === 'administrasi' && (
                         <span className="w-2 h-2 rounded-full bg-blue-600"></span>
                       )}
                     </div>
                     <p className="text-slate-600 text-[11px] leading-relaxed">
-                      Sesuai Halaman 106 Perda No. 5/2021 dengan 18 warna pastel kecamatan resmi dan pusat kabupaten di Suwawa.
+                      Sesuai Perda No. 10/2021 dengan 16 warna pastel kecamatan resmi dan pusat kabupaten di Kecamatan Purworejo.
                     </p>
                   </div>
 
@@ -4123,14 +4008,14 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                     <div className="flex items-center justify-between mb-1.5">
                       <div className="flex items-center gap-2">
                         <Trees className="w-4 h-4 text-emerald-600" />
-                        <h4 className="font-bold text-slate-900">Peta Pola Ruang (55,5% Lindung)</h4>
+                        <h4 className="font-bold text-slate-900">Peta Pola Ruang (Lindung & KP2B)</h4>
                       </div>
                       {mapTheme === 'pola_ruang' && (
                         <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
                       )}
                     </div>
                     <p className="text-slate-600 text-[11px] leading-relaxed">
-                      Menampilkan Kawasan Konservasi Taman Nasional Bogani Nani Wartabone (TNBNW), Hutan Lindung, dan LP2B produktif.
+                      Menampilkan Kawasan Lindung Perbukitan Menoreh, Suaka Pesisir, Sempadan Bendungan Bener, dan KP2B ±29.273 Ha.
                     </p>
                   </div>
 
@@ -4156,7 +4041,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                       )}
                     </div>
                     <p className="text-slate-600 text-[11px] leading-relaxed">
-                      Hierarki sistem pusat permukiman (PKL Suwawa, PPK, PPL) dan sistem jaringan transportasi/energi wilayah.
+                      Hierarki sistem pusat permukiman (PKL Purworejo & Kutoarjo, PPK, PPL) dan sistem jaringan transportasi/energi wilayah.
                     </p>
                   </div>
                 </div>
@@ -4236,8 +4121,8 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
 
             {/* Drawer Footer */}
             <div className="p-3.5 bg-slate-50 border-t border-slate-200 text-[10px] text-slate-500 flex items-center justify-between">
-              <span>Simtaru Bone Bolango</span>
-              <span className="font-mono text-blue-600 font-bold">WGS 84 / UTM 51N</span>
+              <span>Simtaru Purworejo</span>
+              <span className="font-mono text-blue-600 font-bold">WGS 84 / UTM 49S</span>
             </div>
           </aside>
         )}
@@ -4300,13 +4185,13 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
 
             <div className="text-center pb-3 border-b-2 border-slate-900 mb-4">
               <h3 className="font-black text-sm uppercase tracking-tight text-slate-900">
-                PEMERINTAH KABUPATEN BONE BOLANGO
+                PEMERINTAH KABUPATEN PURWOREJO
               </h3>
               <h4 className="font-bold text-xs uppercase text-slate-700">
-                DINAS PEKERJAAN UMUM DAN TATA RUANG
+                DINAS PEKERJAAN UMUM DAN PENATAAN RUANG
               </h4>
               <p className="text-[10px] text-slate-500 font-sans mt-0.5">
-                LEMBAR INFORMASI TATA RUANG (ITR) MANDIRI &bull; PERDA NO. 5 TAHUN 2021 (HAL. 106)
+                LEMBAR INFORMASI TATA RUANG (ITR) MANDIRI &bull; PERDA NO. 10 TAHUN 2021
               </p>
             </div>
 
@@ -4325,7 +4210,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                 <div className="col-span-2">
                   <span className="text-[10px] text-slate-500 block">KOORDINAT TITIK</span>
                   <span className="font-mono font-bold text-slate-900">
-                    {selectedItr.lat}&deg; N, {selectedItr.lng}&deg; E
+                    {Math.abs(selectedItr.lat)}&deg; {selectedItr.lat < 0 ? 'S' : 'N'}, {selectedItr.lng}&deg; E
                   </span>
                 </div>
                 <div className="col-span-2">

@@ -5,26 +5,26 @@ export const MkFeatures: React.FC = () => {
   const features = [
     {
       num: '01',
-      title: '> 60% Kawasan Lindung & Hutan Konservasi',
-      desc: 'Melindungi bentang alam Taman Nasional Bogani Nani Wartabone dan hulu DAS Bone sebagai jantung ekologis Gorontalo.',
-      icon: ShieldCheck,
-    },
-    {
-      num: '02',
-      title: 'Perlindungan Mutlak Sawah Abadi LP2B',
-      desc: 'Mencegah alih fungsi lahan sawah produktif di wilayah Suwawa, Kabila, dan Tapa demi ketahanan pangan daerah.',
+      title: 'Perlindungan Mutlak 29.273 Ha Sawah KP2B',
+      desc: 'Menjaga lahan pertanian pangan berkelanjutan di seluruh 16 kecamatan Kabupaten Purworejo sebagai penyangga ketahanan pangan daerah.',
       icon: Database,
     },
     {
+      num: '02',
+      title: 'KSK Border City YIA & Industri 1.250 Ha',
+      desc: 'Pengembangan terarah kawasan strategis Purwodadi–Bagelen penyangga Bandara YIA serta kawasan peruntukan industri di selatan.',
+      icon: ShieldCheck,
+    },
+    {
       num: '03',
-      title: 'Pariwisata Bahari Berkelanjutan',
-      desc: 'Penataan koridor pesisir pantai Botutonuo dan sanctuary Hiu Paus Botubarani dengan sempadan pantai minimal 35 meter.',
+      title: 'KSK Pariwisata BOB & PSN Bendungan Bener',
+      desc: 'Penyelarasan pengembangan kawasan wisata otorita Borobudur di perbukitan Menoreh dan proyek strategis nasional Bendungan Bener.',
       icon: Layers,
     },
     {
       num: '04',
-      title: 'Peta Spasial Terpadu 18 Kecamatan',
-      desc: 'Menjangkau seluruh wilayah dari Suwawa, Kabila, Tapa, Bulango, hingga pedalaman Pinogu dan pesisir Bonepantai.',
+      title: 'Peta Spasial Terpadu 16 Kecamatan',
+      desc: 'Menjangkau 469 desa dan 25 kelurahan mulai dari pesisir Grabag–Ngombol–Purwodadi hingga perbukitan Bruno, Kemiri, Kaligesing, dan Bener.',
       icon: Zap,
     },
   ];
@@ -34,10 +34,10 @@ export const MkFeatures: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         <div className="max-w-2xl mb-16">
           <span className="font-mono text-xs uppercase tracking-widest text-[#5d6f76] block mb-3 font-semibold">
-            KARAKTERISTIK RTRW BONE BOLANGO
+            KARAKTERISTIK RTRW PURWOREJO
           </span>
           <h2 className="font-onest font-black text-3xl sm:text-5xl text-[#0A2129] leading-tight">
-            Prioritas penataan ruang wilayah Kabupaten Bone Bolango
+            Prioritas penataan ruang wilayah Kabupaten Purworejo
           </h2>
         </div>
 

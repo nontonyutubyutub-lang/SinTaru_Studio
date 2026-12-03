@@ -15,12 +15,12 @@ export const MkFooter: React.FC<MkFooterProps> = ({ onOpenKkprCalc, onOpenGisMap
   };
 
   return (
-    <footer className="bg-[#0A2129] text-white pt-20 pb-12 px-4 sm:px-8 relative overflow-hidden theme-dark">
+    <footer id="contact" className="bg-[#0A2129] text-white pt-20 pb-12 px-4 sm:px-8 relative overflow-hidden theme-dark">
       <div className="max-w-7xl mx-auto">
         {/* Giant Logo matching MKVision .rf-logo */}
         <div className="border-b border-white/10 pb-12 mb-12">
           <div className="font-onest font-black text-[8vw] sm:text-[6.5vw] leading-none text-white tracking-tighter uppercase select-none hover:text-[#00FFAF] transition-colors">
-            SITARU BONE BOLANGO
+            SITARU PURWOREJO
           </div>
         </div>
 
@@ -30,7 +30,7 @@ export const MkFooter: React.FC<MkFooterProps> = ({ onOpenKkprCalc, onOpenGisMap
           <div className="md:col-span-4 bg-white/5 border border-white/10 rounded-[28px] p-8 flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs uppercase tracking-widest text-[#00FFAF] block mb-4 font-semibold">
-                RTRW 18 KECAMATAN
+                RTRW 16 KECAMATAN
               </span>
               <ul className="space-y-3 font-onest font-medium text-base text-white/80">
                 {onOpenCekItr && (
@@ -43,7 +43,7 @@ export const MkFooter: React.FC<MkFooterProps> = ({ onOpenKkprCalc, onOpenGisMap
                       className="text-[#00FFAF] font-bold hover:underline flex items-center gap-2 cursor-pointer"
                     >
                       <span>Cek ITR (Peta Spasial Leaflet)</span>
-                      <span className="text-[10px] font-mono bg-[#00FFAF] text-[#0A2129] px-2 py-0.5 rounded-full">BARU</span>
+                      <span className="text-[10px] font-mono bg-[#00FFAF] text-[#0A2129] px-2 py-0.5 rounded-full">PETA</span>
                     </button>
                   </li>
                 )}
@@ -51,36 +51,43 @@ export const MkFooter: React.FC<MkFooterProps> = ({ onOpenKkprCalc, onOpenGisMap
                 <li><a href="#projecten" className="hover:text-[#00FFAF] transition-colors">Katalog Pola Ruang Wilayah</a></li>
                 <li><a href="#diensten" className="hover:text-[#00FFAF] transition-colors">Pilar Penataan Ruang</a></li>
                 <li><a href="#perizinan" className="hover:text-[#00FFAF] transition-colors">Alur Perizinan KKPR &amp; PBG</a></li>
+                <li><a href="#regulasi" className="hover:text-[#00FFAF] transition-colors">Dasar Regulasi RTRW</a></li>
                 <li><a href="#faq" className="hover:text-[#00FFAF] transition-colors">Pertanyaan Umum RTRW</a></li>
               </ul>
             </div>
 
             <div className="pt-8 mt-8 border-t border-white/10 flex items-center justify-between font-mono text-xs text-white/40">
-              <span className="hover:text-white transition-colors cursor-pointer">Perda RTRW 2021–2041</span>
-              <span className="hover:text-white transition-colors cursor-pointer">Data Geospasial</span>
+              <span className="hover:text-white transition-colors cursor-pointer">Perda No. 10/2021 (2021–2041)</span>
+              <span className="hover:text-white transition-colors cursor-pointer">WGS 84 / UTM 49S</span>
             </div>
           </div>
 
-          {/* Card 2: Contact & Uptime (.rf-mid) */}
+          {/* Card 2: Hotline Layanan & Uptime (.rf-mid) */}
           <div className="md:col-span-4 flex flex-col gap-6">
             <a
-              href="mailto:tataruang@bonebolangokab.go.id"
+              href="tel:085173171048"
               className="bg-white/5 border border-white/10 hover:border-[#00FFAF] rounded-[24px] p-6 flex items-center justify-between text-white font-mono text-sm transition-colors group"
             >
               <div className="flex items-center gap-3">
                 <Plus className="w-4 h-4 text-[#00FFAF]" />
-                <span>tataruang@bonebolangokab.go.id</span>
+                <div>
+                  <span className="text-[10px] text-white/50 block uppercase">Hotline Layanan I</span>
+                  <span>0851-7317-1048</span>
+                </div>
               </div>
               <ArrowUpRight className="w-4 h-4 text-white/40 group-hover:text-[#00FFAF] transition-colors" />
             </a>
 
             <a
-              href="tel:0435821234"
+              href="tel:082223149044"
               className="bg-white/5 border border-white/10 hover:border-[#00FFAF] rounded-[24px] p-6 flex items-center justify-between text-white font-mono text-sm transition-colors group"
             >
               <div className="flex items-center gap-3">
                 <Plus className="w-4 h-4 text-[#00FFAF]" />
-                <span>(0435) 821-234 (Dinas PUPR)</span>
+                <div>
+                  <span className="text-[10px] text-white/50 block uppercase">Hotline Layanan II</span>
+                  <span>0822-2314-9044</span>
+                </div>
               </div>
               <ArrowUpRight className="w-4 h-4 text-white/40 group-hover:text-[#00FFAF] transition-colors" />
             </a>
@@ -93,7 +100,7 @@ export const MkFooter: React.FC<MkFooterProps> = ({ onOpenKkprCalc, onOpenGisMap
                   Sistem Aktif &amp; Terhubung OSS
                 </p>
                 <p className="font-onest font-bold text-lg text-white">
-                  Geodatabase <span className="text-grad">live 24/7</span>
+                  Geodatabase <span className="text-grad">Purworejo 24/7</span>
                 </p>
               </div>
 
@@ -110,19 +117,19 @@ export const MkFooter: React.FC<MkFooterProps> = ({ onOpenKkprCalc, onOpenGisMap
             </div>
           </div>
 
-          {/* Card 3: Social, Copyright & Back to Top (.rf-eco) */}
+          {/* Card 3: Info & Back to Top (.rf-eco) */}
           <div className="md:col-span-4 bg-white/5 border border-white/10 rounded-[28px] p-8 flex flex-col justify-between">
             <div>
               <p className="font-onest font-bold text-xl text-white mb-2">
-                SITARU Vision Studio
+                SITARU Kab. Purworejo
               </p>
               <p className="text-xs text-white/60 font-light leading-relaxed mb-6">
-                Platform intelijen geospasial satu pintu untuk validasi Kesesuaian Kegiatan Pemanfaatan Ruang (KKPR) dan Persetujuan Bangunan Gedung (PBG).
+                Platform informasi geospasial satu pintu untuk verifikasi Kesesuaian Kegiatan Pemanfaatan Ruang (KKPR) dan Persetujuan Bangunan Gedung (PBG) Kabupaten Purworejo.
               </p>
             </div>
 
             <div className="pt-6 border-t border-white/10 flex items-center justify-between font-mono text-xs text-white/40">
-              <span>SITARU © 2026</span>
+              <span>SITARU Purworejo © 2026</span>
               <button
                 onClick={scrollToTop}
                 className="w-10 h-10 rounded-full border border-white/20 hover:border-[#00FFAF] flex items-center justify-center text-white cursor-pointer hover:bg-white/5 transition-all"

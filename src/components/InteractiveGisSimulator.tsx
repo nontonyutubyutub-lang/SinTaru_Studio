@@ -55,9 +55,9 @@ export const InteractiveGisSimulator: React.FC<InteractiveGisSimulatorProps> = (
     const xRatio = (e.clientX - rect.left) / rect.width;
     const yRatio = (e.clientY - rect.top) / rect.height;
 
-    // Synthetic coordinates around Jakarta / Metropolitan area
-    const lat = -6.2088 + (yRatio - 0.5) * 0.08;
-    const lng = 106.8456 + (xRatio - 0.5) * 0.12;
+    // Coordinates centered around Kabupaten Purworejo
+    const lat = -7.7075 + (yRatio - 0.5) * 0.08;
+    const lng = 110.0153 + (xRatio - 0.5) * 0.12;
 
     soundEffects.playHover();
     setCustomCoord({ lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)) });

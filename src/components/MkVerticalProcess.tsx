@@ -12,35 +12,35 @@ export const MkVerticalProcess: React.FC<MkVerticalProcessProps> = ({ onOpenKkpr
   const steps = [
     {
       num: '01',
-      sideSub: 'Batas 18 Kecamatan',
+      sideSub: 'Batas 16 Kecamatan',
       sideTitle: 'Geotagging Kaveling',
-      lead: 'Ekstraksi koordinat poligon bidang tanah di wilayah Kabupaten Bone Bolango.',
-      sub: 'Memetakan lokasi kaveling pemohon ke dalam basis data geospasial resmi Perda RTRW 2021–2041 di tingkat kecamatan dan desa.',
-      bullets: ['Ekstraksi koordinat geografis WGS84', 'Identifikasi batas administrasi desa/kecamatan', 'Pemeriksaan status kepemilikan tanah'],
+      lead: 'Ekstraksi koordinat poligon bidang tanah di wilayah Kabupaten Purworejo.',
+      sub: 'Memetakan lokasi kaveling pemohon ke dalam basis data geospasial resmi Perda RTRW No. 10 Tahun 2021 (2021–2041) di tingkat kecamatan dan desa/kelurahan.',
+      bullets: ['Ekstraksi koordinat geografis WGS 84 / UTM 49S', 'Identifikasi batas 16 kecamatan & 494 desa/kelurahan', 'Pemeriksaan status kepemilikan dan luas bidang tanah'],
     },
     {
       num: '02',
-      sideSub: 'Hutan Konservasi & Sungai',
+      sideSub: 'Lindung, Sungai & KKOP',
       sideTitle: 'Audit Kawasan Lindung',
-      lead: 'Pengecekan irisan kaveling terhadap TN Bogani Nani Wartabone & sempadan sungai.',
-      sub: 'Memastikan kaveling tidak merambah zona inti taman nasional, sempadan Danau Perintis, atau bantaran Sungai Bone.',
-      bullets: ['Cek tumpang tindih batas TNBNW', 'Pemeriksaan sempadan danau & sungai (50m)', 'Audit kawasan rawan bencana banjir & longsor'],
+      lead: 'Pengecekan irisan kaveling terhadap zona lindung, sempadan sungai Bogowonto–Jali–Wawar, & KKOP YIA.',
+      sub: 'Memastikan kaveling tidak melanggar hutan lindung, kawasan kars, suaka pesisir, sempadan sungai/pantai, serta batas ketinggian KKOP Bandara YIA.',
+      bullets: ['Cek sempadan pantai (min. 100m) & sungai', 'Audit radius 200m mata air & kawasan rawan bencana', 'Verifikasi batas ketinggian KKOP Bandara YIA'],
     },
     {
       num: '03',
-      sideSub: 'Pertanian Berkelanjutan',
-      sideTitle: 'Proteksi Sawah LP2B',
-      lead: 'Validasi kepatuhan terhadap kawasan sawah irigasi teknis pangan abadi.',
-      sub: 'Menjamin lahan sawah produktif di sentra Suwawa, Kabila, dan Tapa terlindungi dari konversi perumahan komersial.',
-      bullets: ['Cek delineasi sawah irigasi teknis', 'Perlindungan ketahanan pangan daerah', 'Verifikasi izin usaha tani terpadu'],
+      sideSub: 'Ketahanan Pangan Daerah',
+      sideTitle: 'Proteksi Sawah KP2B',
+      lead: 'Validasi kepatuhan terhadap Kawasan Pertanian Pangan Berkelanjutan (29.273 Ha).',
+      sub: 'Menjamin lahan sawah beririgasi teknis produktif di Kabupaten Purworejo terlindungi dari alih fungsi non-pertanian yang tidak berizin.',
+      bullets: ['Cek delineasi sawah abadi KP2B 16 kecamatan', 'Sinkronisasi pengendalian alih fungsi lahan pangan', 'Verifikasi kesesuaian kegiatan usaha penunjang tani'],
     },
     {
       num: '04',
-      sideSub: 'Bappeda & Dinas PUPR',
+      sideSub: 'Dinas PUPR Kab. Purworejo',
       sideTitle: 'Rekomendasi KKPR & PBG',
-      lead: 'Penerbitan surat keterangan kesesuaian ruang RTRW Kabupaten Bone Bolango.',
-      sub: 'Surat rekomendasi digital resmi sebagai dasar legalitas perizinan berusaha OSS-RBA dan persetujuan bangunan gedung (PBG).',
-      bullets: ['Penerbitan naskah telaah spasial RTRW', 'Sinkronisasi ke sistem perizinan daerah', 'Panduan teknis intensitas bangunan (KDB/KLB)'],
+      lead: 'Penerbitan surat keterangan kesesuaian ruang RTRW Kabupaten Purworejo.',
+      sub: 'Telaah kesesuaian tata ruang sebagai dasar legalitas perizinan berusaha OSS-RBA dan Persetujuan Bangunan Gedung (PBG).',
+      bullets: ['Penerbitan naskah informasi tata ruang (ITR)', 'Sinkronisasi ketentuan umum peraturan zonasi (KUPZ)', 'Panduan teknis intensitas bangunan (KDB/KLB/KDH/GSB)'],
     },
   ];
 
@@ -69,7 +69,7 @@ export const MkVerticalProcess: React.FC<MkVerticalProcessProps> = ({ onOpenKkpr
           </div>
           <h2 className="font-onest font-black text-3xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
             Alur perizinan &amp; persetujuan <span className="accent"><em>kesesuaian ruang</em></span>{' '}
-            <span className="text-[#00FFAF]">Bone Bolango.</span>
+            <span className="text-[#00FFAF]">Purworejo.</span>
           </h2>
           <p className="text-base sm:text-lg text-white/70 font-light leading-relaxed">
             Panduan lengkap penerbitan Kesesuaian Kegiatan Pemanfaatan Ruang (KKPR) dan rekomendasi Persetujuan Bangunan Gedung (PBG) berbasis data RTRW resmi.
@@ -83,7 +83,7 @@ export const MkVerticalProcess: React.FC<MkVerticalProcessProps> = ({ onOpenKkpr
             <div className="flex items-center gap-3 mb-4">
               <FileText className="w-5 h-5 text-[#00FFAF]" />
               <h3 className="font-onest font-bold text-lg text-white">
-                Syarat Pengajuan Rekomendasi KKPR di Bone Bolango
+                Syarat Pengajuan Rekomendasi KKPR di Purworejo
               </h3>
             </div>
             <ul className="space-y-2.5 text-xs sm:text-sm font-mono text-white/80">

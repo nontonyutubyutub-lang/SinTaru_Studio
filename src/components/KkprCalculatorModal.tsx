@@ -97,7 +97,7 @@ export const KkprCalculatorModal: React.FC<KkprCalculatorModalProps> = ({
     requiredStudies.push('Kajian Pengelolaan Air Larian (Zero Run-Off)', 'Analisis Bangunan Hijau (BGH)');
   } else {
     status = 'SESUAI';
-    notes.push('Seluruh indikator intensitas dan pola pemanfaatan ruang memenuhi standar RDTR.');
+    notes.push('Seluruh indikator intensitas dan pola pemanfaatan ruang memenuhi standar RTRW Purworejo.');
     requiredStudies.push('Dokumen Standar SPPL / UKL-UPL', 'Pengajuan Persetujuan Bangunan Gedung (PBG)');
   }
 
@@ -135,7 +135,7 @@ export const KkprCalculatorModal: React.FC<KkprCalculatorModalProps> = ({
                 Kalkulator Kelayakan Spasial KKPR & PBG
               </h3>
               <p className="font-mono text-xs text-white/50">
-                Simulasi Kepatuhan Intensitas Tata Ruang Berbasis RDTR 1:5.000
+                Simulasi Kepatuhan Intensitas Tata Ruang Berbasis RTRW Kabupaten Purworejo
               </p>
             </div>
           </div>

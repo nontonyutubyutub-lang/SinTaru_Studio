@@ -19,9 +19,9 @@ export const RegulationsSection: React.FC = () => {
       tag: 'Standar Teknis'
     },
     {
-      code: 'PERDA NO. 5 / 2021',
-      title: 'Rencana Tata Ruang Wilayah (RTRW 2021–2041)',
-      desc: 'Dokumen spasial induk daerah yang mengatur pola ruang budi daya, kawasan lindung, hierarki pusat kegiatan, dan jaringan transportasi.',
+      code: 'PERDA NO. 10 / 2021',
+      title: 'RTRW Kabupaten Purworejo (2021–2041)',
+      desc: 'Dokumen spasial induk Kabupaten Purworejo yang mengatur pola ruang budi daya, kawasan lindung, hierarki pusat kegiatan, dan jaringan transportasi.',
       category: 'Peraturan Daerah',
       tag: 'Hukum Lokal'
     },
