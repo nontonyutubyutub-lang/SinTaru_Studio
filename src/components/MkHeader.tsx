@@ -118,6 +118,8 @@ export const MkHeader: React.FC<MkHeaderProps> = ({ onOpenKkprCalc, onOpenGisMap
               SITARU <span className="text-[#00FFAF]">Kab. Purworejo</span>
             </span>
             <button
+              type="button"
+              aria-label="Tutup menu"
               onClick={() => {
                 soundEffects.playClick();
                 setMenuOpen(false);

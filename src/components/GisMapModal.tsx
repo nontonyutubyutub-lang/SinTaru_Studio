@@ -41,6 +41,8 @@ export const GisMapModal: React.FC<GisMapModalProps> = ({
           </div>
 
           <button
+            type="button"
+            aria-label="Tutup simulator GIS"
             onClick={() => {
               soundEffects.playClick();
               onClose();

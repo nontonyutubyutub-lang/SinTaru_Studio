@@ -16,6 +16,7 @@ export const MkHorizontalScroll: React.FC<MkHorizontalScrollProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const handleScroll = () => {
@@ -162,21 +163,45 @@ export const MkHorizontalScroll: React.FC<MkHorizontalScrollProps> = ({
 
           {/* Individual Spatial Zone Project Cards matching MKVision .hbox-card */}
           {SPATIAL_ZONES.map((zone, idx) => (
-            <div
+            <article
               key={zone.id}
-              onClick={() => {
-                soundEffects.playClick();
-                onSelectZone(zone);
-              }}
-              className="w-[320px] sm:w-[390px] shrink-0 bg-white border border-[#0A2129]/10 hover:border-[#00FFAF] rounded-[28px] overflow-hidden shadow-lg transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+              className="w-[320px] sm:w-[390px] shrink-0 bg-white border border-[#0A2129]/10 hover:border-[#00FFAF] rounded-[28px] overflow-hidden shadow-lg transition-all duration-300 flex flex-col justify-between group"
             >
-              <div className="relative h-60 sm:h-64 overflow-hidden bg-[#0A2129]">
-                <img
-                  src={zone.imageUrl}
-                  alt={zone.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <button
+                type="button"
+                onClick={() => {
+                  soundEffects.playClick();
+                  onSelectZone(zone);
+                }}
+                aria-label={`Lihat detail zona ${zone.name}`}
+                className="relative h-60 sm:h-64 overflow-hidden bg-[#0A2129] w-full text-left cursor-pointer block"
+              >
+                {!imgErrors[zone.id] ? (
+                  <img
+                    src={zone.imageUrl}
+                    alt={zone.name}
+                    referrerPolicy="no-referrer"
+                    onError={() =>
+                      setImgErrors((prev) => ({ ...prev, [zone.id]: true }))
+                    }
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                ) : (
+                  <div
+                    className="w-full h-full flex flex-col items-center justify-center p-6 text-center"
+                    style={{
+                      background: `linear-gradient(135deg, #0A2129 0%, ${zone.color || '#147A86'} 100%)`,
+                    }}
+                  >
+                    <span className="font-mono text-2xl font-black text-[#00FFAF] tracking-wider">
+                      {zone.code}
+                    </span>
+                    <span className="font-onest font-bold text-sm text-white/90 mt-1">
+                      {zone.name}
+                    </span>
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
 
                 {/* Top Code Badge */}
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
@@ -207,7 +232,7 @@ export const MkHorizontalScroll: React.FC<MkHorizontalScrollProps> = ({
                     <span className="font-bold">{zone.gsbMin}m</span>
                   </div>
                 </div>
-              </div>
+              </button>
 
               {/* Card Body */}
               <div className="p-6 flex-1 flex flex-col justify-between">
@@ -224,13 +249,20 @@ export const MkHorizontalScroll: React.FC<MkHorizontalScrollProps> = ({
                 </div>
 
                 <div className="pt-4 mt-4 border-t border-[#0A2129]/10 flex items-center justify-between text-xs font-semibold text-[#0A2129]">
-                  <span className="group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                    Detail Regulasi
-                    <ArrowRight className="w-3.5 h-3.5 text-[#00a874]" />
-                  </span>
                   <button
-                    onClick={(e) => {
-                      e.stopPropagation();
+                    type="button"
+                    onClick={() => {
+                      soundEffects.playClick();
+                      onSelectZone(zone);
+                    }}
+                    className="group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 cursor-pointer text-left"
+                  >
+                    <span>Detail Regulasi</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#00a874]" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
                       soundEffects.playClick();
                       onOpenKkprForZone(zone.code);
                     }}
@@ -240,7 +272,7 @@ export const MkHorizontalScroll: React.FC<MkHorizontalScrollProps> = ({
                   </button>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

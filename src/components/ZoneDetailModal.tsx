@@ -44,6 +44,8 @@ export const ZoneDetailModal: React.FC<ZoneDetailModalProps> = ({
             </h3>
           </div>
           <button
+            type="button"
+            aria-label="Tutup detail zona"
             onClick={() => {
               soundEffects.playClick();
               onClose();

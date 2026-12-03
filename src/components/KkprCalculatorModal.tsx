@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { SPATIAL_ZONES, STANDARD_ACTIVITIES } from '../data/zoningData';
-import { ParcelInfo, KKPRCalculationResult } from '../types/spatial';
+import { ParcelInfo } from '../types/spatial';
 import { soundEffects } from '../utils/audio';
+import { calculateKkprFeasibility } from '../utils/spatialRules';
 import {
   X,
   Calculator,
@@ -54,67 +55,36 @@ export const KkprCalculatorModal: React.FC<KkprCalculatorModalProps> = ({
     }
   }, [prefillParcel, prefillZoneCode, isOpen]);
 
-  if (!isOpen) return null;
-
   const currentZone =
     SPATIAL_ZONES.find((z) => z.code === selectedZoneCode) || SPATIAL_ZONES[0];
 
-  // Calculation logic
-  const safeLandArea = landAreaM2 > 0 ? landAreaM2 : 1;
-  const kdbAchieved = Number(((footprintM2 / safeLandArea) * 100).toFixed(1));
-  const klbAchieved = Number((totalFloorAreaM2 / safeLandArea).toFixed(2));
-  const kdhAchieved = Number(((greenSpaceM2 / safeLandArea) * 100).toFixed(1));
+  const result = useMemo(() => {
+    const hash = Math.abs(
+      Math.round(landAreaM2 * 13 + footprintM2 * 7 + totalFloorAreaM2 * 3 + greenSpaceM2 * 5 + frontSetbackM * 11)
+    ) % 900000;
+    const recommendationCode = `KKPR-REC-${String(100000 + hash)}/2026`;
 
-  const isKdbValid = kdbAchieved <= currentZone.kdbMax;
-  const isKlbValid = klbAchieved <= currentZone.klbMax;
-  const isKdhValid = kdhAchieved >= currentZone.kdhMin;
-  const isGsbValid = frontSetbackM >= currentZone.gsbMin;
+    return calculateKkprFeasibility({
+      zone: currentZone,
+      selectedActivity,
+      landAreaM2,
+      footprintM2,
+      totalFloorAreaM2,
+      greenSpaceM2,
+      frontSetbackM,
+      recommendationCode,
+    });
+  }, [
+    currentZone,
+    selectedActivity,
+    landAreaM2,
+    footprintM2,
+    totalFloorAreaM2,
+    greenSpaceM2,
+    frontSetbackM,
+  ]);
 
-  // Check activity permission
-  const isProhibited = currentZone.prohibitedUses.some((p) =>
-    selectedActivity.toLowerCase().includes(p.toLowerCase()) ||
-    p.toLowerCase().includes(selectedActivity.toLowerCase())
-  );
-  const isConditional = currentZone.conditionalUses.some((c) =>
-    selectedActivity.toLowerCase().includes(c.toLowerCase()) ||
-    c.toLowerCase().includes(selectedActivity.toLowerCase())
-  );
-
-  let status: 'SESUAI' | 'BERSYARAT' | 'TIDAK_SESUAI' = 'SESUAI';
-  const notes: string[] = [];
-  const requiredStudies: string[] = [];
-
-  if (isProhibited || !isKdbValid || !isKlbValid) {
-    status = 'TIDAK_SESUAI';
-    if (!isKdbValid) notes.push(`Luas tapak bangunan melebihi KDB maksimum (${kdbAchieved}% > ${currentZone.kdbMax}%). Kurangi luas lantai dasar.`);
-    if (!isKlbValid) notes.push(`Koefisien Lantai Bangunan melebihi batas batas (${klbAchieved} > ${currentZone.klbMax}). Kurangi total lantai.`);
-    if (isProhibited) notes.push(`Kegiatan '${selectedActivity}' dilarang pada peruntukan ${currentZone.name}.`);
-  } else if (isConditional || !isKdhValid || !isGsbValid) {
-    status = 'BERSYARAT';
-    if (!isKdhValid) notes.push(`Area hijau berpori kurang dari batas minimum (${kdhAchieved}% < ${currentZone.kdhMin}%). Tambahkan area taman resapan.`);
-    if (!isGsbValid) notes.push(`Jarak sempadan depan kurang dari standar (${frontSetbackM}m < ${currentZone.gsbMin}m).`);
-    if (isConditional) notes.push(`Kegiatan masuk kategori bersyarat (B). Wajib melampirkan persetujuan lingkungan atau kajian teknis khusus.`);
-    requiredStudies.push('Kajian Pengelolaan Air Larian (Zero Run-Off)', 'Analisis Bangunan Hijau (BGH)');
-  } else {
-    status = 'SESUAI';
-    notes.push('Seluruh indikator intensitas dan pola pemanfaatan ruang memenuhi standar RTRW Purworejo.');
-    requiredStudies.push('Dokumen Standar SPPL / UKL-UPL', 'Pengajuan Persetujuan Bangunan Gedung (PBG)');
-  }
-
-  const result: KKPRCalculationResult = {
-    isFeasible: status !== 'TIDAK_SESUAI',
-    status,
-    kdbAchieved,
-    kdbStatus: isKdbValid,
-    klbAchieved,
-    klbStatus: isKlbValid,
-    kdhAchieved,
-    kdhStatus: isKdhValid,
-    gsbStatus: isGsbValid,
-    notes,
-    requiredStudies,
-    recommendationCode: `KKPR-REC-${Math.floor(100000 + Math.random() * 900000)}/2026`,
-  };
+  if (!isOpen) return null;
 
   const handlePrint = () => {
     soundEffects.playClick();
@@ -140,10 +110,12 @@ export const KkprCalculatorModal: React.FC<KkprCalculatorModalProps> = ({
             </div>
           </div>
           <button
+            type="button"
             onClick={() => {
               soundEffects.playClick();
               onClose();
             }}
+            aria-label="Tutup kalkulator KKPR"
             className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-white/70 hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -155,10 +127,11 @@ export const KkprCalculatorModal: React.FC<KkprCalculatorModalProps> = ({
           {/* Left Form: Parameter Inputs */}
           <div className="lg:col-span-6 space-y-4 font-mono text-xs">
             <div>
-              <label className="block text-white/70 mb-1.5 font-semibold">
+              <label htmlFor="kkpr-zone-select" className="block text-white/70 mb-1.5 font-semibold">
                 1. Pilih Peruntukan Zona RTRW
               </label>
               <select
+                id="kkpr-zone-select"
                 value={selectedZoneCode}
                 onChange={(e) => {
                   soundEffects.playClick();
@@ -175,10 +148,11 @@ export const KkprCalculatorModal: React.FC<KkprCalculatorModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-white/70 mb-1.5 font-semibold">
+              <label htmlFor="kkpr-activity-select" className="block text-white/70 mb-1.5 font-semibold">
                 2. Rencana Kegiatan Pemanfaatan Ruang
               </label>
               <select
+                id="kkpr-activity-select"
                 value={selectedActivity}
                 onChange={(e) => {
                   soundEffects.playClick();

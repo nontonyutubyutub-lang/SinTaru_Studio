@@ -114,6 +114,8 @@ export const MkHeroExact: React.FC<MkHeroExactProps> = ({
               <span className="font-light text-white/50">.purworejo</span>
             </div>
             <button
+              type="button"
+              aria-label="Tutup menu"
               onClick={() => {
                 soundEffects.playClick();
                 setMenuOpen(false);
