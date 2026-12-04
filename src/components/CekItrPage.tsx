@@ -146,6 +146,15 @@ export interface PolaRuangCategoryStandard {
 
 export const POLA_RUANG_LINDUNG_STANDAR: PolaRuangCategoryStandard[] = [
   {
+    code: 'BA',
+    name: 'Badan Air (Sungai & Perairan Darat)',
+    category: 'lindung',
+    color: '#97dbf2',
+    borderColor: 'transparent',
+    colorLabel: 'Biru Cerah (R:151 G:219 B:242)',
+    description: 'Badan air sungai, waduk, dan perairan darat Kabupaten Purworejo.'
+  },
+  {
     code: 'HL',
     name: 'Kawasan Lindung & Konservasi Ekologis',
     category: 'lindung',
@@ -155,14 +164,22 @@ export const POLA_RUANG_LINDUNG_STANDAR: PolaRuangCategoryStandard[] = [
     description: 'Perlindungan kawasan resapan air, lereng curam Perbukitan Menoreh & Pegunungan Serayu Selatan.'
   },
   {
-    code: 'SP',
-    name: 'Suaka Pesisir, Mangrove & Sempadan Pantai',
+    code: 'EM',
+    name: 'Kawasan Ekosistem Mangrove (±92 Ha)',
     category: 'lindung',
-    color: '#38bdf8',
-    borderColor: '#0284c7',
-    colorLabel: 'Biru Muda',
-    patternLabel: 'Pola garis pantai',
-    description: 'Suaka Pesisir (±827 Ha), Ekosistem Mangrove (±92 Ha), dan sempadan pantai selatan Purworejo.'
+    color: '#2d966e',
+    borderColor: 'transparent',
+    colorLabel: 'Hijau Mangrove (R:45 G:150 B:110)',
+    description: 'Pelindungan ekosistem vegetasi mangrove pesisir selatan Kabupaten Purworejo.'
+  },
+  {
+    code: 'SPS',
+    name: 'Suaka Pesisir (±827 Ha)',
+    category: 'lindung',
+    color: '#46b4be',
+    borderColor: 'transparent',
+    colorLabel: 'Biru Tosca (R:70 G:180 B:190)',
+    description: 'Suaka pesisir dan perlindungan habitat pesisir selatan Kabupaten Purworejo.'
   },
   {
     code: 'SS',
@@ -209,23 +226,23 @@ export const POLA_RUANG_BUDIDAYA_STANDAR: PolaRuangCategoryStandard[] = [
     code: 'KHP',
     name: 'Kawasan Hutan Produksi',
     category: 'budidaya',
-    color: '#86efac',
-    borderColor: '#22c55e',
-    colorLabel: 'Hijau Muda',
+    color: '#4b9b37',
+    borderColor: 'transparent',
+    colorLabel: 'Hijau Hutan (HPT & HP)',
     subcategories: [
       {
         code: 'HPT',
-        name: 'Hutan Produksi Terbatas (±2.863 Ha)',
-        color: '#86efac',
-        borderColor: '#22c55e',
-        colorLabel: 'Hijau Muda Pastel'
+        name: 'Kawasan Hutan Produksi Terbatas (±2.863 Ha)',
+        color: '#4b9b37',
+        borderColor: 'transparent',
+        colorLabel: 'Hijau Hutan Gelap (R:75 G:155 B:55)'
       },
       {
         code: 'HP',
-        name: 'Hutan Produksi Tetap (±886 Ha)',
-        color: '#4ade80',
-        borderColor: '#16a34a',
-        colorLabel: 'Hijau Daun Terang'
+        name: 'Kawasan Hutan Produksi Tetap (±886 Ha)',
+        color: '#69b437',
+        borderColor: 'transparent',
+        colorLabel: 'Hijau Hutan Terang (R:105 G:180 B:55)'
       }
     ],
     description: 'Hutan Produksi Terbatas (2.863 Ha) dan Hutan Produksi Tetap (886 Ha) di wilayah perbukitan utara & timur.'
@@ -234,19 +251,28 @@ export const POLA_RUANG_BUDIDAYA_STANDAR: PolaRuangCategoryStandard[] = [
     code: 'P-1',
     name: 'Kawasan Tanaman Pangan (KP2B ±29.273 Ha)',
     category: 'budidaya',
-    color: '#facc15',
-    borderColor: '#ca8a04',
-    colorLabel: 'Kuning Terang',
+    color: '#c8f546',
+    borderColor: 'transparent',
+    colorLabel: 'Hijau Limau Terang (R:200 G:245 B:70)',
     description: 'Kawasan Pertanian Pangan Berkelanjutan (KP2B ±29.273 Ha dari ±29.785 Ha tanaman pangan) di 16 kecamatan.'
   },
   {
-    code: 'P-3',
-    name: 'Kawasan Perkebunan & Hortikultura',
+    code: 'P-2',
+    name: 'Kawasan Hortikultura (±12.900 Ha)',
     category: 'budidaya',
-    color: '#ea580c',
-    borderColor: '#c2410c',
-    colorLabel: 'Oranye/Cokelat Muda',
-    description: 'Kawasan perkebunan (±25.002 Ha) dan hortikultura (±12.900 Ha: durian, manggis, kelapa).'
+    color: '#e6ff4b',
+    borderColor: 'transparent',
+    colorLabel: 'Kuning Limau Cerah (R:230 G:255 B:75)',
+    description: 'Kawasan hortikultura unggulan daerah (durian, manggis, dukuh, sayuran) di perbukitan & dataran tengah.'
+  },
+  {
+    code: 'KR',
+    name: 'Kawasan Perkebunan Rakyat (±25.002 Ha)',
+    category: 'budidaya',
+    color: '#9bdc9b',
+    borderColor: 'transparent',
+    colorLabel: 'Hijau Pastel (R:155 G:220 B:155)',
+    description: 'Kawasan perkebunan rakyat (kelapa, cengkeh, kopi, kakao & agroforestri) di Purworejo.'
   },
   {
     code: 'P-4',
@@ -259,20 +285,20 @@ export const POLA_RUANG_BUDIDAYA_STANDAR: PolaRuangCategoryStandard[] = [
   },
   {
     code: 'IK-2',
-    name: 'Kawasan Perikanan Budidaya (±1.137 Ha)',
+    name: 'Kawasan Perikanan Budi Daya (±1.137 Ha)',
     category: 'budidaya',
-    color: '#06b6d4',
-    borderColor: '#0891b2',
-    colorLabel: 'Biru Muda/Cyan',
+    color: '#82b9d2',
+    borderColor: 'transparent',
+    colorLabel: 'Biru Baja Muda (R:130 G:185 B:210)',
     description: 'Tambak udang & budidaya ikan pesisir selatan serta PPI Kertojayan Grabag.'
   },
   {
     code: 'MN',
     name: 'Kawasan Pertambangan Batuan (±96 Ha)',
     category: 'budidaya',
-    color: '#57534e',
-    borderColor: '#292524',
-    colorLabel: 'Abu-abu/Cokelat Tua',
+    color: '#5f7391',
+    borderColor: 'transparent',
+    colorLabel: 'Abu-abu Kebiruan (R:95 G:115 B:145)',
     description: 'Wilayah Izin Usaha Pertambangan (WIUP) komoditas batuan di Kecamatan Bagelen sesuai Perda 10/2021.'
   },
   {
@@ -289,47 +315,45 @@ export const POLA_RUANG_BUDIDAYA_STANDAR: PolaRuangCategoryStandard[] = [
     code: 'KPI',
     name: 'Kawasan Peruntukan Industri (±1.250 Ha)',
     category: 'budidaya',
-    color: '#c084fc',
-    borderColor: '#9333ea',
-    colorLabel: 'Merah Muda/Ungu',
+    color: '#690000',
+    borderColor: 'transparent',
+    colorLabel: 'Merah Marun Gelap (R:105 G:0 B:0)',
     description: 'KSK Industri selatan (Grabag 498 Ha, Ngombol 294 Ha, Bayan 150 Ha, Purwodadi 130 Ha, dll.).'
   },
   {
     code: 'W',
     name: 'Kawasan Pariwisata & KSPN BOB',
     category: 'budidaya',
-    color: '#f59e0b',
-    borderColor: '#d97706',
-    colorLabel: 'Kuning/Oranye dengan pola',
-    patternLabel: 'Pola arsiran wisata',
+    color: '#ffa5ff',
+    borderColor: 'transparent',
+    colorLabel: 'Merah Muda Magenta (R:255 G:165 B:255)',
     description: 'Otorita Pariwisata Borobudur (BOB) Perbukitan Menoreh, Goa Seplawan, & Pantai Jatimalang–Ketawang.'
   },
   {
     code: 'PK',
     name: 'Permukiman Perkotaan (±9.654 Ha)',
     category: 'budidaya',
-    color: '#e11d48',
-    borderColor: '#be123c',
-    colorLabel: 'Merah/Pink',
+    color: '#f59b1e',
+    borderColor: 'transparent',
+    colorLabel: 'Oranye Cerah (R:245 G:155 B:30)',
     description: 'Kawasan permukiman perkotaan PKL Purworejo, PKL Kutoarjo, dan koridor Bayan–Purwodadi (Border City YIA).'
   },
   {
     code: 'PD',
     name: 'Permukiman Perdesaan (±18.863 Ha)',
     category: 'budidaya',
-    color: '#fef9c3',
-    borderColor: '#eab308',
-    colorLabel: 'Kuning Pucat',
+    color: '#eb9b3c',
+    borderColor: 'transparent',
+    colorLabel: 'Oranye Hangat (R:235 G:155 B:60)',
     description: 'Kawasan permukiman perdesaan tersebar di 469 desa pada 16 kecamatan Kabupaten Purworejo.'
   },
   {
     code: 'HK',
     name: 'Kawasan Pertahanan dan Keamanan (±71 Ha)',
     category: 'budidaya',
-    color: '#65a30d',
-    borderColor: '#3f6212',
-    colorLabel: 'Hijau Zaitun dengan pola',
-    patternLabel: 'Pola garis pertahanan',
+    color: '#9b00ff',
+    borderColor: 'transparent',
+    colorLabel: 'Ungu Terang (R:155 G:0 B:255)',
     description: 'Instalasi TNI/Polri (Yonif Mekanis 412, Secata Rindam IV/Diponegoro, Kodim 0708, Polres Purworejo).'
   }
 ];
@@ -374,6 +398,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
   const [polaRuangFileName, setPolaRuangFileName] = useState<string>('');
   const [polaRuangSearch, setPolaRuangSearch] = useState<string>('');
   const [selectedPolaCodeFilter, setSelectedPolaCodeFilter] = useState<string | null>(null);
+  const [polaRuangCounts, setPolaRuangCounts] = useState<Record<string, number>>({});
 
   // Struktur Ruang Layer State
   const [showStrukturRuang, setShowStrukturRuang] = useState<boolean>(false);
@@ -643,7 +668,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
         polaRuangLayerRef.current.setStyle((feature) => getPolaRuangFeatureStyle(feature, polaRuangOpacity));
       }
     }
-  }, [showPolaRuang, polaRuangOpacity, selectedPolaCodeFilter]);
+  }, [showPolaRuang, polaRuangOpacity, selectedPolaCodeFilter, isPolaRuangLoaded]);
 
   // Struktur Ruang Layer Visibility & Opacity Effect
   useEffect(() => {
@@ -665,20 +690,49 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
         });
       }
     }
-  }, [showStrukturRuang, strukturRuangOpacity]);
+  }, [showStrukturRuang, strukturRuangOpacity, isStrukturRuangLoaded]);
 
-  // Helper for Pola Ruang Polygons Style with 100% precision matching RTRW standards
-  const getPolaRuangFeatureStyle = (feature: any, opacity: number) => {
+  // Helper for Pola Ruang Polygons Style matching QGIS RTRW symbology (solid fill, no outline unless fallback/filtered)
+  const getPolaRuangFeatureStyle = (feature: any, opacity: number): L.PathOptions => {
     const c = classifyPolaRuangFeature(feature);
-    const isFiltered = selectedPolaCodeFilter && c.code !== selectedPolaCodeFilter;
+    const isMatchedFilter = Boolean(
+      selectedPolaCodeFilter && (c.code === selectedPolaCodeFilter || c.subCode === selectedPolaCodeFilter)
+    );
+    const isFilteredOut = Boolean(selectedPolaCodeFilter && !isMatchedFilter);
 
+    if (isFilteredOut) {
+      return {
+        stroke: true,
+        color: '#94a3b8',
+        weight: 0.7,
+        dashArray: c.dashArray || undefined,
+        fillColor: '#cbd5e1',
+        fillOpacity: 0.2,
+        opacity: 0.35
+      };
+    }
+
+    if (isMatchedFilter) {
+      return {
+        stroke: true,
+        color: '#0f172a',
+        weight: 2.2,
+        dashArray: c.dashArray || undefined,
+        fillColor: c.color,
+        fillOpacity: opacity,
+        opacity: 0.95
+      };
+    }
+
+    const hasBorder = Boolean(c.borderColor && c.borderColor !== 'transparent');
     return {
-      color: isFiltered ? '#94a3b8' : c.borderColor,
-      weight: isFiltered ? 0.7 : selectedPolaCodeFilter === c.code ? 2.5 : 1.2,
+      stroke: hasBorder,
+      color: hasBorder ? c.borderColor : 'transparent',
+      weight: hasBorder ? 0.9 : 0,
       dashArray: c.dashArray || undefined,
-      fillColor: isFiltered ? '#cbd5e1' : c.color,
-      fillOpacity: isFiltered ? 0.2 : opacity,
-      opacity: isFiltered ? 0.35 : 0.95
+      fillColor: c.color,
+      fillOpacity: opacity,
+      opacity: hasBorder ? 0.85 : 0
     };
   };
 
@@ -945,7 +999,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
             l.bindTooltip(
               `<div style="font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11.5px; min-width: 195px; color: #0f172a; padding: 2px;">
                 <div style="display: flex; align-items: center; gap: 7px; margin-bottom: 5px;">
-                  <span style="display: inline-block; width: 13px; height: 13px; border-radius: 3px; background-color: ${c.color}; border: 1.5px solid ${c.borderColor || '#334155'}; flex-shrink: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.15);"></span>
+                  <span style="display: inline-block; width: 13px; height: 13px; border-radius: 3px; background-color: ${c.color}; border: 1.5px solid ${c.borderColor && c.borderColor !== 'transparent' ? c.borderColor : 'rgba(15,23,42,0.28)'}; flex-shrink: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.15);"></span>
                   <strong style="color: #0f172a; font-size: 12px; font-weight: 800; letter-spacing: -0.01em;">${codeBadge} ${c.name}</strong>
                 </div>
                 <div style="font-size: 11px; font-weight: 600; color: #334155; line-height: 1.35; margin-bottom: 5px; word-break: break-word;">${name}</div>
@@ -963,7 +1017,12 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
               const rawKode = p.kode_zona || p.KODE_ZONA || p.KODE || p.kode || p.zona || p.ZONA || c.code;
               const aturan = getAturanZonasi(rawKode);
               const isLindung = aturan.category === 'Kawasan Lindung';
-              const isKonservasi = aturan.kodeZona === 'HL' || aturan.kodeZona === 'SP' || aturan.kodeZona === 'CB';
+              const isKonservasi =
+                aturan.kodeZona === 'HL' ||
+                aturan.kodeZona === 'SP' ||
+                aturan.kodeZona === 'EM' ||
+                aturan.kodeZona === 'SPS' ||
+                aturan.kodeZona === 'CB';
               const statusVal: 'SESUAI' | 'BERSYARAT' | 'TIDAK_DIIZINKAN' = isKonservasi ? 'BERSYARAT' : isLindung ? 'BERSYARAT' : 'SESUAI';
               const statusLabelVal = isLindung
                 ? 'Pemanfaatan Bersyarat Ketat (Kawasan Lindung Perda 10/2021)'
@@ -1002,6 +1061,15 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
           }
         });
         polaRuangLayerRef.current = layer;
+        const nextCounts: Record<string, number> = {};
+        for (const f of data.features) {
+          const classified = classifyPolaRuangFeature(f);
+          nextCounts[classified.code] = (nextCounts[classified.code] || 0) + 1;
+          if (classified.subCode) {
+            nextCounts[classified.subCode] = (nextCounts[classified.subCode] || 0) + 1;
+          }
+        }
+        setPolaRuangCounts(nextCounts);
         setIsPolaRuangLoaded(true);
         setPolaRuangFileName('pola_ruang.json');
       })
@@ -1063,7 +1131,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
             l.bindTooltip(
               `<div style="font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11.5px; min-width: 195px; color: #0f172a; padding: 2px;">
                 <div style="display: flex; align-items: center; gap: 7px; margin-bottom: 5px;">
-                  <span style="display: inline-block; width: 13px; height: 13px; border-radius: 3px; background-color: ${c.color}; border: 1.5px solid ${c.borderColor || '#334155'}; flex-shrink: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.15);"></span>
+                  <span style="display: inline-block; width: 13px; height: 13px; border-radius: 3px; background-color: ${c.color}; border: 1.5px solid ${c.borderColor && c.borderColor !== 'transparent' ? c.borderColor : 'rgba(15,23,42,0.28)'}; flex-shrink: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.15);"></span>
                   <strong style="color: #0f172a; font-size: 12px; font-weight: 800; letter-spacing: -0.01em;">${codeBadge} ${c.name}</strong>
                 </div>
                 <div style="font-size: 11px; font-weight: 600; color: #334155; line-height: 1.35; margin-bottom: 5px; word-break: break-word;">${name}</div>
@@ -2589,7 +2657,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                             <span className="text-[10px] text-emerald-700">Warna / Simbol Konservasi & Perlindungan Lingkungan</span>
                           </div>
                           <span className="text-[9px] font-mono font-bold px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-full">
-                            6 Simbol
+                            {POLA_RUANG_LINDUNG_STANDAR.length} Simbol
                           </span>
                         </div>
 
@@ -2650,7 +2718,10 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                                         className="w-5 h-5 rounded-md shadow-2xs border"
                                         style={{
                                           backgroundColor: item.color,
-                                          borderColor: item.borderColor
+                                          borderColor:
+                                            item.borderColor === 'transparent'
+                                              ? 'rgba(15, 23, 42, 0.18)'
+                                              : item.borderColor
                                         }}
                                       />
                                     )}
@@ -2670,15 +2741,15 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                                     </div>
                                     <div className="text-[10px] text-slate-600 mt-0.5 font-medium">
                                       Warna: <span className="font-semibold text-slate-800">{item.colorLabel}</span>
-                                      {item.patternLabel && ` &bull; ${item.patternLabel}`}
+                                      {item.patternLabel && ` • ${item.patternLabel}`}
                                     </div>
                                     <div className="text-[9px] text-slate-400 mt-0.5 leading-tight flex items-center justify-between">
                                       <span>{item.description}</span>
-                                      {item.featureCount && (
+                                      {(polaRuangCounts[item.code] || item.featureCount) ? (
                                         <span className="font-mono text-emerald-800 bg-emerald-100/80 px-1.5 py-0.2 rounded ml-1 shrink-0">
-                                          {item.featureCount} zona
+                                          {polaRuangCounts[item.code] || item.featureCount} zona
                                         </span>
-                                      )}
+                                      ) : null}
                                     </div>
                                   </div>
                                 </div>
@@ -2697,7 +2768,7 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                             <span className="text-[10px] text-slate-500">Warna / Simbol Pemanfaatan, Produksi & Permukiman</span>
                           </div>
                           <span className="text-[9px] font-mono font-bold px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full">
-                            12 Simbol
+                            {POLA_RUANG_BUDIDAYA_STANDAR.length} Simbol
                           </span>
                         </div>
 
@@ -2709,11 +2780,20 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                               return (
                                 item.code.toLowerCase().includes(q) ||
                                 item.name.toLowerCase().includes(q) ||
-                                item.colorLabel.toLowerCase().includes(q)
+                                item.colorLabel.toLowerCase().includes(q) ||
+                                Boolean(
+                                  item.subcategories?.some(
+                                    (s) =>
+                                      s.code.toLowerCase().includes(q) ||
+                                      s.name.toLowerCase().includes(q)
+                                  )
+                                )
                               );
                             })
                             .map((item) => {
-                              const isSelected = selectedPolaCodeFilter === item.code;
+                              const isSelected =
+                                selectedPolaCodeFilter === item.code ||
+                                Boolean(item.subcategories?.some((s) => s.code === selectedPolaCodeFilter));
                               return (
                                 <div
                                   key={item.code}
@@ -2757,7 +2837,10 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
                                         className="w-5 h-5 rounded-md shadow-2xs border"
                                         style={{
                                           backgroundColor: item.color,
-                                          borderColor: item.borderColor
+                                          borderColor:
+                                            item.borderColor === 'transparent'
+                                              ? 'rgba(15, 23, 42, 0.18)'
+                                              : item.borderColor
                                         }}
                                       />
                                     )}
@@ -2778,33 +2861,50 @@ export const CekItrPage: React.FC<CekItrPageProps> = ({
 
                                     {/* Sub-categories (e.g. HPT & HP under KHP) */}
                                     {item.subcategories && (
-                                      <div className="mt-1 flex items-center gap-2 pl-1 border-l-2 border-emerald-300 py-0.5">
-                                        {item.subcategories.map((sub) => (
-                                          <div key={sub.code} className="flex items-center gap-1 text-[10px]">
-                                            <span
-                                              className="w-3 h-3 rounded-xs border border-black/30 inline-block"
-                                              style={{ backgroundColor: sub.color }}
-                                            />
-                                            <span className="font-mono font-bold text-slate-800">{sub.code}</span>
-                                            {sub.featureCount ? (
-                                              <span className="text-slate-400 font-mono text-[9px]">({sub.featureCount} zona)</span>
-                                            ) : null}
-                                          </div>
-                                        ))}
+                                      <div className="mt-1 flex items-center gap-2 pl-1 border-l-2 border-emerald-300 py-0.5 flex-wrap">
+                                        {item.subcategories.map((sub) => {
+                                          const isSubSelected = selectedPolaCodeFilter === sub.code;
+                                          return (
+                                            <button
+                                              key={sub.code}
+                                              type="button"
+                                              onClick={(ev) => {
+                                                ev.stopPropagation();
+                                                soundEffects.playClick();
+                                                if (!showPolaRuang) setShowPolaRuang(true);
+                                                setSelectedPolaCodeFilter(isSubSelected ? null : sub.code);
+                                              }}
+                                              className={`flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-md border transition-colors cursor-pointer ${
+                                                isSubSelected
+                                                  ? 'bg-emerald-100 border-emerald-500 text-emerald-950'
+                                                  : 'border-transparent hover:bg-slate-100'
+                                              }`}
+                                            >
+                                              <span
+                                                className="w-3 h-3 rounded-xs border border-black/20 inline-block"
+                                                style={{ backgroundColor: sub.color }}
+                                              />
+                                              <span className="font-mono font-bold text-slate-800">{sub.code}</span>
+                                              {(polaRuangCounts[sub.code] || sub.featureCount) ? (
+                                                <span className="text-slate-500 font-mono text-[9px]">({polaRuangCounts[sub.code] || sub.featureCount} zona)</span>
+                                              ) : null}
+                                            </button>
+                                          );
+                                        })}
                                       </div>
                                     )}
 
                                     <div className="text-[10px] text-slate-600 mt-0.5 font-medium">
                                       Warna: <span className="font-semibold text-slate-800">{item.colorLabel}</span>
-                                      {item.patternLabel && ` &bull; ${item.patternLabel}`}
+                                      {item.patternLabel && ` • ${item.patternLabel}`}
                                     </div>
                                     <div className="text-[9px] text-slate-400 mt-0.5 leading-tight flex items-center justify-between">
                                       <span>{item.description}</span>
-                                      {item.featureCount && (
+                                      {(polaRuangCounts[item.code] || item.featureCount) ? (
                                         <span className="font-mono text-slate-700 bg-slate-100 px-1.5 py-0.2 rounded ml-1 shrink-0">
-                                          {item.featureCount} zona
+                                          {polaRuangCounts[item.code] || item.featureCount} zona
                                         </span>
-                                      )}
+                                      ) : null}
                                     </div>
                                   </div>
                                 </div>

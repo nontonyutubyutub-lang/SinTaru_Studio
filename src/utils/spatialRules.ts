@@ -67,8 +67,77 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
       jarakAman: 'Sempadan pantai minimal 100 meter dari titik pasang tertinggi.'
     },
     intensitasBangunan: { kdbMax: 0, klbMax: 0, kdhMin: 100, gsbMin: 100 },
-    color: '#38bdf8',
-    borderColor: '#0284c7',
+    color: '#46b4be',
+    borderColor: 'transparent',
+    category: 'Kawasan Lindung'
+  },
+  EM: {
+    kodeZona: 'EM',
+    namaKawasan: 'Kawasan Ekosistem Mangrove',
+    luasTotal: '± 92 Hektar',
+    rujukanLuas: 'Pasal 21 & 24, Perda No. 10/2021',
+    lokasi: 'Pesisir Selatan Kab. Purworejo (Kec. Grabag, Kec. Ngombol, Kec. Purwodadi).',
+    rujukanPemanfaatan: 'Pasal 43 & 44, Perda No. 10/2021',
+    ketentuanPemanfaatan: {
+      diperbolehkan: [
+        'Pelestarian dan penanaman vegetasi mangrove pelindung pantai',
+        'Penelitian, pendidikan konservasi & mitigasi abrasi pesisir'
+      ],
+      diperbolehkanBersyarat: [
+        'Ekowisata mangrove terbatas dengan struktur non-permanen'
+      ],
+      dilarang: [
+        'Penebangan, reklamasi, dan alih fungsi ekosistem mangrove menjadi permukiman atau industri'
+      ],
+      jarakAman: 'Wajib menjaga kelestarian sabuk hijau mangrove pesisir.'
+    },
+    intensitasBangunan: { kdbMax: 0, klbMax: 0, kdhMin: 100, gsbMin: 100 },
+    color: '#2d966e',
+    borderColor: 'transparent',
+    category: 'Kawasan Lindung'
+  },
+  SPS: {
+    kodeZona: 'SPS',
+    namaKawasan: 'Suaka Pesisir',
+    luasTotal: '± 827 Hektar',
+    rujukanLuas: 'Pasal 21 & 24, Perda No. 10/2021',
+    lokasi: 'Pesisir Selatan Kab. Purworejo (Kec. Grabag, Kec. Ngombol, Kec. Purwodadi).',
+    rujukanPemanfaatan: 'Pasal 43 & 44, Perda No. 10/2021',
+    ketentuanPemanfaatan: {
+      diperbolehkan: [
+        'Konservasi habitat pesisir, perlindungan penyu & vegetasi pantai',
+        'Penelitian, pendidikan konservasi & mitigasi bencana tsunami'
+      ],
+      diperbolehkanBersyarat: [
+        'Wisata alam pesisir terbatas tanpa bangunan permanen',
+        'Fasilitas keselamatan pelayaran dan dermaga nelayan tradisional'
+      ],
+      dilarang: [
+        'Mendirikan bangunan permukiman permanen di suaka pesisir',
+        'Penambangan pasir pantai tanpa izin'
+      ],
+      jarakAman: 'Sempadan pantai minimal 100 meter dari titik pasang tertinggi.'
+    },
+    intensitasBangunan: { kdbMax: 0, klbMax: 0, kdhMin: 100, gsbMin: 100 },
+    color: '#46b4be',
+    borderColor: 'transparent',
+    category: 'Kawasan Lindung'
+  },
+  BA: {
+    kodeZona: 'BA',
+    namaKawasan: 'Badan Air (Sungai, Waduk & Perairan Darat)',
+    luasTotal: 'Koridor Sungai Bogowonto–Jali–Wawar & Badan Air',
+    rujukanLuas: 'Pasal 21, Perda No. 10/2021',
+    lokasi: 'Sungai utama, embung, dan perairan darat tersebar di 16 Kecamatan Kabupaten Purworejo.',
+    rujukanPemanfaatan: 'Pasal 43, Perda No. 10/2021',
+    ketentuanPemanfaatan: {
+      diperbolehkan: ['Prasarana pengendalian banjir, intake air baku, dan jaringan irigasi'],
+      diperbolehkanBersyarat: ['Jembatan penyeberangan dan wisata air non-permanen'],
+      dilarang: ['Reklamasi badan air tanpa izin', 'Pembuangan limbah cair atau sampah ke perairan']
+    },
+    intensitasBangunan: { kdbMax: 0, klbMax: 0, kdhMin: 100, gsbMin: 50 },
+    color: '#97dbf2',
+    borderColor: 'transparent',
     category: 'Kawasan Lindung'
   },
   HL: {
@@ -105,8 +174,8 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
       intensitas: 'KDB Maks 70%, KLB Maks 4,5, KDH Min 30%.'
     },
     intensitasBangunan: { kdbMax: 70, klbMax: 4.5, kdhMin: 30, gsbMin: 8 },
-    color: '#e11d48',
-    borderColor: '#be123c',
+    color: '#f59b1e',
+    borderColor: 'transparent',
     category: 'Kawasan Budi Daya'
   },
   'P-1': {
@@ -127,8 +196,8 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
       ]
     },
     intensitasBangunan: { kdbMax: 40, klbMax: 0.6, kdhMin: 60, gsbMin: 10 },
-    color: '#facc15',
-    borderColor: '#ca8a04',
+    color: '#c8f546',
+    borderColor: 'transparent',
     category: 'Kawasan Budi Daya'
   },
   MN: {
@@ -148,8 +217,8 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
       jarakAman: 'Wajib menjaga jarak aman dari permukiman warga dan sempadan sungai/mata air.'
     },
     intensitasBangunan: { kdbMax: 30, klbMax: 0.5, kdhMin: 70, gsbMin: 25 },
-    color: '#57534e',
-    borderColor: '#292524',
+    color: '#5f7391',
+    borderColor: 'transparent',
     category: 'Kawasan Budi Daya'
   },
   SS: {
@@ -234,8 +303,40 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
       dilarang: ['Penebangan liar (illegal logging) dan pembakaran lahan hutan']
     },
     intensitasBangunan: { kdbMax: 5, klbMax: 0.05, kdhMin: 95, gsbMin: 25 },
-    color: '#86efac',
-    borderColor: '#22c55e',
+    color: '#4b9b37',
+    borderColor: 'transparent',
+    category: 'Kawasan Budi Daya'
+  },
+  'P-2': {
+    kodeZona: 'P-2',
+    namaKawasan: 'Kawasan Hortikultura',
+    luasTotal: '± 12.900 Hektar',
+    rujukanLuas: 'Pasal 28, Perda No. 10/2021',
+    lokasi: 'Kec. Kaligesing, Kemiri, Bruno, Loano, Gebang, Pituruh, Bener.',
+    rujukanPemanfaatan: 'Pasal 45, Perda No. 10/2021',
+    ketentuanPemanfaatan: {
+      diperbolehkan: ['Budidaya buah unggulan (durian, manggis, dukuh), sayuran, dan agrowisata hortikultura'],
+      dilarang: ['Pembukaan lahan di lereng curam tanpa terasering', 'Pencemaran sumber air baku']
+    },
+    intensitasBangunan: { kdbMax: 40, klbMax: 0.6, kdhMin: 60, gsbMin: 10 },
+    color: '#e6ff4b',
+    borderColor: 'transparent',
+    category: 'Kawasan Budi Daya'
+  },
+  KR: {
+    kodeZona: 'KR',
+    namaKawasan: 'Kawasan Perkebunan Rakyat',
+    luasTotal: '± 25.002 Hektar',
+    rujukanLuas: 'Pasal 28, Perda No. 10/2021',
+    lokasi: 'Kec. Bruno, Kemiri, Kaligesing, Bener, Loano, Gebang, Pituruh, Bagelen.',
+    rujukanPemanfaatan: 'Pasal 45, Perda No. 10/2021',
+    ketentuanPemanfaatan: {
+      diperbolehkan: ['Budidaya kelapa, cengkeh, kopi, kakao & agroforestri perkebunan rakyat'],
+      dilarang: ['Pembukaan lahan di lereng curam tanpa terasering', 'Pencemaran sumber air baku']
+    },
+    intensitasBangunan: { kdbMax: 40, klbMax: 0.6, kdhMin: 60, gsbMin: 10 },
+    color: '#9bdc9b',
+    borderColor: 'transparent',
     category: 'Kawasan Budi Daya'
   },
   'P-3': {
@@ -250,8 +351,8 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
       dilarang: ['Pembukaan lahan di lereng curam tanpa terasering', 'Pencemaran sumber air baku']
     },
     intensitasBangunan: { kdbMax: 40, klbMax: 0.6, kdhMin: 60, gsbMin: 10 },
-    color: '#ea580c',
-    borderColor: '#c2410c',
+    color: '#9bdc9b',
+    borderColor: 'transparent',
     category: 'Kawasan Budi Daya'
   },
   'P-4': {
@@ -282,8 +383,8 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
       dilarang: ['Penggunaan bahan kimia terlarang dan perusakan sempadan pantai']
     },
     intensitasBangunan: { kdbMax: 30, klbMax: 0.3, kdhMin: 70, gsbMin: 15 },
-    color: '#06b6d4',
-    borderColor: '#0891b2',
+    color: '#82b9d2',
+    borderColor: 'transparent',
     category: 'Kawasan Budi Daya'
   },
   PTL: {
@@ -315,8 +416,8 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
       dilarang: ['Industri polutif tanpa dokumen lingkungan dan pengelolaan limbah B3']
     },
     intensitasBangunan: { kdbMax: 70, klbMax: 2.5, kdhMin: 30, gsbMin: 15 },
-    color: '#c084fc',
-    borderColor: '#9333ea',
+    color: '#690000',
+    borderColor: 'transparent',
     category: 'Kawasan Budi Daya'
   },
   W: {
@@ -332,8 +433,8 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
       dilarang: ['Pembangunan yang merusak stabilitas lereng, cagar budaya, dan sempadan pantai']
     },
     intensitasBangunan: { kdbMax: 40, klbMax: 1.0, kdhMin: 60, gsbMin: 15 },
-    color: '#f59e0b',
-    borderColor: '#d97706',
+    color: '#ffa5ff',
+    borderColor: 'transparent',
     category: 'Kawasan Budi Daya'
   },
   PD: {
@@ -349,8 +450,8 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
       dilarang: ['Alih fungsi lahan KP2B tanpa izin dan pencemaran mata air warga']
     },
     intensitasBangunan: { kdbMax: 65, klbMax: 2.5, kdhMin: 35, gsbMin: 5 },
-    color: '#fef08a',
-    borderColor: '#eab308',
+    color: '#eb9b3c',
+    borderColor: 'transparent',
     category: 'Kawasan Budi Daya'
   },
   HK: {
@@ -365,66 +466,84 @@ export const aturanZonasi: Record<string, AturanZonasiItem> = {
       dilarang: ['Aktivitas sipil tanpa izin di kawasan steril pertahanan negara']
     },
     intensitasBangunan: { kdbMax: 40, klbMax: 1.0, kdhMin: 40, gsbMin: 20 },
-    color: '#65a30d',
-    borderColor: '#3f6212',
+    color: '#9b00ff',
+    borderColor: 'transparent',
     category: 'Kawasan Budi Daya'
   }
 };
 
 export const getAturanZonasi = (rawCodeOrFeature: any): AturanZonasiItem => {
   let code = '';
+  let fallbackName = '';
   if (typeof rawCodeOrFeature === 'string') {
     code = rawCodeOrFeature.trim().toUpperCase();
   } else if (rawCodeOrFeature && typeof rawCodeOrFeature === 'object') {
     const props = rawCodeOrFeature.properties || rawCodeOrFeature;
     const extracted =
-      props.kode_zona ||
-      props.KODE_ZONA ||
-      props.kode ||
-      props.KODE ||
-      props.zona ||
-      props.ZONA ||
-      props.JNSSPR ||
-      props.NAMOBJ ||
+      props.kode_zona ??
+      props.KODE_ZONA ??
+      props.kode ??
+      props.KODE ??
+      props.zona ??
+      props.ZONA ??
+      props.NAMOBJ ??
       '';
-    if (typeof extracted === 'string') {
-      code = extracted.trim().toUpperCase();
-    }
+    code = String(extracted ?? '').trim().toUpperCase();
+    fallbackName = String(props.NAMOBJ ?? '').trim().toUpperCase();
   }
 
-  if (aturanZonasi[code]) {
-    return aturanZonasi[code];
-  }
+  const lookup = (candidate: string): AturanZonasiItem | null => {
+    if (!candidate) return null;
+    if (aturanZonasi[candidate]) return aturanZonasi[candidate];
+    if (candidate === 'BA' || candidate.includes('BADAN AIR')) return aturanZonasi['BA'];
+    if (candidate === 'EM' || candidate.includes('MANGROVE')) return aturanZonasi['EM'];
+    if (candidate === 'SPS' || candidate.includes('SUAKA PESISIR')) return aturanZonasi['SPS'];
+    if (candidate.includes('SP') || candidate.includes('PANTAI') || candidate.includes('PESISIR')) return aturanZonasi['SP'];
+    if (candidate === 'HL' || candidate.includes('HUTAN LINDUNG')) return aturanZonasi['HL'];
+    if (candidate === 'PK' || candidate.includes('PERMUKIMAN PERKOTAAN')) return aturanZonasi['PK'];
+    if (candidate === 'P-1' || candidate === 'P1' || candidate.includes('KP2B') || candidate.includes('LP2B') || candidate.includes('TANAMAN PANGAN') || candidate.includes('SAWAH')) return aturanZonasi['P-1'];
+    if (candidate === 'MBT' || candidate === 'MN' || candidate.includes('TAMBANG') || candidate.includes('MINERAL') || candidate.includes('BATUAN')) return aturanZonasi['MN'];
+    if (candidate === 'SS' || candidate.includes('SUNGAI')) return aturanZonasi['SS'];
+    if (candidate === 'DW' || candidate.includes('DANAU') || candidate.includes('WADUK') || candidate.includes('BENDUNGAN')) return aturanZonasi['DW'];
+    if (candidate.includes('LGE') || candidate.includes('AIR TANAH') || candidate.includes('RESAPAN') || candidate.includes('MATA AIR') || candidate.includes('KARST')) return aturanZonasi['LGE-4'];
+    if (candidate === 'CB' || candidate.includes('CAGAR')) return aturanZonasi['CB'];
+    if (candidate === 'KHP' || candidate === 'HP' || candidate === 'HPT' || candidate.startsWith('HPT/') || candidate.includes('HUTAN PRODUKSI')) return aturanZonasi['KHP'];
+    if (candidate === 'P-2' || candidate.includes('HORTIKULTURA')) return aturanZonasi['P-2'];
+    if (candidate === 'KR' || candidate.includes('PERKEBUNAN')) return aturanZonasi['KR'];
+    if (candidate === 'P-3') return aturanZonasi['P-3'];
+    if (candidate === 'P-4' || candidate.includes('PETERNAKAN')) return aturanZonasi['P-4'];
+    if (candidate.startsWith('IK') || candidate.includes('PERIKANAN')) return aturanZonasi['IK-2'];
+    if (candidate === 'PTL' || candidate.includes('LISTRIK')) return aturanZonasi['PTL'];
+    if (candidate === 'KPI' || candidate.includes('INDUSTRI')) return aturanZonasi['KPI'];
+    if (candidate === 'W' || candidate.includes('PARIWISATA') || candidate.includes('WISATA')) return aturanZonasi['W'];
+    if (candidate === 'PD' || candidate.includes('PERDESAAN')) return aturanZonasi['PD'];
+    if (candidate === 'HK' || candidate.includes('HANKAM') || candidate.includes('PERTAHANAN')) return aturanZonasi['HK'];
+    return null;
+  };
 
-  if (code.includes('SP') || code.includes('PANTAI') || code.includes('PESISIR') || code.includes('MANGROVE')) return aturanZonasi['SP'];
-  if (code.includes('HL') || code.includes('HUTAN LINDUNG')) return aturanZonasi['HL'];
-  if (code === 'PK' || code.includes('PERMUKIMAN PERKOTAAN')) return aturanZonasi['PK'];
-  if (code === 'P-1' || code === 'P1' || code.includes('KP2B') || code.includes('LP2B') || code.includes('TANAMAN PANGAN') || code.includes('SAWAH')) return aturanZonasi['P-1'];
-  if (code.includes('MN') || code.includes('TAMBANG') || code.includes('MINERAL') || code.includes('BATUAN')) return aturanZonasi['MN'];
-  if (code.includes('SS') || code.includes('SUNGAI')) return aturanZonasi['SS'];
-  if (code.includes('DW') || code.includes('DANAU') || code.includes('WADUK') || code.includes('BENDUNGAN')) return aturanZonasi['DW'];
-  if (code.includes('LGE') || code.includes('AIR TANAH') || code.includes('RESAPAN') || code.includes('MATA AIR') || code.includes('KARST')) return aturanZonasi['LGE-4'];
-  if (code.includes('CB') || code.includes('CAGAR')) return aturanZonasi['CB'];
-  if (code.includes('KHP') || code.includes('HUTAN PRODUKSI') || code.includes('HPT')) return aturanZonasi['KHP'];
-  if (code.includes('P-3') || code.includes('PERKEBUNAN') || code.includes('HORTIKULTURA')) return aturanZonasi['P-3'];
-  if (code.includes('P-4') || code.includes('PETERNAKAN')) return aturanZonasi['P-4'];
-  if (code.includes('IK') || code.includes('PERIKANAN')) return aturanZonasi['IK-2'];
-  if (code.includes('PTL') || code.includes('LISTRIK')) return aturanZonasi['PTL'];
-  if (code.includes('KPI') || code.includes('INDUSTRI')) return aturanZonasi['KPI'];
-  if (code.includes('PARIWISATA') || code.includes('WISATA') || code === 'W') return aturanZonasi['W'];
-  if (code.includes('PERDESAAN') || code === 'PD') return aturanZonasi['PD'];
-  if (code.includes('HANKAM') || code.includes('PERTAHANAN') || code === 'HK') return aturanZonasi['HK'];
-
-  return aturanZonasi['PK'];
+  return lookup(code) || lookup(fallbackName) || aturanZonasi['PK'];
 };
 
 export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResult => {
   const p = feature?.properties || {};
-  const n = (p.NAMOBJ || '').toLowerCase();
-  const j = (p.JNSSPR || '').toLowerCase();
-  const o1 = (p.ORDE01 || '').toLowerCase();
+  const n = String(p.NAMOBJ ?? '').toLowerCase();
+  const j = String(p.JNSSPR ?? '').toLowerCase();
+  const o1 = String(p.ORDE01 ?? '').toLowerCase();
+  const kz = String(p.kode_zona ?? p.KODE_ZONA ?? '').trim().toLowerCase();
 
-  if (n.includes('hutan lindung') || n.includes('lindung setempat') || (o1.includes('lindung') && n.includes('hutan') && !n.includes('produksi'))) {
+  if (kz === 'ba' || n.includes('badan air')) {
+    return {
+      code: 'BA',
+      name: 'Badan Air',
+      category: 'lindung',
+      color: '#97dbf2',
+      borderColor: 'transparent',
+      colorLabel: 'Biru Cerah (QGIS R:151 G:219 B:242)',
+      description: 'Badan air sungai, waduk, dan jaringan perairan darat Kabupaten Purworejo.'
+    };
+  }
+
+  if (kz === 'hl' || n.includes('hutan lindung') || n.includes('lindung setempat') || (o1.includes('lindung') && n.includes('hutan') && !n.includes('produksi'))) {
     return {
       code: 'HL',
       name: 'Kawasan Lindung & Konservasi Ekologis',
@@ -436,20 +555,43 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
     };
   }
 
-  if (n.includes('sempadan pantai') || n.includes('suaka pesisir') || n.includes('mangrove') || n.includes('pantai')) {
+  if (kz === 'em' || n.includes('mangrove')) {
     return {
-      code: 'SP',
-      name: 'Suaka Pesisir, Mangrove & Sempadan Pantai',
+      code: 'EM',
+      name: 'Kawasan Ekosistem Mangrove',
       category: 'lindung',
-      color: '#38bdf8',
-      borderColor: '#0284c7',
-      dashArray: '5, 3',
-      colorLabel: 'Biru Muda (Pola Garis Pantai)',
-      description: 'Sempadan garis pantai selatan, suaka pesisir (±827 Ha), dan ekosistem mangrove (±92 Ha).'
+      color: '#2d966e',
+      borderColor: 'transparent',
+      colorLabel: 'Hijau Mangrove (QGIS R:45 G:150 B:110)',
+      description: 'Kawasan perlindungan ekosistem mangrove pesisir selatan Purworejo (±92 Ha).'
     };
   }
 
-  if (n.includes('sempadan sungai') || n === 'sungai') {
+  if (kz === 'sps' || n.includes('suaka pesisir')) {
+    return {
+      code: 'SPS',
+      name: 'Suaka Pesisir',
+      category: 'lindung',
+      color: '#46b4be',
+      borderColor: 'transparent',
+      colorLabel: 'Biru Tosca (QGIS R:70 G:180 B:190)',
+      description: 'Kawasan suaka pesisir selatan Kabupaten Purworejo (±827 Ha).'
+    };
+  }
+
+  if (kz === 'sp' || n.includes('sempadan pantai') || n.includes('pantai')) {
+    return {
+      code: 'SP',
+      name: 'Sempadan Pantai & Pesisir',
+      category: 'lindung',
+      color: '#46b4be',
+      borderColor: 'transparent',
+      colorLabel: 'Biru Tosca (Pesisir)',
+      description: 'Sempadan garis pantai selatan Kabupaten Purworejo.'
+    };
+  }
+
+  if (kz === 'ss' || n.includes('sempadan sungai') || n === 'sungai') {
     return {
       code: 'SS',
       name: 'Sempadan Sungai',
@@ -461,7 +603,7 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
     };
   }
 
-  if (n.includes('danau') || n.includes('waduk') || n.includes('bendungan')) {
+  if (kz === 'dw' || n.includes('danau') || n.includes('waduk') || n.includes('bendungan')) {
     return {
       code: 'DW',
       name: 'Kawasan Sekitar Waduk / Bendungan',
@@ -473,7 +615,7 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
     };
   }
 
-  if (n.includes('cagar alam geologi') || n.includes('geologi') || n.includes('karst') || n.includes('resapan air') || n.includes('mata air') || n.includes('imbuhan') || n.includes('lge-4')) {
+  if (kz === 'lge-4' || n.includes('cagar alam geologi') || n.includes('geologi') || n.includes('karst') || n.includes('resapan air') || n.includes('mata air') || n.includes('imbuhan')) {
     return {
       code: 'LGE-4',
       name: 'Cagar Alam Geologi & Sekitar Mata Air',
@@ -486,7 +628,7 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
     };
   }
 
-  if (n.includes('cagar budaya') || n.includes('situs') || n.includes('cb')) {
+  if (kz === 'cb' || n.includes('cagar budaya') || n.includes('situs')) {
     return {
       code: 'CB',
       name: 'Cagar Budaya',
@@ -499,56 +641,80 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
     };
   }
 
-  if (n.includes('hutan produksi terbatas')) {
+  if (kz === 'hpt' || kz.startsWith('hpt/') || n.includes('hutan produksi terbatas')) {
     return {
       code: 'KHP',
       subCode: 'HPT',
-      name: 'Hutan Produksi Terbatas (HPT)',
+      name: 'Kawasan Hutan Produksi Terbatas',
       category: 'budidaya',
-      color: '#86efac',
-      borderColor: '#22c55e',
-      colorLabel: 'Hijau Muda (HPT)',
+      color: '#4b9b37',
+      borderColor: 'transparent',
+      colorLabel: 'Hijau Hutan Gelap (QGIS R:75 G:155 B:55)',
       description: 'Kawasan Hutan Produksi Terbatas (±2.863 Ha).'
     };
   }
-  if (n.includes('hutan produksi')) {
+  if (kz === 'hp' || kz === 'khp' || n.includes('hutan produksi')) {
     return {
       code: 'KHP',
       subCode: 'HP',
-      name: 'Hutan Produksi Tetap (HP)',
+      name: 'Kawasan Hutan Produksi Tetap',
       category: 'budidaya',
-      color: '#4ade80',
-      borderColor: '#16a34a',
-      colorLabel: 'Hijau Muda (HP)',
+      color: '#69b437',
+      borderColor: 'transparent',
+      colorLabel: 'Hijau Hutan Terang (QGIS R:105 G:180 B:55)',
       description: 'Kawasan Hutan Produksi Tetap (±886 Ha).'
     };
   }
 
-  if (n.includes('tanaman pangan') || n.includes('lahan pangan') || n.includes('sawah') || n.includes('p-1') || n.includes('kp2b') || n.includes('lp2b')) {
+  if (kz === 'p-1' || n.includes('tanaman pangan') || n.includes('lahan pangan') || n.includes('sawah') || n.includes('kp2b') || n.includes('lp2b')) {
     return {
       code: 'P-1',
-      name: 'Kawasan Tanaman Pangan (KP2B)',
+      name: 'Kawasan Tanaman Pangan',
       category: 'budidaya',
-      color: '#facc15',
-      borderColor: '#ca8a04',
-      colorLabel: 'Kuning Terang',
+      color: '#c8f546',
+      borderColor: 'transparent',
+      colorLabel: 'Hijau Limau Terang (QGIS R:200 G:245 B:70)',
       description: 'Kawasan Pertanian Pangan Berkelanjutan (KP2B ±29.273 Ha).'
     };
   }
 
-  if (n.includes('perkebunan') || n.includes('hortikultura') || n.includes('p-3')) {
+  if (kz === 'p-2' || n.includes('hortikultura')) {
     return {
-      code: 'P-3',
-      name: 'Kawasan Perkebunan & Hortikultura',
+      code: 'P-2',
+      name: 'Kawasan Hortikultura',
       category: 'budidaya',
-      color: '#ea580c',
-      borderColor: '#c2410c',
-      colorLabel: 'Oranye/Cokelat Muda',
-      description: 'Kawasan perkebunan (±25.002 Ha) dan hortikultura (±12.900 Ha).'
+      color: '#e6ff4b',
+      borderColor: 'transparent',
+      colorLabel: 'Kuning Limau Cerah (QGIS R:230 G:255 B:75)',
+      description: 'Kawasan hortikultura unggulan daerah (±12.900 Ha).'
     };
   }
 
-  if (n.includes('peternakan') || n.includes('p-4')) {
+  if (kz === 'kr' || n.includes('perkebunan')) {
+    return {
+      code: 'KR',
+      name: 'Kawasan Perkebunan Rakyat',
+      category: 'budidaya',
+      color: '#9bdc9b',
+      borderColor: 'transparent',
+      colorLabel: 'Hijau Pastel (QGIS R:155 G:220 B:155)',
+      description: 'Kawasan perkebunan rakyat Kabupaten Purworejo (±25.002 Ha).'
+    };
+  }
+
+  if (kz === 'p-3') {
+    return {
+      code: 'P-3',
+      name: 'Kawasan Perkebunan',
+      category: 'budidaya',
+      color: '#9bdc9b',
+      borderColor: 'transparent',
+      colorLabel: 'Hijau Pastel',
+      description: 'Kawasan perkebunan Kabupaten Purworejo.'
+    };
+  }
+
+  if (kz === 'p-4' || n.includes('peternakan')) {
     return {
       code: 'P-4',
       name: 'Kawasan Peternakan',
@@ -560,31 +726,32 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
     };
   }
 
-  if (n.includes('perikanan') || n.includes('ikan') || n.includes('ik-2')) {
+  if (kz === 'ik-2' || n.includes('perikanan') || n.includes('ikan')) {
     return {
       code: 'IK-2',
-      name: 'Kawasan Perikanan Budidaya',
+      name: 'Kawasan Perikanan Budi Daya',
       category: 'budidaya',
-      color: '#06b6d4',
-      borderColor: '#0891b2',
-      colorLabel: 'Biru Muda/Cyan',
+      color: '#82b9d2',
+      borderColor: 'transparent',
+      colorLabel: 'Biru Baja Muda (QGIS R:130 G:185 B:210)',
       description: 'Kawasan perikanan tangkap & budidaya tambak pesisir (±1.137 Ha).'
     };
   }
 
-  if (n.includes('pertambangan') || n.includes('mineral') || n.includes('batuan') || n.includes('mn')) {
+  if (kz === 'mbt' || kz === 'mn' || n.includes('pertambangan') || n.includes('mineral') || n.includes('batuan')) {
     return {
       code: 'MN',
-      name: 'Kawasan Pertambangan Batuan',
+      subCode: 'MBT',
+      name: 'Kawasan Peruntukan Pertambangan Batuan',
       category: 'budidaya',
-      color: '#57534e',
-      borderColor: '#292524',
-      colorLabel: 'Abu-abu/Cokelat Tua',
+      color: '#5f7391',
+      borderColor: 'transparent',
+      colorLabel: 'Abu-abu Kebiruan (QGIS R:95 G:115 B:145)',
       description: 'Wilayah peruntukan pertambangan batuan berizin (±96 Ha di Kec. Bagelen).'
     };
   }
 
-  if (n.includes('pembangkit') || n.includes('listrik') || n.includes('ptl') || n.includes('plta') || n.includes('pltm')) {
+  if (kz === 'ptl' || n.includes('pembangkit') || n.includes('listrik') || n.includes('plta') || n.includes('pltm')) {
     return {
       code: 'PTL',
       name: 'Kawasan Pembangkit Tenaga Listrik',
@@ -597,76 +764,75 @@ export const classifyPolaRuangFeature = (feature: any): PolaRuangClassifiedResul
     };
   }
 
-  if (n.includes('industri') || n.includes('kpi')) {
+  if (kz === 'kpi' || n.includes('industri')) {
     return {
       code: 'KPI',
       name: 'Kawasan Peruntukan Industri',
       category: 'budidaya',
-      color: '#c084fc',
-      borderColor: '#9333ea',
-      colorLabel: 'Merah Muda/Ungu',
+      color: '#690000',
+      borderColor: 'transparent',
+      colorLabel: 'Merah Marun Gelap (QGIS R:105 G:0 B:0)',
       description: 'Kawasan Peruntukan Industri (±1.250 Ha) koridor selatan Purworejo.'
     };
   }
 
-  if (n.includes('wisata') || n.includes('pariwisata')) {
+  if (kz === 'w' || n.includes('wisata') || n.includes('pariwisata')) {
     return {
       code: 'W',
       name: 'Kawasan Pariwisata',
       category: 'budidaya',
-      color: '#f59e0b',
-      borderColor: '#d97706',
-      dashArray: '5, 2',
-      colorLabel: 'Kuning/Oranye dengan Pola',
+      color: '#ffa5ff',
+      borderColor: 'transparent',
+      colorLabel: 'Merah Muda Magenta (QGIS R:255 G:165 B:255)',
       description: 'Kawasan pariwisata strategis BOB Menoreh, Goa Seplawan, & pesisir selatan.'
     };
   }
 
-  if (n.includes('permukiman perkotaan') || n.includes('perkotaan') || n.includes('pk')) {
+  if (kz === 'pk' || n.includes('permukiman perkotaan') || n.includes('perkotaan')) {
     return {
       code: 'PK',
-      name: 'Permukiman Perkotaan',
+      name: 'Kawasan Permukiman Perkotaan',
       category: 'budidaya',
-      color: '#e11d48',
-      borderColor: '#be123c',
-      colorLabel: 'Merah/Pink',
+      color: '#f59b1e',
+      borderColor: 'transparent',
+      colorLabel: 'Oranye Cerah (QGIS R:245 G:155 B:30)',
       description: 'Kawasan permukiman perkotaan PKL Purworejo, PKL Kutoarjo, dan Border City YIA.'
     };
   }
 
-  if (n.includes('permukiman perdesaan') || n.includes('perdesaan') || n.includes('pd')) {
+  if (kz === 'pd' || n.includes('permukiman perdesaan') || n.includes('perdesaan')) {
     return {
       code: 'PD',
-      name: 'Permukiman Perdesaan',
+      name: 'Kawasan Permukiman Perdesaan',
       category: 'budidaya',
-      color: '#fef9c3',
-      borderColor: '#ca8a04',
-      colorLabel: 'Kuning Pucat',
+      color: '#eb9b3c',
+      borderColor: 'transparent',
+      colorLabel: 'Oranye Hangat (QGIS R:235 G:155 B:60)',
       description: 'Kawasan permukiman perdesaan Kabupaten Purworejo (±18.863 Ha).'
     };
   }
 
-  if (n.includes('pertahanan') || n.includes('keamanan') || n.includes('hankam') || n.includes('militer') || n.includes('hk')) {
+  if (kz === 'hk' || n.includes('pertahanan') || n.includes('keamanan') || n.includes('hankam') || n.includes('militer')) {
     return {
       code: 'HK',
       name: 'Kawasan Pertahanan dan Keamanan',
       category: 'budidaya',
-      color: '#65a30d',
-      borderColor: '#3f6212',
-      dashArray: '4, 4',
-      colorLabel: 'Hijau Zaitun dengan Pola',
+      color: '#9b00ff',
+      borderColor: 'transparent',
+      colorLabel: 'Ungu Terang (QGIS R:155 G:0 B:255)',
       description: 'Kawasan pertahanan dan keamanan TNI/Polri Kabupaten Purworejo (±71 Ha).'
     };
   }
 
+  const isLindungFallback = j === '1' || j.includes('lindung');
   return {
-    code: j.includes('lindung') ? 'HL' : 'PD',
+    code: isLindungFallback ? 'HL' : 'PD',
     name: p.NAMOBJ || 'Pola Ruang Lainnya',
-    category: j.includes('lindung') ? 'lindung' : 'budidaya',
-    color: j.includes('lindung') ? '#166534' : '#fef9c3',
-    borderColor: '#334155',
-    colorLabel: 'Standar Pola Ruang',
-    description: p.JNSSPR || 'Kawasan peruntukan pola ruang RTRW.'
+    category: isLindungFallback ? 'lindung' : 'budidaya',
+    color: '#d0f2b8',
+    borderColor: '#6e6e6e',
+    colorLabel: 'Hijau Pucat Lainnya (QGIS R:208 G:242 B:184)',
+    description: typeof p.JNSSPR === 'string' ? p.JNSSPR : 'Kawasan peruntukan pola ruang RTRW.'
   };
 };
 
@@ -700,15 +866,15 @@ export const getKecamatanColor = (adm3_name: string): string => {
 export const getPolaRuangColor = (adm3_name: string): { color: string; label: string } => {
   const norm = normalizeKecamatanName(adm3_name);
   if (norm === 'kaligesing' || norm === 'bruno' || norm === 'bener') {
-    return { color: '#166534', label: 'HL & W (Kawasan Lindung, Resapan Menoreh & Bendungan Bener)' };
+    return { color: '#4b9b37', label: 'HPT/HP & W (Hutan Produksi, Resapan Menoreh & Bendungan Bener)' };
   }
   if (norm === 'grabag' || norm === 'ngombol' || norm === 'purwodadi') {
-    return { color: '#c084fc', label: 'KPI & SP (KSK Industri Selatan & Suaka Pesisir)' };
+    return { color: '#690000', label: 'KPI & SPS (KSK Industri Selatan & Suaka Pesisir)' };
   }
   if (norm === 'purworejo' || norm === 'kutoarjo' || norm === 'bayan') {
-    return { color: '#e11d48', label: 'PK (Permukiman Perkotaan PKL)' };
+    return { color: '#f59b1e', label: 'PK (Permukiman Perkotaan PKL)' };
   }
-  return { color: '#facc15', label: 'P-1 (Kawasan Tanaman Pangan KP2B)' };
+  return { color: '#c8f546', label: 'P-1 (Kawasan Tanaman Pangan KP2B)' };
 };
 
 export const getStrukturRuangColor = (adm3_name: string): { color: string; label: string } => {

@@ -65,16 +65,54 @@ test('getKecamatanColor assigns distinct colors for Purworejo kecamatans', () =>
   assert.equal(getKecamatanColor('Bener'), '#E6E6FA');
 });
 
-test('getAturanZonasi and classifyPolaRuangFeature follow Perda Purworejo No. 10/2021', () => {
+test('getAturanZonasi and classifyPolaRuangFeature follow Perda Purworejo No. 10/2021 & QGIS RTRW symbology', () => {
   const kp2b = getAturanZonasi('P-1');
   assert.equal(kp2b.kodeZona, 'P-1');
   assert.equal(kp2b.intensitasBangunan?.kdbMax, 40);
+  assert.equal(kp2b.color, '#c8f546');
 
   const classified = classifyPolaRuangFeature({
-    properties: { NAMOBJ: 'Kawasan Suaka Pesisir & Mangrove' }
+    properties: { NAMOBJ: 'Kawasan Ekosistem Mangrove' }
   });
-  assert.equal(classified.code, 'SP');
+  assert.equal(classified.code, 'EM');
   assert.equal(classified.category, 'lindung');
+  assert.equal(classified.color, '#2d966e');
+  assert.equal(classified.borderColor, 'transparent');
+
+  const realZones: Array<[string, string, number, string, string, string, string]> = [
+    ['BA', 'Badan Air', 1, 'BA', 'BA', '#97dbf2', 'transparent'],
+    ['EM', 'Kawasan Ekosistem Mangrove', 1, 'EM', 'EM', '#2d966e', 'transparent'],
+    ['SPS', 'Suaka Pesisir', 1, 'SPS', 'SPS', '#46b4be', 'transparent'],
+    ['P-2', 'Kawasan Hortikultura', 2, 'P-2', 'P-2', '#e6ff4b', 'transparent'],
+    ['KR', 'Kawasan Perkebunan Rakyat', 2, 'KR', 'KR', '#9bdc9b', 'transparent'],
+    ['HPT', 'Kawasan Hutan Produksi Terbatas', 2, 'KHP', 'KHP', '#4b9b37', 'transparent'],
+    ['HPT/W', 'Kawasan Hutan Produksi Terbatas/Kawasan Pariwisata', 2, 'KHP', 'KHP', '#4b9b37', 'transparent'],
+    ['HP', 'Kawasan Hutan Produksi Tetap', 2, 'KHP', 'KHP', '#69b437', 'transparent'],
+    ['MBT', 'Kawasan Peruntukan Pertambangan Batuan', 2, 'MN', 'MN', '#5f7391', 'transparent'],
+    ['IK-2', 'Kawasan Perikanan Budi Daya', 2, 'IK-2', 'IK-2', '#82b9d2', 'transparent'],
+    ['PD', 'Kawasan Permukiman Perdesaan', 2, 'PD', 'PD', '#eb9b3c', 'transparent'],
+    ['PK', 'Kawasan Permukiman Perkotaan', 2, 'PK', 'PK', '#f59b1e', 'transparent'],
+    ['HK', 'Kawasan Pertahanan dan Keamanan', 2, 'HK', 'HK', '#9b00ff', 'transparent'],
+    ['KPI', 'Kawasan Peruntukan Industri', 2, 'KPI', 'KPI', '#690000', 'transparent'],
+    ['P-1', 'Kawasan Tanaman Pangan', 2, 'P-1', 'P-1', '#c8f546', 'transparent'],
+    ['W', 'Kawasan Pariwisata', 2, 'W', 'W', '#ffa5ff', 'transparent']
+  ];
+
+  for (const [kode, namobj, jnsspr, expectedClassCode, expectedRuleCode, expectedHex, expectedBorder] of realZones) {
+    const feature = { properties: { kode_zona: kode, NAMOBJ: namobj, JNSSPR: jnsspr } };
+    const c = classifyPolaRuangFeature(feature);
+    assert.equal(c.code, expectedClassCode, `classify ${kode}`);
+    assert.equal(c.color, expectedHex, `color ${kode}`);
+    assert.equal(c.borderColor, expectedBorder, `border ${kode}`);
+    assert.equal(c.dashArray, undefined, `solid fill ${kode}`);
+    assert.equal(getAturanZonasi(feature).kodeZona, expectedRuleCode, `aturan ${kode}`);
+  }
+
+  const otherFallback = classifyPolaRuangFeature({
+    properties: { kode_zona: 'OTHER', NAMOBJ: 'Zona Khusus Lainnya', JNSSPR: 2 }
+  });
+  assert.equal(otherFallback.color, '#d0f2b8');
+  assert.equal(otherFallback.borderColor, '#6e6e6e');
 });
 
 test('calculateKkprFeasibility returns SESUAI, BERSYARAT, and TIDAK_SESUAI correctly', () => {
